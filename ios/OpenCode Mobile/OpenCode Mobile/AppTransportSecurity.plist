@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>CFBundleDisplayName</key>
+	<string>32e4</string>
 	<key>FirebaseAutomaticScreenReportingEnabled</key>
 	<false/>
 	<!-- Analytics collection starts disabled and is enabled per the consent
@@ -19,15 +21,15 @@
 	<key>OpenCodeVerifyCrashlytics</key>
 	<false/>
 	<key>NSFaceIDUsageDescription</key>
-	<string>OpenCode Mobile uses Face ID to unlock the app when App Lock is on.</string>
+	<string>32e4 uses Face ID to unlock the app when App Lock is on.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>OpenCode Mobile uses the camera to scan an OpenCode 2 pairing QR from your computer.</string>
+	<string>32e4 uses the camera to scan an OpenCode 2 pairing QR from your computer.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>OpenCode Mobile uses the microphone for on-device composer dictation. Audio stays on this device.</string>
+	<string>32e4 uses the microphone for on-device composer dictation. Audio stays on this device.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>OpenCode Mobile saves images from a session to your photo library when you choose Save Image.</string>
+	<string>32e4 saves images from a session to your photo library when you choose Save Image.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
-	<string>OpenCode Mobile uses on-device speech recognition to insert text into the composer. Audio stays on this device.</string>
+	<string>32e4 uses on-device speech recognition to insert text into the composer. Audio stays on this device.</string>
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<!-- Arbitrary loads stay on deliberately. The server lives on the user's own machine,

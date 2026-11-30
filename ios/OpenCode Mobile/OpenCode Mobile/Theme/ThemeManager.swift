@@ -11,8 +11,8 @@ final class ThemeManager {
         static let selectedThemeID = ThemePersistence.selectedThemeIDKey
     }
 
-    private static let defaultPresetID = "porcelain"
-    private static let defaultPresetName = "Porcelain"
+    private static let defaultPresetID = "hotline"
+    private static let defaultPresetName = "Hotline"
     private static let presetBundleSubdirectories: [String?] = [
         "ThemePresets",
         "Resources/ThemePresets",

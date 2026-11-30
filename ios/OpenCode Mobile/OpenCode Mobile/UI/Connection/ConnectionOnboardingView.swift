@@ -7,6 +7,9 @@ struct ConnectionOnboardingView: View {
         VStack(spacing: 24) {
             Spacer()
             VStack(spacing: 12) {
+                Text(verbatim: "32e4")
+                    .font(OpenCodeTypography.display.monospaced().weight(.bold))
+                    .foregroundStyle(OpenCodeColors.textStrong)
                 Text("connection.onboarding.title")
                     .font(OpenCodeTypography.heading)
                     .multilineTextAlignment(.center)

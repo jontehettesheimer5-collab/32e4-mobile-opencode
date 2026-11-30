@@ -17,7 +17,7 @@ object ThemeManager {
     private const val KEY_SELECTED_SYNTAX_ID = "selectedSyntaxID"
     private const val PRESET_ASSET_DIR = "theme-presets"
     private const val SYNTAX_ASSET_DIR = "syntax-presets"
-    private const val DEFAULT_PRESET_ID = "porcelain"
+    private const val DEFAULT_PRESET_ID = "hotline"
     const val MATCH_SYNTAX_PRESET_ID = SyntaxHighlightPreset.MATCH_SYNTAX_PRESET_ID
 
     private val json = Json { ignoreUnknownKeys = true }
