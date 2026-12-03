@@ -47,7 +47,8 @@ jobs:
             -destination 'generic/platform=iOS' \
             -derivedDataPath "$RUNNER_TEMP/dd" \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            MARKETING_VERSION=$APP_VERSION IOS_MARKETING_VERSION=$APP_VERSION CURRENT_PROJECT_VERSION=$BUILD_NUMBER
+            MARKETING_VERSION=$APP_VERSION IOS_MARKETING_VERSION=$APP_VERSION CURRENT_PROJECT_VERSION=$BUILD_NUMBER \
+            SWIFT_OPTIMIZATION_LEVEL=-Onone SWIFT_COMPILATION_MODE=singlefile
       - name: Package IPA
         run: |
           app="$(ls -d "$RUNNER_TEMP"/dd/Build/Products/Release-iphoneos/*.app | head -1)"
