@@ -2,19 +2,19 @@
   "fill-specializations": [
     {
       "value": {
-        "solid": "extended-srgb:0.02745,0.02745,0.02745,1.00000"
+        "solid": "extended-srgb:0.85098,0.46667,0.34118,1.00000"
       }
     },
     {
       "appearance": "dark",
       "value": {
-        "solid": "extended-srgb:0.02745,0.02745,0.02745,1.00000"
+        "solid": "extended-srgb:0.85098,0.46667,0.34118,1.00000"
       }
     }
   ],
   "groups": [
     {
-      "name": "D Mark",
+      "name": "32e4 Mark",
       "layers": [
         {
           "name": "Body",
@@ -23,13 +23,13 @@
           "fill-specializations": [
             {
               "value": {
-                "solid": "extended-srgb:0.29412,0.27451,0.27451,1.00000"
+                "solid": "extended-srgb:0.98039,0.97647,0.96078,1.00000"
               }
             },
             {
               "appearance": "dark",
               "value": {
-                "solid": "extended-srgb:0.29412,0.27451,0.27451,1.00000"
+                "solid": "extended-srgb:0.98039,0.97647,0.96078,1.00000"
               }
             }
           ]
@@ -41,18 +41,18 @@
           "fill-specializations": [
             {
               "value": {
-                "solid": "extended-srgb:0.94510,0.92549,0.92549,1.00000"
+                "solid": "extended-srgb:0.98039,0.97647,0.96078,1.00000"
               }
             },
             {
               "appearance": "dark",
               "value": {
-                "solid": "extended-srgb:0.94510,0.92549,0.92549,1.00000"
+                "solid": "extended-srgb:0.98039,0.97647,0.96078,1.00000"
               }
             }
           ],
           "translucency": {
-            "enabled": true,
+            "enabled": false,
             "value": 0.28
           }
         }

@@ -27,11 +27,18 @@ jobs:
       - name: Install Android compile SDK 37.1
         working-directory: .
         run: ./scripts/ensure-android-platform.sh 37.1
+      - name: Set version (1.0.1, 1.0.2, ...)
+        run: |
+          n=$(( ${{ github.run_number }} - 1 ))
+          echo "BUILD_NUMBER=$n" >> "$GITHUB_ENV"
+          echo "APP_VERSION=1.0.$n" >> "$GITHUB_ENV"
       - name: Select newest Xcode
         run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)" && xcodebuild -version
       - name: Resolve Swift packages
         run: bash ../../.github/scripts/resolve-ios-packages.sh
       - name: Build unsigned app
+        env:
+          IOS_MARKETING_VERSION: ${{ env.APP_VERSION }}
         run: |
           xcodebuild build \
             -project "OpenCode Mobile.xcodeproj" \
@@ -39,14 +46,15 @@ jobs:
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -derivedDataPath "$RUNNER_TEMP/dd" \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY=""
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            MARKETING_VERSION=$APP_VERSION IOS_MARKETING_VERSION=$APP_VERSION CURRENT_PROJECT_VERSION=$BUILD_NUMBER
       - name: Package IPA
         run: |
           app="$(ls -d "$RUNNER_TEMP"/dd/Build/Products/Release-iphoneos/*.app | head -1)"
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
           cp -R "$app" "$RUNNER_TEMP/ipa/Payload/"
-          (cd "$RUNNER_TEMP/ipa" && zip -qry "32e4-Code.ipa" Payload)
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "32e4-Code-$APP_VERSION.ipa" Payload)
       - uses: actions/upload-artifact@v4
         with:
-          name: 32e4-Code-ipa
-          path: ${{ runner.temp }}/ipa/32e4-Code.ipa
+          name: 32e4-Code-${{ env.APP_VERSION }}
+          path: ${{ runner.temp }}/ipa/*.ipa
