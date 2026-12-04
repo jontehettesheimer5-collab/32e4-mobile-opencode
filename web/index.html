@@ -113,6 +113,32 @@ dialog{background:var(--raised);color:var(--text);border:1px solid var(--line);b
 dialog::backdrop{background:#0008}
 @media (max-width:760px){aside{position:fixed;inset:0 auto 0 0;z-index:30;transform:translateX(-100%);transition:transform .25s;box-shadow:0 0 40px #0006}
 aside.open{transform:none}#menuBtn{display:grid}#scrim{position:fixed;inset:0;background:#0006;z-index:29}}
+
+@font-face{font-family:"Source Serif 4";src:url(vendor/source-serif-4-latin-opsz-normal.woff2) format("woff2-variations");font-weight:200 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(vendor/source-serif-4-latin-opsz-italic.woff2) format("woff2-variations");font-weight:200 900;font-style:italic;font-display:swap}
+:root{--serif:"Source Serif 4",Georgia,serif}
+/* refined pass */
+.msg.assistant{font-size:17.5px;line-height:1.65;font-variation-settings:"opsz" 18}
+.msg.assistant .md>*{max-width:68ch}
+.md h1,.md h2,.md h3{font-family:var(--serif);font-weight:600;line-height:1.25;margin:1.3em 0 .5em}
+.empty{margin-top:0}
+.empty h2{font-size:clamp(34px,6vw,52px);font-weight:350;letter-spacing:-.01em;font-variation-settings:"opsz" 60;margin:18px 0 8px}
+.empty svg{width:44px;height:44px}
+#app main.fresh #feed{flex:none;padding-top:18vh}
+#app main.fresh .composer{flex:1;padding-top:20px}
+.row select{appearance:none;-webkit-appearance:none;border:0;background:var(--panel);border-radius:999px;padding:7px 14px;color:var(--muted);cursor:pointer}
+.row select:hover{color:var(--text)}
+.thinking svg,.busy-star{animation:spin2 2.4s cubic-bezier(.5,.1,.5,.9) infinite}
+.top h3{font-family:var(--serif);font-size:17px;font-weight:500}
+.sess{font-size:14.5px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+.reason{border-left:0;padding:0;font-family:var(--sans)}
+.reason summary{cursor:pointer;color:var(--weak);font-size:13px;list-style:none;display:inline-flex;gap:6px;align-items:center}
+.reason summary::before{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.reason[open] summary::before{transform:rotate(45deg)}
+.reason>div{border-left:2px solid var(--line);padding:6px 0 6px 12px;margin-top:6px;white-space:pre-wrap}
+main.fresh #delBtn{visibility:hidden}
 </style>
 </head>
 <body>
@@ -202,6 +228,7 @@ renderer.code=({text,lang})=>{
 };
 marked.use({renderer});
 function md(t){return DOMPurify.sanitize(marked.parse(t||''))}
+function niceTitle(t){return !t||/^New session - /.test(t)?'New chat':t}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 window.copyCode=b=>{navigator.clipboard.writeText(b.closest('pre').querySelector('code').innerText);b.textContent='Copied';setTimeout(()=>b.textContent="Copy",1500)};
 
@@ -270,22 +297,22 @@ async function loadAgents(){
 
 // ---------- sessions ----------
 async function loadSessions(){
-  sessions=(await api('/session')).filter(s=>!s.parentID).sort((a,b)=>(b.time?.updated||0)-(a.time?.updated||0));renderSessions();
+  sessions=(await api('/session')).filter(s=>!s.parentID).sort((a,b)=>(b.time?.updated||0)-(a.time?.updated||0));if(current){const c=sessions.find(x=>x.id===current.id);if(c){current=c;$('#title').textContent=niceTitle(c.title)}}renderSessions();
 }
 function renderSessions(){
   const q=$('#search').value.toLowerCase();const box=$('#sessions');box.innerHTML='';
   sessions.filter(s=>(s.title||'').toLowerCase().includes(q)).forEach(s=>{
     const b=document.createElement('button');b.className='sess'+(current?.id===s.id?' on':'');
-    b.innerHTML=`${esc(s.title||'Untitled')}<small>${new Date(s.time?.updated||s.time?.created).toLocaleString(undefined,{dateStyle:'short',timeStyle:'short'})}</small>`;
+    b.innerHTML=`${esc(niceTitle(s.title))}<small>${new Date(s.time?.updated||s.time?.created).toLocaleString(undefined,{dateStyle:'short',timeStyle:'short'})}</small>`;
     b.onclick=()=>openSession(s);box.append(b);
   });
 }
 $('#search').oninput=renderSessions;
 $('#newBtn').onclick=()=>{current=null;renderSessions();renderEmpty();closeSide();$('#input').focus()};
-async function openSession(s){current=s;$('#title').textContent=s.title||'Chat';renderSessions();closeSide();lastRender='';await refresh();scrollDown(true)}
+async function openSession(s){document.querySelector('main').classList.remove('fresh');current=s;$('#title').textContent=niceTitle(s.title);renderSessions();closeSide();lastRender='';await refresh();scrollDown(true)}
 $('#delBtn').onclick=async()=>{if(!current||!confirm('Delete this chat?'))return;await api('/session/'+current.id,{method:'DELETE'});current=null;await loadSessions();renderEmpty()};
 
-function renderEmpty(){
+function renderEmpty(){document.querySelector('main').classList.add('fresh');
   $('#title').textContent='New chat';
   const h=new Date().getHours();const greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   $('#msgs').innerHTML=`<div class="empty"><svg><use href="#star"/></svg><h2>${greet}</h2><p>What are we building today?</p></div>`;
@@ -310,7 +337,7 @@ function renderMsg({info,parts}){
   let out='';
   for(const p of parts){
     if(p.type==='text'&&!p.synthetic)out+=`<div class="md">${md(p.text)}</div>`;
-    else if(p.type==='reasoning'&&prefs.reason&&p.text?.trim())out+=`<div class="reason">${esc(p.text)}</div>`;
+    else if(p.type==='reasoning'&&prefs.reason&&p.text?.trim())out+=`<details class="reason"><summary>Thought process</summary><div>${esc(p.text)}</div></details>`;
     else if(p.type==='tool'){const s=p.state||{};const title=s.title||(s.input&&(s.input.filePath||s.input.command||s.input.pattern||s.input.description))||'';
       const body=[s.input?JSON.stringify(s.input,null,2):'',s.output||s.error||''].filter(Boolean).join('\n\n— Output —\n');
       out+=`<details class="tool ${esc(s.status||'')}"><summary><b>${esc(p.tool)}</b> ${esc(String(title).slice(0,90))}</summary><pre>${esc(body.slice(0,20000))}</pre></details>`}
@@ -336,11 +363,11 @@ async function send(){
   $('#input').value='';autosize();attachments=[];renderChips();
   setBusy(true);
   const id=current.id;
-  $('#msgs').querySelector('.empty')?.remove();
+  $('#msgs').querySelector('.empty')?.remove();document.querySelector('main').classList.remove('fresh');
   $('#msgs').insertAdjacentHTML('beforeend',`<div class="msg user"><div class="bubble">${esc(text)}</div></div><div class="thinking"><svg><use href="#star"/></svg> Local Code is working…</div>`);scrollDown(true);
   try{await api('/session/'+id+'/prompt_async',{method:'POST',body:JSON.stringify({parts,agent:$('#agent').value,...(providerID?{model:{providerID,modelID:rest.join('/')}}:{})})})}
   catch(e){alert(e.message);setBusy(false)}
-  setTimeout(async()=>{await refresh();loadSessions().then(()=>{const s=sessions.find(x=>x.id===id);if(s&&current?.id===id){current=s;$('#title').textContent=s.title}})},800);
+  setTimeout(async()=>{await refresh();loadSessions().then(()=>{const s=sessions.find(x=>x.id===id);if(s&&current?.id===id){current=s;$('#title').textContent=niceTitle(s.title)}})},800);
 }
 $('#sendBtn').onclick=send;
 const autosize=()=>{const t=$('#input');t.style.height='auto';t.style.height=Math.min(t.scrollHeight,220)+'px'};
