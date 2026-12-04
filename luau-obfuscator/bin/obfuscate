@@ -1,0 +1,148 @@
+#!/usr/bin/env lua
+-- luau-obfuscator CLI.
+--
+-- Usage:
+--   bin/obfuscate [options] <input.luau>
+--   cat in.luau | bin/obfuscate [options] -
+--
+-- Options:
+--   -o, --out FILE        Write obfuscated source here (default: stdout).
+--   -p, --preset NAME     development | balanced | maximum (default balanced).
+--   -s, --seed VALUE      Seed for reproducible output (default "default").
+--   -m, --map FILE        Write the PRIVATE symbol map (JSON) here. Never
+--                         embed this in distributed output.
+--       --exclude A,B     Comma-separated local names to leave un-renamed.
+--       --no-strings      Disable string encoding.
+--       --no-numbers      Disable constant transforms.
+--       --no-rename       Disable local renaming.
+--       --max-size-factor N  Fail if output exceeds N x input bytes.
+--       --stats           Print a stats summary to stderr.
+--   -h, --help            Show this help.
+
+-- Resolve the project's src/ relative to this script so it runs from
+-- anywhere.
+local function scriptDir()
+  local p = arg[0] or ""
+  return p:match("^(.*)[/\\][^/\\]+$") or "."
+end
+local base = scriptDir() .. "/.."
+package.path = base .. "/src/?.lua;" .. base .. "/src/passes/?.lua;" .. package.path
+
+local Config = require("config")
+local Pipeline = require("pipeline")
+local json = require("json")
+
+local function die(msg)
+  io.stderr:write("obfuscate: " .. msg .. "\n")
+  os.exit(1)
+end
+
+local HELP = [[
+luau-obfuscator - source obfuscator for Roblox Luau you own or may protect.
+
+Usage:
+  obfuscate [options] <input.luau>
+  cat in.luau | obfuscate [options] -
+
+Options:
+  -o, --out FILE           Output file (default: stdout)
+  -p, --preset NAME        development | balanced | maximum  (default: balanced)
+  -s, --seed VALUE         Reproducible-output seed (default: "default")
+  -m, --map FILE           Write the private symbol map (JSON) here
+      --exclude A,B,C      Local names to keep (not renamed)
+      --no-strings         Disable string encoding
+      --no-numbers         Disable constant transforms
+      --no-rename          Disable local renaming
+      --max-size-factor N  Fail if output > N x input bytes
+      --stats              Print stats to stderr
+  -h, --help               This help
+]]
+
+local function parseArgs(argv)
+  local o = { preset = "balanced", seed = "default", overrides = {}, stats = false }
+  local i = 1
+  local function val(name)
+    i = i + 1
+    local v = argv[i]
+    if not v then die("missing value for " .. name) end
+    return v
+  end
+  while i <= #argv do
+    local a = argv[i]
+    if a == "-h" or a == "--help" then io.write(HELP); os.exit(0)
+    elseif a == "-o" or a == "--out" then o.out = val(a)
+    elseif a == "-p" or a == "--preset" then o.preset = val(a)
+    elseif a == "-s" or a == "--seed" then o.seed = val(a)
+    elseif a == "-m" or a == "--map" then o.map = val(a)
+    elseif a == "--exclude" then o.exclude = val(a)
+    elseif a == "--no-strings" then o.overrides.strings = { enabled = false }
+    elseif a == "--no-numbers" then o.overrides.numbers = { enabled = false }
+    elseif a == "--no-rename" then o.overrides.rename = { enabled = false }
+    elseif a == "--max-size-factor" then
+      o.overrides.limits = { maxSizeFactor = tonumber(val(a)) or die("bad --max-size-factor") }
+    elseif a == "--stats" then o.stats = true
+    elseif a:sub(1, 1) == "-" and a ~= "-" then die("unknown option " .. a)
+    else o.input = a end
+    i = i + 1
+  end
+  if not o.input then die("no input file (use '-' for stdin); see --help") end
+  return o
+end
+
+local function readAll(path)
+  if path == "-" then return io.read("*a") end
+  local f, err = io.open(path, "rb")
+  if not f then die("cannot open " .. path .. ": " .. tostring(err)) end
+  local data = f:read("*a"); f:close()
+  return data
+end
+
+local function writeAll(path, data)
+  if not path then io.write(data); return end
+  local f, err = io.open(path, "wb")
+  if not f then die("cannot write " .. path .. ": " .. tostring(err)) end
+  f:write(data); f:close()
+end
+
+local o = parseArgs(arg)
+local source = readAll(o.input)
+
+local overrides = o.overrides
+overrides.seed = o.seed
+if o.exclude then
+  local ex = {}
+  for name in o.exclude:gmatch("[^,]+") do ex[(name:gsub("%s", ""))] = true end
+  overrides.rename = overrides.rename or {}
+  overrides.rename.exclude = ex
+end
+overrides.chunkname = (o.input == "-") and "stdin" or o.input
+
+local ok, cfg = pcall(Config.build, o.preset, overrides)
+if not ok then die(tostring(cfg)) end
+
+local ran, result = pcall(Pipeline.obfuscate, source, cfg)
+if not ran then die(tostring(result)) end
+
+writeAll(o.out, result.code .. "\n")
+
+if o.map then
+  writeAll(o.map, json.encode({
+    _comment = "PRIVATE symbol map - do NOT distribute with obfuscated code",
+    preset = result.preset, seed = result.seed,
+    symbols = result.symbolMap,
+  }, true) .. "\n")
+end
+
+if o.stats then
+  local s = result.stats
+  io.stderr:write(string.format(
+    "[obfuscate] preset=%s seed=%s  bindings=%d globals=%d  %d -> %d bytes (%.2fx)\n",
+    result.preset, tostring(result.seed), s.bindings, s.globals,
+    s.inputBytes, s.outputBytes, s.sizeFactor))
+  if s.passes.rename then io.stderr:write(string.format(
+    "  rename:  %d/%d locals\n", s.passes.rename.renamed, s.passes.rename.total)) end
+  if s.passes.numbers then io.stderr:write(string.format(
+    "  numbers: %d literals\n", s.passes.numbers.transformed)) end
+  if s.passes.strings then io.stderr:write(string.format(
+    "  strings: %d literals\n", s.passes.strings.encoded)) end
+end
