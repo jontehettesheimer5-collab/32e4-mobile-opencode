@@ -6,6 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [claude/pensive-mendel-wo9ryl]
+    paths-ignore: [web/**, .github/workflows/32e4-pages.yml]
 
 permissions:
   contents: read
