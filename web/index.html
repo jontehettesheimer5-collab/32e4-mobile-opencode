@@ -157,6 +157,10 @@ main.fresh #delBtn{visibility:hidden}
 aside header{padding:18px 16px 14px}
 @media (max-width:760px){#modelPop{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;max-height:70vh;border-radius:20px;transform-origin:bottom center}
 #modelBtn{max-width:44vw}html,body{overflow-x:hidden}}
+.dl{display:inline-flex;align-items:center;gap:8px;margin:4px 0 10px;padding:9px 14px;border-radius:12px;background:var(--accent);color:#fff;font:600 14px var(--sans)}
+.dl:hover{background:var(--accent2)}
+.note{text-align:center;color:var(--weak);font-size:12px;margin:0 0 18px}
+.msg.user .bubble .path{display:block;margin-top:6px;font-size:13px;color:var(--weak)}
 </style>
 </head>
 <body>
@@ -168,11 +172,11 @@ aside header{padding:18px 16px 14px}
   <form class="card" id="loginForm">
     <svg width="40" height="40" style="color:var(--accent)"><use href="#star"/></svg>
     <h2>Welcome</h2>
-    <p class="sub">Connect to your opencode server.</p>
+    <p class="sub">Connect to your Local Code server.</p>
     <label for="url">Server URL</label>
     <input id="url" type="url" required placeholder="https://your-server.up.railway.app" autocomplete="url">
     <label for="user">Username</label>
-    <input id="user" type="text" value="opencode" autocomplete="username">
+    <input id="user" type="text" value="localcode" autocomplete="username">
     <label for="pass">Password</label>
     <input id="pass" type="password" autocomplete="current-password">
     <label class="check"><input type="checkbox" id="remember"> Remember on this device</label>
@@ -261,8 +265,10 @@ function applyPrefs(){
   LS.setItem('32e4.prefs',JSON.stringify(prefs));
 }
 
+const WORKDIR='/workspace';
+function withDir(u){return u+(u.includes('?')?'&':'?')+'directory='+encodeURIComponent(WORKDIR)}
 async function api(path,opts={}){
-  const r=await fetch(conn.url.replace(/\/+$/,'')+path,{...opts,headers:{'Authorization':'Basic '+btoa(conn.user+':'+conn.pass),...(opts.body?{'Content-Type':'application/json'}:{}),...(opts.headers||{})}});
+  const r=await fetch(withDir(conn.url.replace(/\/+$/,'')+path),{...opts,headers:{'Authorization':'Basic '+btoa(conn.user+':'+conn.pass),...(opts.body?{'Content-Type':'application/json'}:{}),...(opts.headers||{})}});
   if(!r.ok){const t=await r.text().catch(()=>'');throw new Error(r.status===401?'Wrong password':`Error ${r.status} ${t.slice(0,160)}`)}
   const ct=r.headers.get('content-type')||'';return ct.includes('json')?r.json():r.text();
 }
@@ -281,10 +287,11 @@ function showLogin(err){
 }
 $('#loginForm').onsubmit=async e=>{
   e.preventDefault();$('#loginErr').textContent='Connecting…';
-  conn={url:$('#url').value.trim(),user:$('#user').value.trim()||'opencode',pass:$('#pass').value};
-  try{await api('/session');
+  conn={url:$('#url').value.trim(),user:$('#user').value.trim()||'localcode',pass:$('#pass').value};
+  const slow=setTimeout(()=>{$('#loginErr').textContent='Waking up the server, this can take up to a minute after a restart…'},3000);
+  try{await api('/session');clearTimeout(slow);
     (($('#remember').checked)?LS:SS).setItem('32e4.conn',JSON.stringify(conn));showApp();
-  }catch(err){$('#loginErr').textContent=err.message==='Failed to fetch'?'Server not reachable (check URL / CORS)':err.message}
+  }catch(err){clearTimeout(slow);$('#loginErr').textContent=err.message==='Failed to fetch'?'Server not reachable (check URL / CORS)':err.message}
 };
 $('#logoutBtn').onclick=()=>{LS.removeItem('32e4.conn');SS.removeItem('32e4.conn');conn=null;location.reload()};
 
@@ -361,27 +368,42 @@ async function refresh(){
   if(current?.id!==id)return;
   const st=await api('/session/status').catch(()=>({}));
   setBusy(!!st[id]&&st[id].type!=='idle');
-  const html=msgs.map(renderMsg).join('')+(busy?`<div class="thinking"><svg><use href="#star"/></svg> Local Code is working…</div>`:'');
+  shownPaths=new Set();const html=msgs.map(renderMsg).join('')+(busy?`<div class="thinking"><svg><use href="#star"/></svg> Local Code is working…</div>`:'');
   if(html!==lastRender){const near=isNearBottom();$('#msgs').innerHTML=html;lastRender=html;if(near)scrollDown()}
 }
+let shownPaths=new Set();
 function renderMsg({info,parts}){
   if(info.role==='user'){
+    if(parts.length&&parts.every(p=>p.type==='text'&&p.synthetic&&/tool was executed by the user/.test(p.text)))return '';
     const text=parts.filter(p=>p.type==='text'&&!p.synthetic).map(p=>p.text).join('\n');
     const files=parts.filter(p=>p.type==='file').map(fileChip).join('');
+    if(!text.trim()&&!files)return parts.some(p=>p.type==='compaction')?'<div class="note">Earlier messages were summarized to save memory</div>':'';
     return `<div class="msg user"><div class="bubble">${esc(text)}${files?'<div>'+files+'</div>':''}</div></div>`;
   }
-  let out='';
+  let out='';const shown=shownPaths;
+  const up=parts.find(p=>p.type==='tool'&&/\/tmp\/\.up\./.test(p.state?.input?.command||''));
+  if(up){const m=(up.state.input.command||'').match(/> '([^']+)' && rm/);return m?`<div class="msg assistant"><span class="att">${FILE_ICON} Saved ${esc(m[1].replace(WORKDIR+'/',''))} to workspace</span></div>`:''}
   for(const p of parts){
-    if(p.type==='text'&&!p.synthetic)out+=`<div class="md">${md(p.text)}</div>`;
+    if(p.type==='text'&&!p.synthetic){out+=`<div class="md">${md(p.text)}</div>`;
+      const paths=[...new Set((p.text.match(/\/workspace\/[\w.\-\/]+\.[\w]+/g)||[]))].filter(x=>!shown.has(x));
+      paths.forEach(x=>{shown.add(x);out+=`<button class="dl" data-path="${esc(x)}">${DL_ICON} Download ${esc(x.split('/').pop())}</button> `})}
     else if(p.type==='reasoning'&&prefs.reason&&p.text?.trim())out+=`<details class="reason"><summary>Thought process</summary><div>${esc(p.text)}</div></details>`;
     else if(p.type==='tool'){const s=p.state||{};const title=s.title||(s.input&&(s.input.filePath||s.input.command||s.input.pattern||s.input.description))||'';
       const body=[s.input?JSON.stringify(s.input,null,2):'',s.output||s.error||''].filter(Boolean).join('\n\n— Output —\n');
-      out+=`<details class="tool ${esc(s.status||'')}"><summary><b>${esc(p.tool)}</b> ${esc(String(title).slice(0,90))}</summary><pre>${esc(body.slice(0,20000))}</pre></details>`}
+      out+=`<details class="tool ${esc(s.status||'')}"><summary><b>${esc(p.tool)}</b> ${esc(String(title).slice(0,90))}</summary><pre>${esc(body.slice(0,20000))}</pre></details>`;
+      const fp=s.input?.filePath;if(fp&&['write','edit','patch','multiedit'].includes(p.tool)&&s.status==='completed'&&!shown.has(fp)&&shown.add(fp))out+=`<button class="dl" data-path="${esc(fp)}">${DL_ICON} Download ${esc(fp.split('/').pop())}</button>`}
     else if(p.type==='file')out+=fileChip(p);
   }
   if(info.error)out+=`<div class="error">${esc(info.error.data?.message||info.error.name||'Error')}</div>`;
   return `<div class="msg assistant">${out}</div>`;
 }
+const FILE_ICON='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>';
+const DL_ICON='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
+document.addEventListener('click',async e=>{const b=e.target.closest('.dl');if(!b)return;const path=b.dataset.path;const old=b.innerHTML;b.textContent='Downloading…';
+  try{const f=await api('/file/content?path='+encodeURIComponent(path));
+    const blob=f.encoding==='base64'?new Blob([Uint8Array.from(atob(f.content),c=>c.charCodeAt(0))],{type:f.mimeType||'application/octet-stream'}):new Blob([f.content??''],{type:'text/plain'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=path.split('/').pop();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);b.innerHTML=old}
+  catch(err){b.textContent='Download failed: '+err.message}});
 function fileChip(p){return p.mime?.startsWith('image/')&&p.url?.startsWith('data:')?`<span class="att"><img src="${esc(p.url)}" alt=""></span>`:`<span class="att"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg> ${esc(p.filename||'File')}</span>`}
 function isNearBottom(){const f=$('#feed');return f.scrollHeight-f.scrollTop-f.clientHeight<160}
 function scrollDown(force){const f=$('#feed');if(force||isNearBottom())f.scrollTop=f.scrollHeight}
@@ -389,19 +411,35 @@ function scrollDown(force){const f=$('#feed');if(force||isNearBottom())f.scrollT
 function setBusy(b){busy=b;const s=$('#sendBtn');s.classList.toggle('stop',b);s.innerHTML=b?'<svg width="14" height="14"><rect width="14" height="14" rx="2" fill="currentColor"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4l7 7-1.4 1.4L13 7.8V20h-2V7.8l-4.6 4.6L5 11z"/></svg>';
   clearInterval(pollTimer);if(b)pollTimer=setInterval(refresh,1500)}
 
+const SYSTEM_HINT='You are Local Code, a coding agent. Call yourself Local Code, never opencode. To send the user a file (for example when they say send it here or give me the file), save it under '+WORKDIR+' and write its full path in backticks in your reply; the app turns that into a download button. The user works from a phone. Their files live in '+WORKDIR+'. When asked to change a file, never retype or reproduce it: copy it with the bash tool (cp) if a new output file is wanted, then change only the needed parts with the edit tool. Keep replies short.';
+async function uploadFile(_sid,a){
+  // A throwaway session does the writing, so the base64 never enters the chat's context.
+  const tmp=await api('/session',{method:'POST',body:JSON.stringify({title:'upload'})});const sid=tmp.id;
+  try{return await writeFile(sid,a)}finally{api('/session/'+sid,{method:'DELETE'}).catch(()=>{})}}
+async function writeFile(sid,a){
+  const name=a.name.replace(/[^\w.\-]+/g,'_').replace(/^\.+/,'')||'file';const dest=WORKDIR+'/'+name;
+  const b64=a.url.slice(a.url.indexOf(',')+1);const N=60000;const n=Math.max(1,Math.ceil(b64.length/N));
+  for(let i=0;i<n;i++){let cmd=`printf %s '${b64.slice(i*N,(i+1)*N)}' ${i?'>>':'>'} /tmp/.up.b64`;
+    if(i===n-1)cmd+=` && mkdir -p '${WORKDIR}' && base64 -d /tmp/.up.b64 > '${dest}' && rm /tmp/.up.b64`;
+    await api('/session/'+sid+'/shell',{method:'POST',body:JSON.stringify({agent:'build',command:cmd})})}
+  return dest}
 async function send(){
   if(busy&&current){await api('/session/'+current.id+'/abort',{method:'POST'}).catch(()=>{});return}
   const text=$('#input').value.trim();if(!text&&!attachments.length)return;
   if(!current){current=await api('/session',{method:'POST',body:'{}'});await loadSessions()}
   const [providerID,...rest]=$('#model').value.split('/');
-  const parts=[];if(text)parts.push({type:'text',text});
-  attachments.forEach(a=>parts.push({type:'file',mime:a.mime,filename:a.name,url:a.url}));
+  const files=attachments;const images=files.filter(a=>a.mime.startsWith('image/')),docs=files.filter(a=>!a.mime.startsWith('image/'));
   $('#input').value='';autosize();attachments=[];renderChips();
   setBusy(true);
   const id=current.id;
+  const saved=[];
+  for(const d of docs){try{saved.push(await uploadFile(id,d))}catch(e){alert('Could not upload '+d.name+': '+e.message);setBusy(false);return}}
+  let full=text;if(saved.length)full+=(full?'\n\n':'')+'Attached file'+(saved.length>1?'s':'')+' (already saved in the workspace): '+saved.join(', ');
+  const parts=[];if(full)parts.push({type:'text',text:full});
+  images.forEach(a=>parts.push({type:'file',mime:a.mime,filename:a.name,url:a.url}));
   $('#msgs').querySelector('.empty')?.remove();document.querySelector('main').classList.remove('fresh');
   $('#msgs').insertAdjacentHTML('beforeend',`<div class="msg user"><div class="bubble">${esc(text)}</div></div><div class="thinking"><svg><use href="#star"/></svg> Local Code is working…</div>`);scrollDown(true);
-  try{await api('/session/'+id+'/prompt_async',{method:'POST',body:JSON.stringify({parts,agent:$('#agent').value,...(providerID?{model:{providerID,modelID:rest.join('/')}}:{})})})}
+  try{await api('/session/'+id+'/prompt_async',{method:'POST',body:JSON.stringify({parts,system:SYSTEM_HINT,agent:$('#agent').value,...(providerID?{model:{providerID,modelID:rest.join('/')}}:{})})})}
   catch(e){alert(e.message);setBusy(false)}
   setTimeout(async()=>{await refresh();loadSessions().then(()=>{const s=sessions.find(x=>x.id===id);if(s&&current?.id===id){current=s;$('#title').textContent=niceTitle(s.title)}})},800);
 }
@@ -429,7 +467,7 @@ addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])];if(f.leng
 async function listenEvents(){
   while(conn){
     try{
-      const r=await fetch(conn.url.replace(/\/+$/,'')+'/event',{headers:{Authorization:'Basic '+btoa(conn.user+':'+conn.pass),Accept:'text/event-stream'}});
+      const r=await fetch(withDir(conn.url.replace(/\/+$/,'')+'/event'),{headers:{Authorization:'Basic '+btoa(conn.user+':'+conn.pass),Accept:'text/event-stream'}});
       const rd=r.body.getReader();const dec=new TextDecoder();let buf='',t=null;
       for(;;){const {value,done}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});
         let i;while((i=buf.indexOf('\n\n'))>=0){const chunk=buf.slice(0,i);buf=buf.slice(i+2);
