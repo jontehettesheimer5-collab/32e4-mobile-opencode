@@ -1,4 +1,4 @@
-name: 32e4 Code Web (GitHub Pages)
+name: Local Code Web (GitHub Pages)
 
 on:
   workflow_dispatch:

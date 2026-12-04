@@ -1,6 +1,6 @@
-name: 32e4 Code IPA
+name: Local Code IPA
 
-# Builds an unsigned 32e4 Code .ipa on a GitHub-hosted Mac.
+# Builds an unsigned Local Code .ipa on a GitHub-hosted Mac.
 # Sideload it with AltStore, Sideloadly or similar (they re-sign it with your Apple ID).
 on:
   workflow_dispatch:
@@ -55,8 +55,8 @@ jobs:
           app="$(ls -d "$RUNNER_TEMP"/dd/Build/Products/Release-iphoneos/*.app | head -1)"
           mkdir -p "$RUNNER_TEMP/ipa/Payload"
           cp -R "$app" "$RUNNER_TEMP/ipa/Payload/"
-          (cd "$RUNNER_TEMP/ipa" && zip -qry "32e4-Code-$APP_VERSION.ipa" Payload)
+          (cd "$RUNNER_TEMP/ipa" && zip -qry "Local-Code-$APP_VERSION.ipa" Payload)
       - uses: actions/upload-artifact@v4
         with:
-          name: 32e4-Code-${{ env.APP_VERSION }}
+          name: Local-Code-${{ env.APP_VERSION }}
           path: ${{ runner.temp }}/ipa/*.ipa
