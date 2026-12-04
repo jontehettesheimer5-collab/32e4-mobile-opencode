@@ -177,6 +177,29 @@ Options: `-o/--out`, `-p/--preset`, `-s/--seed`, `-m/--map`,
 `--exclude A,B`, `--no-strings`, `--no-numbers`, `--no-rename`,
 `--max-size-factor N`, `--stats`, `-h/--help`.
 
+### Drag-and-drop launcher
+
+For a no-typing workflow use the launchers at the project root.
+
+**Windows** — `start.bat`:
+- Double-click it: a window opens; drag a `.lua`/`.txt` file into the
+  window and press Enter.
+- Or drag file(s) straight onto `start.bat`'s icon.
+
+**macOS / Linux** — `start.sh`:
+```bash
+./start.sh                      # opens a prompt; drag a file in + Enter
+./start.sh path/to/file.lua     # or pass files directly
+```
+
+Each input produces `<name>.obf.lua` and a private `<name>.map.json` next
+to it. Override with env vars, e.g. `PRESET=maximum SEED=rel-1 ./start.sh`.
+
+The launchers need a Lua interpreter on PATH to *run* the tool (Windows has
+none by default). `start.bat` auto-detects `lua`/`luajit` and, if missing,
+prints the one command to install it (`scoop install lua`,
+`choco install lua`, or drop `lua.exe` in a `lua\` folder beside the bat).
+
 ### Library usage
 
 ```lua
