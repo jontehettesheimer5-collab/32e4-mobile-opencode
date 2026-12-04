@@ -16,7 +16,7 @@ public nonisolated struct ConnectionProfile: Equatable, Sendable {
     }
 
     public static let defaultBaseURL = "http://127.0.0.1:4096/"
-    public static let defaultUsername = "opencode"
+    public static let defaultUsername = "localcode"
 
     public init(
         baseURL: String,

@@ -625,7 +625,7 @@ private struct ConnectionSetupPreview: View {
             mode == .edit
                 ? ConnectionProfile(
                     baseURL: "http://192.168.1.2:4096/",
-                    username: "opencode",
+                    username: "localcode",
                     password: "",
                     id: "preview-profile",
                     name: "Mac Mini V1"

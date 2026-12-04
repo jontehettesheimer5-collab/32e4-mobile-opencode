@@ -91,7 +91,7 @@ nonisolated enum ConnectionIdentityKeys {
 
     private static func addressKey(_ address: String, username: String) -> String {
         let trimmed = username.trimmingCharacters(in: .whitespacesAndNewlines)
-        return [encoded(normalizedBaseURL(address)), encoded(trimmed.isEmpty ? "opencode" : trimmed)]
+        return [encoded(normalizedBaseURL(address)), encoded(trimmed.isEmpty ? "localcode" : trimmed)]
             .joined(separator: "|")
     }
 }
@@ -398,6 +398,6 @@ struct UserDefaultsSessionModelSelectionStore: SessionModelSelectionStore, @unch
     }
 
     private static let versionPrefix = "modelSelection.v2"
-    private static let defaultUsername = "opencode"
+    private static let defaultUsername = "localcode"
     private static let maxSessionEntries = 500
 }

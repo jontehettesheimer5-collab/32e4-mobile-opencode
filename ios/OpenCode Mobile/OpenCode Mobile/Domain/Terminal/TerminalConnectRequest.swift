@@ -50,7 +50,7 @@ nonisolated struct TerminalConnectRequest: Sendable, Equatable {
             pairs.append(("ticket", ticket))
             token = nil
         } else if !password.isEmpty {
-            let user = username.isEmpty ? "opencode" : username
+            let user = username.isEmpty ? "localcode" : username
             token = basicToken(username: user, password: password)
         } else {
             token = nil
