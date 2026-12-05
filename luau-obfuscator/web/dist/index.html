@@ -1689,7 +1689,9 @@ local function numLiteral(v)
   local a = neg and -v or v
   local s
   if a == math.floor(a) and a < 2 ^ 53 then
-    s = string.format("%d", a)
+    -- %.0f, not %d: fengari (Lua 5.3+) rejects a float-subtype arg with
+    -- "no integer representation"; %.0f accepts any float and is byte-identical here.
+    s = string.format("%.0f", a)
   else
     s = string.format("%.17g", a)
     for p = 1, 16 do
