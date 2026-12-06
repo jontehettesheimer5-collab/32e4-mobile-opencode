@@ -175,11 +175,10 @@ aside header{padding:18px 16px 14px}
     <p class="sub">Connect to your Local Code server.</p>
     <label for="url">Server URL</label>
     <input id="url" type="url" required placeholder="https://your-server.up.railway.app" autocomplete="url">
-    <label for="user">Username</label>
-    <input id="user" type="text" value="localcode" autocomplete="username">
+    <input id="user" type="hidden" value="localcode">
     <label for="pass">Password</label>
     <input id="pass" type="password" autocomplete="current-password">
-    <label class="check"><input type="checkbox" id="remember"> Remember on this device</label>
+    <label class="check"><input type="checkbox" id="remember" checked> Remember on this device</label>
     <button class="btn wide" type="submit">Connect</button>
     <div class="error" id="loginErr"></div>
   </form>
@@ -397,12 +396,18 @@ function renderMsg({info,parts}){
   if(info.error)out+=`<div class="error">${esc(info.error.data?.message||info.error.name||'Error')}</div>`;
   return `<div class="msg assistant">${out}</div>`;
 }
+async function saveFile(blob,name){
+  const nb=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.localcodeFile;
+  if(nb){const buf=new Uint8Array(await blob.arrayBuffer());let bin='';for(let i=0;i<buf.length;i+=32768)bin+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));nb.postMessage({name,data:btoa(bin)});return}
+  const file=new File([blob],name,{type:blob.type||'application/octet-stream'});
+  if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 const FILE_ICON='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>';
 const DL_ICON='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
 document.addEventListener('click',async e=>{const b=e.target.closest('.dl');if(!b)return;const path=b.dataset.path;const old=b.innerHTML;b.textContent='Downloading…';
   try{const f=await api('/file/content?path='+encodeURIComponent(path));
     const blob=f.encoding==='base64'?new Blob([Uint8Array.from(atob(f.content),c=>c.charCodeAt(0))],{type:f.mimeType||'application/octet-stream'}):new Blob([f.content??''],{type:'text/plain'});
-    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=path.split('/').pop();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);b.innerHTML=old}
+    await saveFile(blob,path.split('/').pop());b.innerHTML=old}
   catch(err){b.textContent='Download failed: '+err.message}});
 function fileChip(p){return p.mime?.startsWith('image/')&&p.url?.startsWith('data:')?`<span class="att"><img src="${esc(p.url)}" alt=""></span>`:`<span class="att"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg> ${esc(p.filename||'File')}</span>`}
 function isNearBottom(){const f=$('#feed');return f.scrollHeight-f.scrollTop-f.clientHeight<160}
@@ -411,7 +416,7 @@ function scrollDown(force){const f=$('#feed');if(force||isNearBottom())f.scrollT
 function setBusy(b){busy=b;const s=$('#sendBtn');s.classList.toggle('stop',b);s.innerHTML=b?'<svg width="14" height="14"><rect width="14" height="14" rx="2" fill="currentColor"/></svg>':'<svg width="18" height="18" viewBox="0 0 24 24"><path fill="currentColor" d="M12 4l7 7-1.4 1.4L13 7.8V20h-2V7.8l-4.6 4.6L5 11z"/></svg>';
   clearInterval(pollTimer);if(b)pollTimer=setInterval(refresh,1500)}
 
-const SYSTEM_HINT='You are Local Code, a coding agent. Call yourself Local Code, never opencode. To send the user a file (for example when they say send it here or give me the file), save it under '+WORKDIR+' and write its full path in backticks in your reply; the app turns that into a download button. The user works from a phone. Their files live in '+WORKDIR+'. When asked to change a file, never retype or reproduce it: copy it with the bash tool (cp) if a new output file is wanted, then change only the needed parts with the edit tool. Keep replies short.';
+const SYSTEM_HINT='You are Local Code, a coding agent. Call yourself Local Code, never opencode. To send the user a file (for example when they say send it here or give me the file), save it under '+WORKDIR+' and write its full path in backticks in your reply; the app turns that into a download button. The user works from a phone. Their files live in '+WORKDIR+'. When asked to change a file, never retype or reproduce it: copy it with the bash tool (cp) if a new output file is wanted, then change only the needed parts with the edit tool. Answer like a careful senior engineer: understand the request fully, act with tools instead of guessing, check your work (run or read the result) before saying it is done, and finish the whole task. Reply in the user\'s language. Use clear Markdown: short intro, then steps or code blocks with language tags. Be concise but complete.';
 async function uploadFile(_sid,a){
   // A throwaway session does the writing, so the base64 never enters the chat's context.
   const tmp=await api('/session',{method:'POST',body:JSON.stringify({title:'upload'})});const sid=tmp.id;
