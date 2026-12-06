@@ -9,7 +9,7 @@ on:
     paths-ignore: [web/**, .github/workflows/32e4-pages.yml]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   ipa:
@@ -60,3 +60,9 @@ jobs:
         with:
           name: Local-Code-${{ env.APP_VERSION }}
           path: ${{ runner.temp }}/ipa/*.ipa
+      - name: Publish IPA as release (direct .ipa download)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$APP_VERSION" "$RUNNER_TEMP/ipa/Local-Code-$APP_VERSION.ipa" \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Local Code $APP_VERSION" --notes "Unsigned IPA" --latest
