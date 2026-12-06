@@ -20,10 +20,6 @@ struct OpenCode_MobileApp: App {
 
     var body: some Scene {
         WindowGroup {
-            LocalCodeWebRoot()
-                .background(Color(uiColor: .systemBackground).ignoresSafeArea())
-        }
-        WindowGroup("Classic", id: "classic") {
             launchView
                 .openCodeWindowMetrics()
                 .openCodeTheme()
