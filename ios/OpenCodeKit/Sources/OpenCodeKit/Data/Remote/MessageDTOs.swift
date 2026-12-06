@@ -388,14 +388,17 @@ public nonisolated struct SendMessageRequestDTO: Codable, Sendable {
     public let variant: String?
     public let agent: String?
     public let messageID: String?
+    public let system: String?
 
     public init(
         parts: [SendMessagePartDTO],
         model: SendPromptModelDTO? = nil,
         variant: String? = nil,
         agent: String? = nil,
-        messageID: String? = nil
+        messageID: String? = nil,
+        system: String? = nil
     ) {
+        self.system = system
         self.parts = parts
         self.model = model
         self.variant = variant

@@ -326,7 +326,8 @@ nonisolated struct MessageDomainAdapter: Sendable {
             model: options.model.map { SendPromptModelDTO(providerID: $0.providerID, modelID: $0.modelID) },
             variant: options.variant,
             agent: options.mode,
-            messageID: options.messageID
+            messageID: options.messageID,
+            system: LocalCodeAgentHint.text
         )
     }
 
@@ -1168,4 +1169,14 @@ nonisolated enum V2ContentPartID {
         default: nil
         }
     }
+}
+
+/// Extra instructions Local Code sends with every v1 prompt.
+nonisolated enum LocalCodeAgentHint {
+    static let text = "You are Local Code, a coding agent. Call yourself Local Code, never opencode. "
+        + "The user works from a phone. Files they attach are already saved in the project; the prompt names their paths. "
+        + "When asked to change a file, never retype or reproduce it: copy it with the bash tool (cp) if a new output file is wanted, "
+        + "then change only the needed parts with the edit tool. To send the user a file, save it in the project and write its full path "
+        + "in backticks; they open it from the Files tab. Answer like a careful senior engineer: understand the request, act with tools "
+        + "instead of guessing, check your work before saying it is done, and finish the whole task. Reply in the user's language with clear Markdown."
 }

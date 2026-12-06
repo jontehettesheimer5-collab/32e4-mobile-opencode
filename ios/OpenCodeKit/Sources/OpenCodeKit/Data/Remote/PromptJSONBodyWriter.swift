@@ -78,6 +78,10 @@ public nonisolated enum PromptJSONBodyWriter {
                 try writer.key("variant")
                 try writer.writeString(variant)
             }
+            if let system = body.system {
+                try writer.key("system")
+                try writer.writeString(system)
+            }
             if let agent = body.agent {
                 try writer.key("agent")
                 try writer.writeString(agent)

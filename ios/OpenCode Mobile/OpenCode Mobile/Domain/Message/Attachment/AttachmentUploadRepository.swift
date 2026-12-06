@@ -71,9 +71,11 @@ nonisolated final class DefaultAttachmentUploadRepository: AttachmentUploadRepos
 
     func isAvailable() async -> Bool {
         // The first read probes the server's API contract; later reads are the cached answer.
-        _ = await activeConnectionManager.currentProtocolOrProbe()
-        return activeConnectionManager.capabilities.supportsStreamedUpload
+        let proto = await activeConnectionManager.currentProtocolOrProbe()
+        let streamed = activeConnectionManager.capabilities.supportsStreamedUpload
             && activeConnectionManager.streamedUploadDirectory != nil
+        // Local Code: v1 servers get files through the shell fallback, so they land in the project.
+        return streamed || (proto == .v1 && activeConnectionManager.connection != nil)
     }
 
     func upload(
@@ -83,7 +85,15 @@ nonisolated final class DefaultAttachmentUploadRepository: AttachmentUploadRepos
         onProgress: @escaping @Sendable (Double) -> Void
     ) async throws -> UploadedAttachment {
         guard let tmp = activeConnectionManager.streamedUploadDirectory else {
-            throw AttachmentUploadError.contractMiss
+            guard let connection = activeConnectionManager.connection else { throw AttachmentUploadError.failed }
+            do {
+                return try await ShellFileUploader.upload(
+                    fileURL: fileURL, filename: filename, directory: directory,
+                    connection: connection, onProgress: onProgress
+                )
+            } catch {
+                throw adapter.error(from: error)
+            }
         }
         let path = UploadedAttachmentMetadata.serverPath(tmp: tmp, filename: filename)
         let http: AttachmentUploadHTTPResult

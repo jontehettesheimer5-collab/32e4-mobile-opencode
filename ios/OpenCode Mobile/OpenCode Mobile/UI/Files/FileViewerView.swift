@@ -58,6 +58,22 @@ enum FileViewerMenu {
         let wraps = viewModel.state.wrapLines
         let entries = [
             OpenCodeOverflowMenuEntry(
+                id: "files-share",
+                title: .verbatim("Share / Open in…"),
+                icon: nil,
+                enabled: viewModel.state.viewers[relativePath].map { viewer -> Bool in
+                    if case .text = viewer.body { return true }
+                    if case .image = viewer.body { return true }
+                    return false
+                } ?? false,
+                action: {
+                    dismissMenu()
+                    if let viewer = viewModel.state.viewers[relativePath] {
+                        LocalCodeFileShare.share(viewer.body, name: ProjectPaths.name(of: relativePath))
+                    }
+                }
+            ),
+            OpenCodeOverflowMenuEntry(
                 id: "files-copy-path",
                 title: "file_viewer.copy_path",
                 icon: .contentCopy,

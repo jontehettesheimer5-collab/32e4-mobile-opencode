@@ -267,7 +267,7 @@ struct ConnectionSetupView: View {
                 onSubmit: {
                     switch viewModel.credentialSegment {
                     case .password:
-                        usernameFocused = true
+                        passwordFocused = true
                     case .pairingCode:
                         pairingCodeFocused = true
                     }
@@ -295,7 +295,7 @@ struct ConnectionSetupView: View {
                 } else {
                     switch viewModel.credentialSegment {
                     case .password:
-                        usernameFocused = true
+                        passwordFocused = true
                     case .pairingCode:
                         pairingCodeFocused = true
                     }
@@ -310,16 +310,6 @@ struct ConnectionSetupView: View {
             credentialSegmentControl
             switch viewModel.credentialSegment {
             case .password:
-                OpenCodeTextInput(
-                    text: $viewModel.username,
-                    hint: "connection.setup.username_hint",
-                    kind: .username,
-                    enabled: !viewModel.isBusy,
-                    submitAction: .next,
-                    isFocused: $usernameFocused,
-                    onSubmit: { passwordFocused = true }
-                )
-                .id(ConnectionSetupKeyboardLayout.usernameFieldID)
                 OpenCodeTextInput(
                     text: $viewModel.password,
                     hint: "connection.setup.password_hint",
