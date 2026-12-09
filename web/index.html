@@ -210,13 +210,6 @@ main.fresh::before{background:radial-gradient(circle,var(--accent),transparent 6
 main.fresh::after{background:radial-gradient(circle,#9b6bff,transparent 65%);bottom:-35vmax;right:-20vmax;opacity:.12;animation:drift2 22s ease-in-out infinite alternate}
 @keyframes drift1{to{transform:translate(18vmax,10vmax) scale(1.15)}}@keyframes drift2{to{transform:translate(-14vmax,-12vmax) scale(.9)}}
 main.fresh>*{position:relative;z-index:1}
-.logo3d{width:96px;height:96px;margin:0 auto;perspective:500px}
-.logo3d .spin{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin3d 9s linear infinite}
-.logo3d svg{position:absolute;inset:0;width:100%!important;height:100%!important;color:var(--accent)}
-.logo3d svg:nth-child(1){transform:translateZ(-6px);opacity:.35;filter:blur(1px)}.logo3d svg:nth-child(2){transform:translateZ(0);opacity:.6}.logo3d svg:nth-child(3){transform:translateZ(6px);filter:drop-shadow(0 0 18px #d9775799)}
-@keyframes spin3d{0%{transform:rotateX(18deg) rotateY(0)}100%{transform:rotateX(18deg) rotateY(360deg)}}
-.empty h2{background:linear-gradient(90deg,var(--text),var(--accent),var(--text));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
-@keyframes shine{to{background-position:-200% 0}}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px;margin:26px auto 0;perspective:800px}
 .card3d{text-align:left;padding:14px;border-radius:12px;background:var(--raised);border:1px solid var(--line);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s;transform-style:preserve-3d;animation:msgIn .5s both}
 .card3d:nth-child(2){animation-delay:.06s}.card3d:nth-child(3){animation-delay:.12s}.card3d:nth-child(4){animation-delay:.18s}
@@ -252,11 +245,74 @@ footer.acct{display:block;padding:10px 10px calc(10px + env(safe-area-inset-bott
  #feed{padding:16px 12px 8px}
  .composer{padding:4px 8px calc(8px + env(safe-area-inset-bottom))}
  #app main.fresh #feed{padding-top:8vh}
- .empty h2{font-size:26px!important}.logo3d{width:72px;height:72px}
+ .empty h2{font-size:26px!important}.star3d{width:150px;height:150px}
  .cards{gap:8px;margin-top:18px}.card3d{padding:12px}
  dialog{width:calc(100% - 24px);max-height:85vh;overflow:auto;padding:20px}
  .msg.user .bubble{max-width:88%}
 }
+
+/* ===== signature: extruded 3D star ===== */
+.star3d{display:block;width:190px;height:190px;margin:-12px auto -18px;touch-action:none;cursor:grab}
+.star3d:active{cursor:grabbing}
+.empty h2{letter-spacing:-.02em;font-weight:600!important;color:var(--text)}
+/* ===== plugins ===== */
+.dlg-head{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.dlg-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;color:#fff;background:radial-gradient(120% 120% at 20% 10%,#f0a07f,#d97757 45%,#7a3420);box-shadow:0 8px 24px #d977574d,inset 0 1px 0 #ffffff40}
+.dlg-ico.gh{background:radial-gradient(120% 120% at 20% 10%,#5b5b66,#24242b 60%,#0d0d10);box-shadow:0 8px 24px #0006,inset 0 1px 0 #ffffff26}
+.dlg-head h2{margin:0;font-size:20px;font-weight:600}.dlg-head p{margin:2px 0 0;color:var(--weak);font-size:13px}
+#plugins,#github{max-width:560px;padding:22px;background:linear-gradient(180deg,#34332f,#2b2b29);border:1px solid #ffffff14;box-shadow:0 30px 80px #000a,inset 0 1px 0 #ffffff0f}
+@media (prefers-color-scheme:light){#plugins,#github{background:#fff;border-color:var(--line)}}
+dialog[open]{animation:dlgIn .32s cubic-bezier(.2,.9,.25,1.15)}
+@keyframes dlgIn{from{opacity:0;transform:translateY(16px) scale(.96)}}
+dialog::backdrop{background:#0b0a0999;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pl-stat{position:relative;overflow:hidden}
+.pl-stat b{font-size:26px;font-variant-numeric:tabular-nums}
+.term{margin:14px 0 4px;border-radius:12px;background:#1a1918;border:1px solid #ffffff12;overflow:hidden;font:13px/1.55 var(--mono);color:#e8e6dc}
+.term-in{display:flex;align-items:center;gap:8px;padding:10px 12px}
+.term-in .ps{color:var(--accent);white-space:nowrap}
+.term-in input{flex:1;min-width:0;border:0!important;background:none!important;padding:0!important;font:inherit;color:inherit;outline:none;border-radius:0!important}
+.term-in button{padding:6px 12px;border-radius:8px;background:var(--accent);color:#fff;font:500 13px var(--sans)}
+.term-in button:disabled{opacity:.5}
+.term-out{border-top:1px solid #ffffff12;padding:8px 12px;max-height:170px;overflow:auto}
+.term-out div{white-space:pre-wrap;animation:lineIn .18s ease-out both}
+.term-out .k-skill{color:#a8d4ff}.term-out .k-command{color:#e0b04a}.term-out .k-agent{color:#d8c8ee}.term-out .k-ok{color:#8fd080}.term-out .k-err{color:#e06a5a}
+@keyframes lineIn{from{opacity:0;transform:translateX(-6px)}}
+.pl-sugg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.pl-sugg button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:13px;transition:border-color .2s,transform .2s}
+.pl-sugg button small{color:var(--weak);font-size:11.5px;line-height:1.3}
+.pl-sugg button:hover{border-color:#d9775799;transform:translateY(-2px)}
+.pl-sugg button.done{opacity:.45;pointer-events:none}
+.pl-sec{font-size:13px;color:var(--weak);margin:16px 0 2px}
+.pl-item{gap:12px}
+.pl-badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.pl-badges i{font-style:normal;font-size:11px;padding:1px 7px;border-radius:999px;background:var(--bg);color:var(--weak)}
+.pl-item .pl-ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:#3a2d27;color:#ffaa55;font-weight:600;font-size:13px;flex:none}
+.pl-item button{padding:6px 10px;border-radius:8px}.pl-item button:hover{background:#e06a5a22}
+/* ===== github ===== */
+.gh-tiles{display:flex;justify-content:center;gap:6px;margin:10px 0 16px;perspective:600px}
+.gh-tiles span{width:42px;height:54px;border-radius:10px;display:grid;place-items:center;font:600 26px var(--mono);background:linear-gradient(180deg,#3d3c38,#2a2a28);border:1px solid #ffffff17;box-shadow:0 6px 16px #0005,inset 0 1px 0 #ffffff1a;animation:flipIn .5s cubic-bezier(.2,.9,.3,1.2) both}
+.gh-tiles span.sep{width:14px;background:none;border:0;box-shadow:none;color:var(--weak)}
+@keyframes flipIn{from{opacity:0;transform:rotateX(-90deg) translateY(-8px)}}
+.gh-steps{display:grid;gap:8px;margin:4px 0 14px}
+.gh-step{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.gh-step i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:var(--bg);color:var(--text);flex:none}
+.gh-wait{display:flex;align-items:center;gap:10px;justify-content:center;margin-top:16px;color:var(--weak);font-size:13px}
+.ring{width:18px;height:18px;border-radius:50%;border:2px solid #ffffff1f;border-top-color:var(--accent);animation:spin2 .8s linear infinite}
+.gh-hero{display:flex;flex-direction:column;align-items:center;padding:10px 0 4px;text-align:center}
+.gh-av{position:relative;width:84px;height:84px;margin-bottom:12px}
+.gh-av img{width:100%;height:100%;border-radius:50%;background:#2b2b29;object-fit:cover;position:relative;z-index:1;border:3px solid #2b2b29}
+.gh-av::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,#d97757,#ffaa55,#8fd080,#9ec8ff,#d8c8ee,#d97757);animation:spin2 4s linear infinite;filter:blur(.5px)}
+.gh-av.pop{animation:pop2 .6s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes pop2{from{transform:scale(.4);opacity:0}}
+.gh-hero b{font-size:18px}.gh-hero small{color:var(--weak);margin-top:4px}
+.gh-try{display:grid;gap:6px;margin-top:16px}
+.gh-try button{text-align:left;padding:10px 12px;border-radius:10px;background:var(--bg);font-size:14px;color:var(--muted)}.gh-try button:hover{color:var(--text)}
+.burst{position:fixed;width:8px;height:8px;border-radius:2px;pointer-events:none;z-index:99;animation:burst 1s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media (max-width:520px){.pl-sugg{grid-template-columns:repeat(2,1fr)}.gh-tiles span{width:32px;height:44px;font-size:20px}}
+a.btn{text-decoration:none}
+@media (prefers-reduced-motion:reduce){.burst{display:none}}
+@media (max-width:760px){.star3d{width:150px;height:150px;margin:-8px auto -14px}}
 </style>
 </head>
 <body>
@@ -323,8 +379,7 @@ footer.acct{display:block;padding:10px 10px calc(10px + env(safe-area-inset-bott
 <div id="drop" class="hidden">Drop files here</div>
 
 <dialog id="github">
-  <h2 style="margin-top:0">GitHub</h2>
-  <p class="sub" style="color:var(--weak);font-size:14px;margin:-6px 0 14px">Connect once. Then just say in chat: "clone my repo", "commit and push", "open a pull request".</p>
+  <div class="dlg-head"><span class="dlg-ico gh"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></span><div><h2>GitHub</h2><p>Connect once, then ask in chat to clone, commit, push or open a pull request.</p></div></div>
   <div id="ghBody"></div>
   <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px"><button class="btn ghost hidden" id="ghOut">Disconnect</button><button class="btn ghost" id="ghClose">Done</button></div>
 </dialog>
@@ -334,13 +389,11 @@ footer.acct{display:block;padding:10px 10px calc(10px + env(safe-area-inset-bott
   <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn ghost" id="usClose">Done</button></div>
 </dialog>
 <dialog id="plugins">
-  <h2 style="margin-top:0">Plugins</h2>
-  <p class="sub" style="color:var(--weak);font-size:14px;margin:-6px 0 12px">Install Claude Code plugins, skills, commands and agents from GitHub. They stay on your server.</p>
+  <div class="dlg-head"><span class="dlg-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v4"/></svg></span><div><h2>Plugins</h2><p>Claude Code plugins, skills and agents. Installed on your server, ready in every chat.</p></div></div>
   <div class="pl-stats" id="plStats"></div>
-  <form id="plForm" style="display:flex;gap:8px;margin:12px 0"><input id="plRepo" type="text" placeholder="owner/repo or github.com link" autocomplete="off" style="flex:1"><button class="btn" id="plGo">Install</button></form>
-  <div class="pl-sugg" id="plSugg"></div>
-  <pre id="plLog" class="hidden"></pre>
-  <div id="plList"></div>
+  <div class="term"><form class="term-in" id="plForm"><span class="ps">lc-plugin install</span><input id="plRepo" type="text" placeholder="owner/repo" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="GitHub repository"><button id="plGo">Install</button></form><div class="term-out hidden" id="plLog"></div></div>
+  <div class="pl-sec">Suggested</div><div class="pl-sugg" id="plSugg"></div>
+  <div class="pl-sec">Installed</div><div id="plList"></div>
   <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn ghost" id="plClose">Done</button></div>
 </dialog>
 <dialog id="settings">
@@ -487,10 +540,67 @@ function renderEmpty(){document.querySelector('main').classList.add('fresh');
   $('#title').textContent='New chat';
   const h=new Date().getHours();const greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   const ideas=[['Build a website','Landing page with animations'],['Fix a bug','Paste the error, I find the cause'],['Make a document','Word, PDF, Excel or slides'],['Review my code','/code-review with expert agents']];
-  $('#msgs').innerHTML=`<div class="empty"><div class="logo3d"><div class="spin"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div></div><h2>${greet}</h2><p>What are we building today?</p><div class="cards">${ideas.map(([a,b])=>`<button class="card3d" data-p="${esc(a)}: "><b>${esc(a)}</b><span>${esc(b)}</span></button>`).join('')}</div></div>`;
-  for(const c of document.querySelectorAll('.card3d')){c.onclick=()=>{const i=$('#input');i.value=c.dataset.p;i.focus();i.dispatchEvent(new Event('input'))};
+  $('#msgs').innerHTML=`<div class="empty"><canvas class="star3d" id="star3d" aria-hidden="true"></canvas><h2>${greet}</h2><p>What are we building today?</p><div class="cards">${ideas.map(([a,b])=>`<button class="card3d" data-p="${esc(a)}: "><b>${esc(a)}</b><span>${esc(b)}</span></button>`).join('')}</div></div>`;
+  Star3D.mount($('#star3d'));
+  for(const c of document.querySelectorAll('.card3d')){c.onclick=()=>{Star3D.spin();const i=$('#input');i.value=c.dataset.p;i.focus();i.dispatchEvent(new Event('input'))};
     c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(6px)`};c.onpointerleave=()=>{c.style.transform=''}}
 }
+
+
+// ---------- signature: extruded 3D star (canvas, flat-shaded, follows the pointer) ----------
+const Star3D=(()=>{
+  // outline of the Local Code star (same path as #star), 24 vertices
+  const P=[0,-46,5.2,-12.5,23,-40,11.8,-8.3,40,-23,12.5,-5.2,46,0,12.5,5.2,40,23,11.8,8.3,23,40,5.2,12.5,0,46,-5.2,12.5,-23,40,-11.8,8.3,-40,23,-12.5,5.2,-46,0,-12.5,-5.2,-40,-23,-11.8,-8.3,-23,-40,-5.2,-12.5];
+  const N=P.length/2,D=4.2;
+  const front=[],back=[];for(let i=0;i<N;i++){front.push([P[2*i],P[2*i+1],D]);back.push([P[2*i],P[2*i+1],-D])}
+  const faces=[{v:front,n:[0,0,1],cap:1},{v:[...back].reverse(),n:[0,0,-1],cap:1}];
+  for(let i=0;i<N;i++){const j=(i+1)%N,a=front[i],b=front[j],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy);faces.push({v:[front[i],front[j],back[j],back[i]],n:[dy/l,-dx/l,0]})}
+  const sparks=Array.from({length:46},(_,i)=>({a:i/46*Math.PI*2+Math.random()*.2,r:56+Math.random()*16,y:(Math.random()-.5)*10,s:.6+Math.random()*1.4,ph:Math.random()*6}));
+  const L=(()=>{const v=[-.45,-.55,.7],m=Math.hypot(...v);return v.map(x=>x/m)})();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cv=null,ctx=null,raf=0,yaw=.5,vel=.45,tx=0,ty=0,px=0,py=0,boost=0,drag=null,last=0;
+  function rot([x,y,z],cy,sy,cx,sx){const x1=x*cy+z*sy,z1=-x*sy+z*cy;return[x1,y*cx-z1*sx,y*sx+z1*cx]}
+  function frame(t){
+    if(!cv||!cv.isConnected){cv=null;raf=0;return}
+    const dt=Math.min(.05,(t-(last||t))/1000);last=t;
+    if(!drag){vel+=(.45-vel)*dt*1.2;yaw+=(vel+boost)*dt}
+    boost*=Math.pow(.15,dt);px+=(tx-px)*dt*4;py+=(ty-py)*dt*4;
+    const W=cv.clientWidth,H=cv.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
+    if(cv.width!==Math.round(W*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+    const sc=W/165,ox=W/2,oy=H/2,pitch=-.32+py*.45,yw=yaw+px*.6;
+    const cy=Math.cos(yw),sy=Math.sin(yw),cx=Math.cos(pitch),sx=Math.sin(pitch);
+    const proj=v=>{const k=260/(260-v[2]);return[ox+v[0]*k*sc,oy+v[1]*k*sc,v[2]]};
+    // orbiting sparks, split into behind/in front of the star
+    const sp=sparks.map(p=>{const a=p.a+t/1000*.35*p.s,v=rot([Math.cos(a)*p.r,p.y,Math.sin(a)*p.r],1,0,Math.cos(-.5),Math.sin(-.5));return[proj(rot(v,Math.cos(px*.3),Math.sin(px*.3),1,0)),p]});
+    const dot=([q,p])=>{const f=(q[2]+80)/160,tw=.55+.45*Math.sin(t/300+p.ph);ctx.globalAlpha=Math.max(0,Math.min(1,f*tw));ctx.fillStyle=f>.5?'#ffd2b8':'#d97757';ctx.beginPath();ctx.arc(q[0],q[1],(.6+f*1.4)*sc,0,7);ctx.fill()};
+    sp.filter(x=>x[0][2]<0).forEach(dot);ctx.globalAlpha=1;
+    // faces: rotate, cull, sort back to front, flat shade
+    const list=[];
+    for(const f of faces){const n=rot(f.n,cy,sy,cx,sx);if(n[2]<=0.001)continue;const vs=f.v.map(v=>rot(v,cy,sy,cx,sx));list.push({vs,n,cap:f.cap,z:vs.reduce((a,v)=>a+v[2],0)/vs.length})}
+    list.sort((a,b)=>(a.cap?1e3:a.z)-(b.cap?1e3:b.z));
+    for(const f of list){
+      const d=Math.max(0,f.n[0]*L[0]+f.n[1]*L[1]+f.n[2]*L[2]),k=f.cap?.86+.3*d:.28+.42*d;
+      const pts=f.vs.map(proj);ctx.beginPath();pts.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.closePath();
+      if(f.cap){const g=ctx.createLinearGradient(ox-50*sc,oy-50*sc,ox+50*sc,oy+50*sc);g.addColorStop(0,`rgb(${Math.min(255,255*k)|0},${Math.min(255,180*k)|0},${Math.min(255,140*k)|0})`);g.addColorStop(1,`rgb(${200*k|0},${92*k|0},${60*k|0})`);ctx.fillStyle=g;ctx.shadowColor='rgba(217,119,87,.55)';ctx.shadowBlur=26*sc}
+      else{ctx.fillStyle=`rgb(${170*k|0},${70*k|0},${44*k|0})`;ctx.shadowBlur=0}
+      ctx.fill();ctx.shadowBlur=0;
+      if(f.cap){ctx.strokeStyle=`rgba(255,226,210,${.25+.35*d})`;ctx.lineWidth=.8*sc;ctx.stroke()}
+    }
+    sp.filter(x=>x[0][2]>=0).forEach(dot);ctx.globalAlpha=1;
+    raf=reduce&&!drag&&boost<.01?0:requestAnimationFrame(frame);
+  }
+  function mount(c){
+    cv=c;ctx=c.getContext('2d');last=0;
+    c.onpointermove=e=>{const r=c.getBoundingClientRect();if(drag){const dx=e.clientX-drag.x;drag.x=e.clientX;yaw+=dx*.012;vel=dx*.6;}tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5};
+    c.onpointerdown=e=>{drag={x:e.clientX};c.setPointerCapture(e.pointerId);if(!raf)raf=requestAnimationFrame(frame)};
+    c.onpointerup=c.onpointercancel=()=>{drag=null};
+    c.onpointerleave=()=>{tx=ty=0};
+    if(!mount.once){mount.once=1;addEventListener('pointermove',e=>{if(!cv||drag)return;const r=cv.getBoundingClientRect();tx=Math.max(-.6,Math.min(.6,(e.clientX-r.left-r.width/2)/innerWidth));ty=Math.max(-.6,Math.min(.6,(e.clientY-r.top-r.height/2)/innerHeight))},{passive:true})}
+    if(!raf)raf=requestAnimationFrame(frame);
+  }
+  return{mount,spin(){boost=9;if(cv&&!raf)raf=requestAnimationFrame(frame)}};
+})();
 
 // ---------- messages ----------
 async function refresh(){
@@ -633,26 +743,36 @@ async function serverShell(command){
     return (r.parts||[]).map(p=>p.state?.output??p.state?.metadata?.output??'').join('\n').trim()}
   finally{api('/session/'+s.id,{method:'DELETE'}).catch(()=>{})}
 }
-const PL_SUGG=[['Feature dev','anthropics/claude-plugins-official/plugins/feature-dev'],['Code review','anthropics/claude-plugins-official/plugins/code-review'],['PR toolkit','anthropics/claude-plugins-official/plugins/pr-review-toolkit'],['Security','anthropics/claude-plugins-official/plugins/security-guidance'],['Frontend design','anthropics/claude-plugins-official/plugins/frontend-design'],['Anthropic skills','anthropics/skills']];
+const PL_SUGG=[['Feature dev','Plan, explore and build features with 3 agents','anthropics/claude-plugins-official/plugins/feature-dev'],['Code review','Review changes for bugs before you ship','anthropics/claude-plugins-official/plugins/code-review'],['PR toolkit','6 reviewers: tests, types, errors, comments','anthropics/claude-plugins-official/plugins/pr-review-toolkit'],['Security','Warns about risky code while editing','anthropics/claude-plugins-official/plugins/security-guidance'],['Frontend design','Bold, distinctive web design','anthropics/claude-plugins-official/plugins/frontend-design'],['Docs & files','Word, PDF, Excel, slides and more','anthropics/skills']];
+const plId=r=>r.replace(/^https?:\/\/github\.com\//,'').replace(/\/tree\/[^/]+/,'').replace(/\/$/,'').replace(/\//g,'__');
+function countUp(el,n){const t0=performance.now();const tick=t=>{const k=Math.min(1,(t-t0)/600);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 async function renderPlugins(){
-  $('#plSugg').innerHTML=PL_SUGG.map(([n,r])=>`<button type="button" data-r="${esc(r)}">+ ${esc(n)}</button>`).join('');
-  for(const b of $('#plSugg').children)b.onclick=()=>{$('#plRepo').value=b.dataset.r;$('#plForm').requestSubmit()};
-  $('#plStats').innerHTML='<div class="pl-stat"><b>…</b><span>Skills</span></div><div class="pl-stat"><b>…</b><span>Commands</span></div><div class="pl-stat"><b>…</b><span>Agents</span></div>';
-  try{const [sk,cm,ag]=await Promise.all([api('/skill'),api('/command'),api('/agent')]);
+  $('#plStats').innerHTML=['Skills','Commands','Agents'].map(l=>`<div class="pl-stat"><b>–</b><span>${l}</span></div>`).join('');
+  api('/skill').then(sk=>Promise.all([sk,api('/command'),api('/agent')])).then(([sk,cm,ag])=>{
     const nAg=ag.filter(a=>a.mode!=='primary'&&!['compaction','summary','title'].includes(a.name)).length;
-    $('#plStats').innerHTML=[[sk.length,'Skills'],[cm.length,'Commands'],[nAg,'Agents']].map(([n,l])=>`<div class="pl-stat"><b>${n}</b><span>${l}</span></div>`).join('')}catch(e){}
-  $('#plList').innerHTML='<div class="pl-item"><small>Loading installed plugins…</small></div>';
-  try{const out=await serverShell('lc-plugin list');const rows=out.split('\n').filter(l=>l.trim());
-    $('#plList').innerHTML=rows.length?rows.map(l=>{const [id,n]=l.split(' ');return `<div class="pl-item"><span>${esc(id.split('__').slice(-1)[0])} <small>${esc(id.split('__').slice(0,2).join('/'))} · ${esc(n)} items</small></span><button type="button" data-id="${esc(id)}">Remove</button></div>`}).join(''):'<div class="pl-item"><small>No plugins installed yet.</small></div>';
+    [sk.length,cm.length,nAg].forEach((n,i)=>countUp($('#plStats').children[i].querySelector('b'),n))}).catch(()=>{});
+  let ids=[];
+  $('#plList').innerHTML='<div class="pl-item"><span class="ring"></span><small>Loading…</small></div>';
+  try{const out=await serverShell('lc-plugin list');const rows=out.split('\n').filter(l=>l.trim()).map(l=>l.split(' '));ids=rows.map(r=>r[0]);
+    $('#plList').innerHTML=rows.length?rows.map(([id,n,sk,cm,ag])=>{const parts=id.split('__'),name=parts.slice(-1)[0],src='@'+parts[0];
+      const b=[[+sk,'skill'],[+cm,'command'],[+ag,'agent']].filter(x=>x[0]).map(([c,l])=>`<i>${c} ${l}${c>1?'s':''}</i>`).join('');
+      return `<div class="pl-item"><span class="pl-ic">${esc(name[0].toUpperCase())}</span><span>${esc(name)}<div class="pl-badges"><i>${esc(src)}</i>${b}</div></span><button type="button" data-id="${esc(id)}">Remove</button></div>`}).join('')
+      :'<div class="pl-item"><small>Nothing installed yet. Pick a suggestion above or paste a GitHub repo.</small></div>';
     for(const b of $('#plList').querySelectorAll('button'))b.onclick=async()=>{b.textContent='Removing…';b.disabled=true;await serverShell('lc-plugin remove '+b.dataset.id);await api('/instance/dispose',{method:'POST'}).catch(()=>{});renderPlugins()}}
-  catch(e){$('#plList').innerHTML=`<div class="pl-item"><small>${esc(e.message)}</small></div>`}
+  catch(e){$('#plList').innerHTML=`<div class="pl-item"><small>Could not read plugins: ${esc(e.message)}</small></div>`}
+  $('#plSugg').innerHTML=PL_SUGG.map(([n,d,r])=>`<button type="button" data-r="${esc(r)}" class="${ids.includes(plId(r))?'done':''}"><b>${ids.includes(plId(r))?'✓ ':''}${esc(n)}</b><small>${esc(d)}</small></button>`).join('');
+  for(const b of $('#plSugg').children)b.onclick=()=>{$('#plRepo').value=b.dataset.r;$('#plForm').requestSubmit()};
 }
+async function playLog(text){const log=$('#plLog');log.innerHTML='';
+  for(const line of text.split('\n').filter(Boolean)){const k=line.match(/^(skill|command|agent)\s/)?.[1];const d=document.createElement('div');
+    d.className=k?'k-'+k:/^installed|^removed/.test(line)?'k-ok':/fail|not found|nothing|usage/.test(line)?'k-err':'';d.textContent=(k?'+ ':'')+line.replace(/\s+/,' ');log.append(d);log.scrollTop=log.scrollHeight;await new Promise(z=>setTimeout(z,45))}}
 $('#pluginsBtn').onclick=()=>{$('#plLog').classList.add('hidden');$('#plugins').showModal();renderPlugins()};
 $('#plClose').onclick=()=>$('#plugins').close();
-$('#plForm').onsubmit=async e=>{e.preventDefault();const repo=$('#plRepo').value.trim();if(!/^[\w.\-\/:@]+$/.test(repo))return;
-  const log=$('#plLog');log.classList.remove('hidden');log.textContent='Installing '+repo+' …';$('#plGo').disabled=true;
-  try{log.textContent=await serverShell("lc-plugin install '"+repo+"'")||'Done';await api('/instance/dispose',{method:'POST'}).catch(()=>{});$('#plRepo').value='';renderPlugins()}
-  catch(err){log.textContent=err.message}finally{$('#plGo').disabled=false}};
+$('#plForm').onsubmit=async e=>{e.preventDefault();const repo=$('#plRepo').value.trim();const log=$('#plLog');
+  if(!/^[\w.\-\/:@]+$/.test(repo)){log.classList.remove('hidden');log.innerHTML='<div class="k-err">Enter a GitHub repo like owner/repo or a github.com link.</div>';return}
+  log.classList.remove('hidden');log.innerHTML=`<div>Downloading ${esc(repo)} <span class="ring" style="display:inline-block;width:11px;height:11px;vertical-align:-1px"></span></div>`;$('#plGo').disabled=true;
+  try{await playLog(await serverShell("lc-plugin install '"+repo+"'")||'Done');await api('/instance/dispose',{method:'POST'}).catch(()=>{});$('#plRepo').value='';renderPlugins()}
+  catch(err){log.innerHTML=`<div class="k-err">${esc(err.message)}</div>`}finally{$('#plGo').disabled=false}};
 
 // ---------- GitHub ----------
 let ghUser=null;
@@ -661,16 +781,29 @@ async function ghStatus(quiet){
   $('#githubBtn').classList.toggle('on',!!ghUser);$('#ghLabel').textContent=ghUser?'@'+ghUser:'GitHub';
   if(!quiet)renderGh();
 }
-function renderGh(code){
+function confetti(el){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=el.getBoundingClientRect(),cs=['#d97757','#ffaa55','#8fd080','#9ec8ff','#d8c8ee','#faf9f5'];
+  for(let i=0;i<46;i++){const d=document.createElement('i');d.className='burst';const a=Math.random()*Math.PI*2,v=80+Math.random()*140;
+    d.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;background:${cs[i%cs.length]};--x:${Math.cos(a)*v}px;--y:${Math.sin(a)*v+60}px;--r:${Math.random()*720}deg;animation-delay:${Math.random()*80}ms`;
+    document.body.append(d);setTimeout(()=>d.remove(),1300)}}
+const GH_TRY=['Clone my repo and show me the structure','Commit and push my changes','Open a pull request for this work'];
+function renderGh(code,fresh){
   const b=$('#ghBody');$('#ghOut').classList.toggle('hidden',!ghUser);
-  if(ghUser){b.innerHTML=`<div class="ghok"><img src="https://github.com/${esc(ghUser)}.png?size=80" alt=""><div><b>@${esc(ghUser)}</b><div style="color:var(--weak);font-size:13px">Connected. Local Code can clone, commit and push.</div></div></div>`;return}
-  if(code){b.innerHTML=`<p style="margin:0 0 4px;font-size:14px">1. Copy this code</p><div class="ghcode" id="ghCode">${esc(code)}</div><p style="margin:0 0 8px;font-size:14px">2. Open GitHub, paste it and press Authorize</p><div class="ghrow"><button class="btn ghost" id="ghCopy">Copy code</button><a class="btn" href="https://github.com/login/device" target="_blank" rel="noopener">Open GitHub</a></div><p class="thinking" style="margin-top:14px"><svg><use href="#star"/></svg> Waiting for GitHub…</p>`;
+  if(ghUser){b.innerHTML=`<div class="gh-hero"><div class="gh-av${fresh?' pop':''}"><img src="https://github.com/${esc(ghUser)}.png?size=168" alt=""></div><b>@${esc(ghUser)}</b><small>Connected. Local Code can now work with your repositories.</small></div>
+      <div class="pl-sec">Try in chat</div><div class="gh-try">${GH_TRY.map(t=>`<button type="button">${esc(t)}</button>`).join('')}</div>`;
+    for(const t of b.querySelectorAll('.gh-try button'))t.onclick=()=>{$('#github').close();$('#newBtn').click();$('#input').value=t.textContent;$('#input').focus()};
+    if(fresh)setTimeout(()=>confetti(b.querySelector('.gh-av')),120);return}
+  if(code){b.innerHTML=`<div class="gh-steps"><div class="gh-step"><i>1</i>Copy this code</div></div>
+      <div class="gh-tiles">${[...code].map((c,i)=>`<span class="${c==='-'?'sep':''}" style="animation-delay:${i*55}ms">${esc(c)}</span>`).join('')}</div>
+      <div class="gh-steps"><div class="gh-step"><i>2</i>Open GitHub, paste it and press Authorize</div></div>
+      <div class="ghrow"><button class="btn ghost" id="ghCopy">Copy code</button><a class="btn" href="https://github.com/login/device" target="_blank" rel="noopener">Open GitHub</a></div>
+      <div class="gh-wait"><span class="ring"></span>Waiting for you to authorize…</div>`;
     $('#ghCopy').onclick=()=>{navigator.clipboard?.writeText(code);$('#ghCopy').textContent='Copied'};return}
-  b.innerHTML='<button class="btn wide" id="ghGo" style="margin-top:0">Connect GitHub</button>';
-  $('#ghGo').onclick=async()=>{$('#ghGo').textContent='Starting…';$('#ghGo').disabled=true;
+  b.innerHTML=`<div class="gh-steps"><div class="gh-step"><i>1</i>Get a one-time code</div><div class="gh-step"><i>2</i>Enter it on github.com</div><div class="gh-step"><i>3</i>Ask Local Code to push your work</div></div><button class="btn wide" id="ghGo" style="margin-top:6px">Connect GitHub</button>`;
+  $('#ghGo').onclick=async()=>{$('#ghGo').innerHTML='<span class="ring" style="border-top-color:#fff"></span>';$('#ghGo').disabled=true;
     try{const out=await serverShell('lc-github login');const c=(out.match(/CODE=(\S+)/)||[])[1];
       if(!c){await ghStatus();return}
-      renderGh(c);const res=await serverShell('lc-github wait');await ghStatus();if(!ghUser)b.insertAdjacentHTML('beforeend',`<p class="error">${esc(res||'Not connected yet. Try again.')}</p>`)}
+      renderGh(c);let res='';for(let i=0;i<3&&!ghUser;i++){res=await serverShell('lc-github wait');await ghStatus(true)}
+      if(ghUser)renderGh(null,true);else b.insertAdjacentHTML('beforeend',`<p class="error">${esc(res||'Not connected yet.')} Open GitHub and enter the code, then press Connect GitHub again.</p>`)}
     catch(e){b.innerHTML=`<p class="error">${esc(e.message)}</p>`}}
 }
 $('#githubBtn').onclick=()=>{$('#github').showModal();renderGh();ghStatus()};

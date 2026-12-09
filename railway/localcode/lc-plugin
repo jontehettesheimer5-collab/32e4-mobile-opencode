@@ -15,7 +15,8 @@ norm() { # strip URL parts -> owner/repo[/path], ref
 
 case "$1" in
 list)
-  for f in "$DB"/*.list; do [ -e "$f" ] || continue; n=$(basename "$f" .list); echo "$n $(wc -l < "$f")"; done ;;
+  for f in "$DB"/*.list; do [ -e "$f" ] || continue; n=$(basename "$f" .list)
+    echo "$n $(wc -l < "$f") $(grep -c '/skill/' "$f") $(grep -c '/command/' "$f") $(grep -c '/agent/' "$f")"; done ;;
 remove)
   f="$DB/$2.list"; [ -f "$f" ] || { echo "not installed: $2"; exit 1; }
   while read -r p; do rm -rf "$p"; done < "$f"; rm -f "$f"; echo "removed $2" ;;
