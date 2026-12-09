@@ -3,6 +3,7 @@
 #   lc-plugin install <owner/repo>[@ref][/sub/path]   or a github.com URL
 #   lc-plugin remove <owner__repo>
 #   lc-plugin list
+#   lc-plugin drop <skill-name>     delete one skill but keep the rest of its plugin
 set -e
 LC=/workspace/.localcode
 DB=$LC/plugins
@@ -20,6 +21,9 @@ list)
 remove)
   f="$DB/$2.list"; [ -f "$f" ] || { echo "not installed: $2"; exit 1; }
   while read -r p; do rm -rf "$p"; done < "$f"; rm -f "$f"; echo "removed $2" ;;
+drop)
+  [ -n "$2" ] && [ -d "$LC/skill/$2" ] || { echo "no skill: $2"; exit 1; }
+  rm -rf "$LC/skill/$2"; for f in "$DB"/*.list; do [ -e "$f" ] && sed -i "\\#/skill/$2\$#d" "$f"; done; echo "dropped $2" ;;
 install)
   spec=$(norm "$2"); [ -n "$spec" ] || { echo "usage: lc-plugin install owner/repo"; exit 1; }
   ownerrepo=$(echo "$spec" | cut -d/ -f1-2 | cut -d@ -f1)
@@ -49,5 +53,5 @@ install)
   rm -rf "$tmp"
   if [ "$n" = 0 ]; then rm -f "$list"; echo "nothing to install in $ownerrepo"; exit 1; fi
   echo "installed $n items from $ownerrepo as $id" ;;
-*) echo "usage: lc-plugin install|remove|list"; exit 1 ;;
+*) echo "usage: lc-plugin install|remove|drop|list"; exit 1 ;;
 esac

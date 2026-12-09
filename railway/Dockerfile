@@ -1,9 +1,14 @@
-# opencode server for 32e4 Code, deployable on Railway.
-FROM node:22-slim
-RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates curl \
- && rm -rf /var/lib/apt/lists/* \
- && npm install -g opencode-ai@latest
+# Local Code server: opencode plus the Local Code rules, plugin manager and GitHub login.
+# Prebuilt image: ghcr.io/jontehettesheimer5-collab/localcode-server:latest
+FROM ghcr.io/anomalyco/opencode:latest
+RUN apk add --no-cache git github-cli openssh-client ca-certificates
+COPY localcode/ /opt/localcode/
+RUN chmod +x /opt/localcode/start.sh /opt/localcode/lc-plugin /opt/localcode/lc-github \
+ && ln -sf /opt/localcode/lc-plugin /usr/local/bin/lc-plugin \
+ && ln -sf /opt/localcode/lc-github /usr/local/bin/lc-github
+ENV OPENCODE_SERVER_USERNAME=localcode
 WORKDIR /workspace
-ENV OPENCODE_SERVER_USERNAME=opencode
-# Railway injects PORT. OPENCODE_SERVER_PASSWORD must be set as a Railway variable.
-CMD ["sh", "-c", "test -n \"$OPENCODE_SERVER_PASSWORD\" || { echo 'Set OPENCODE_SERVER_PASSWORD'; exit 1; }; exec opencode serve --hostname 0.0.0.0 --port ${PORT:-4096}"]
+VOLUME /workspace
+EXPOSE 4096
+# OPENCODE_SERVER_PASSWORD must be set; the server refuses to start without it.
+ENTRYPOINT ["/bin/sh", "/opt/localcode/start.sh"]

@@ -1,0 +1,56 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "provider": {
+    "opencode": {
+      "models": {
+        "big-pickle": {
+          "name": "Opium 5.5"
+        },
+        "nemotron-3.5-super-vl-free": {
+          "name": "Opium 5.0"
+        },
+        "mimo-v2.6-flash-free": {
+          "name": "Opium 4.8"
+        },
+        "hy4-flash-free": {
+          "name": "Coled 5.5"
+        },
+        "muse-ember-1.1-free": {
+          "name": "Coled 5.0"
+        },
+        "seaglass-alpha-free": {
+          "name": "Coled 4.8"
+        },
+        "tidepool-alpha-free": {
+          "name": "Zyper 5.5"
+        },
+        "tinsel-alpha-free": {
+          "name": "Zyper 5.0"
+        },
+        "subq-savant-1.4-free": {
+          "name": "Zyper 4.8"
+        },
+        "iceman-free": {
+          "name": "Futur 5.5"
+        },
+        "flint-v1.1-free": {
+          "name": "Futur 5.0"
+        },
+        "nemotron-3.5-lightning-free": {
+          "name": "Futur 4.8"
+        }
+      }
+    }
+  },
+  "agent": {
+    "chat": {
+      "mode": "primary",
+      "description": "Local Chat: talk, write, explain and plan without touching files",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      }
+    }
+  }
+}
