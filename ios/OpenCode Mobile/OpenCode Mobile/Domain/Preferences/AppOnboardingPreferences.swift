@@ -8,7 +8,7 @@ final class AppOnboardingPreferences {
     static let shared = AppOnboardingPreferences()
 
     private enum StorageKeys {
-        static let completed = "appOnboardingCompleted"
+        static let completed = "localCodeOnboardingCompleted"
     }
 
     private let defaults: UserDefaults

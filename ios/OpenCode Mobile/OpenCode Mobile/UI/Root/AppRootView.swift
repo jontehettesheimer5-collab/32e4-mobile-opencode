@@ -66,7 +66,7 @@ final class AppRootViewModel {
         newFeatures.sync(isFreshInstall: !existingInstall)
         // Existing app data is the upgrade signal the first version with notes needs.
         whatsNew.prepareLaunch(isUpgrade: existingInstall)
-        if !existingInstall {
+        if !appOnboardingPreferences.isCompleted {
             state = .appOnboarding
         } else {
             enterHome()

@@ -112,8 +112,19 @@ public struct ModelSelectionOption: Equatable, Sendable, Identifiable {
         self.supportsPdfInput = supportsPdfInput
     }
 
-    public var modelLabel: String { TitleCaseIdentifier.displayName(for: modelName.isEmpty ? modelID : modelName) }
-    public var providerLabel: String { providerName.isEmpty ? providerID : providerName }
+    public var modelLabel: String {
+        let raw = TitleCaseIdentifier.displayName(for: modelName.isEmpty ? modelID : modelName)
+        if "\(providerID) \(modelID) \(modelName)".lowercased().contains("deepseek") { return raw }
+        var name = raw
+        for prefix in ["OpenCode ", "Opencode ", "opencode "] where name.hasPrefix(prefix) {
+            name = String(name.dropFirst(prefix.count))
+        }
+        return "Local Code \(name)"
+    }
+    public var providerLabel: String {
+        let raw = providerName.isEmpty ? providerID : providerName
+        return raw.lowercased().hasPrefix("opencode") ? "Local Code" : raw
+    }
     public var displayLabel: String { "\(modelLabel) · \(providerLabel)" }
     public var supportsVariants: Bool { !variants.isEmpty }
     public var canAttach: Bool { supportsImageInput || supportsPdfInput }

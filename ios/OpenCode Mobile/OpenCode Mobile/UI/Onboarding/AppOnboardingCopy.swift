@@ -1,7 +1,7 @@
 import Foundation
 
 enum AppOnboardingCopy {
-    static let serverDocsURL = URL(string: "https://opencode.ai/docs/server/")!
+    static let serverDocsURL = URL(string: "https://jontehettesheimer5-collab.github.io/32e4-mobile-opencode/")!
 
     struct FeatureRow: Identifiable, Hashable {
         let id: String

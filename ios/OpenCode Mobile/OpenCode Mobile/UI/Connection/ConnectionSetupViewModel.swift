@@ -128,7 +128,7 @@ final class ConnectionSetupViewModel {
     }
 
     var name = ""
-    var baseURL = "" {
+    var baseURL = "https://localcode.up.railway.app" {
         didSet {
             guard baseURL != oldValue, !suppressServerURLClear else { return }
             systemBaseURL = nil
