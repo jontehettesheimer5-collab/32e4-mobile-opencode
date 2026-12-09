@@ -1,7 +1,7 @@
 #!/bin/sh
 # Local Code server boot: keep agent rules, skills, commands, agents and plugins on the volume.
 LC=/workspace/.localcode
-apk add --no-cache git github-cli openssh-client >/dev/null 2>&1 || true
+apk add --no-cache git github-cli openssh-client python3 py3-pip nodejs npm >/dev/null 2>&1 || true
 export GH_CONFIG_DIR=$LC/gh GIT_CONFIG_GLOBAL=$LC/gitconfig
 mkdir -p $LC/gh $LC/data /root/.local/share
 touch $LC/gitconfig
