@@ -112,14 +112,13 @@ public struct ModelSelectionOption: Equatable, Sendable, Identifiable {
         self.supportsPdfInput = supportsPdfInput
     }
 
+    /// The server names Local Code models (Opium, Coled, Zyper, Futur); other names show as they are.
     public var modelLabel: String {
-        let raw = TitleCaseIdentifier.displayName(for: modelName.isEmpty ? modelID : modelName)
-        if "\(providerID) \(modelID) \(modelName)".lowercased().contains("deepseek") { return raw }
-        var name = raw
+        var name = TitleCaseIdentifier.displayName(for: modelName.isEmpty ? modelID : modelName)
         for prefix in ["OpenCode ", "Opencode ", "opencode "] where name.hasPrefix(prefix) {
             name = String(name.dropFirst(prefix.count))
         }
-        return "Local Code \(name)"
+        return name
     }
     public var providerLabel: String {
         let raw = providerName.isEmpty ? providerID : providerName
