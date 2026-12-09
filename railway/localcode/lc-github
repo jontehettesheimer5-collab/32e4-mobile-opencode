@@ -1,0 +1,45 @@
+#!/bin/sh
+# Local Code GitHub connection (device login; the token stays in the server volume).
+#   lc-github login    start login, prints the one-time code and link
+#   lc-github wait     wait up to 2 minutes for the user to finish the login
+#   lc-github status   show the connected account
+#   lc-github logout
+export GH_CONFIG_DIR=${GH_CONFIG_DIR:-/workspace/.localcode/gh}
+export GIT_CONFIG_GLOBAL=${GIT_CONFIG_GLOBAL:-/workspace/.localcode/gitconfig}
+LOG=/workspace/.localcode/gh-login.log
+finish() {
+  gh auth setup-git >/dev/null 2>&1
+  u=$(gh api user --jq .login 2>/dev/null) || return 1
+  id=$(gh api user --jq .id 2>/dev/null)
+  git config --global user.name "$u"
+  git config --global user.email "$id+$u@users.noreply.github.com"
+  git config --global init.defaultBranch main
+  echo "connected as $u"
+}
+case "$1" in
+login)
+  if gh auth status >/dev/null 2>&1; then finish; exit 0; fi
+  # a login is already waiting: show the same code again instead of starting over
+  if pgrep -f "gh auth login" >/dev/null 2>&1 && grep -q "one-time code" "$LOG" 2>/dev/null; then
+    echo "CODE=$(sed -n 's/.*one-time code: \([A-Z0-9-]*\).*/\1/p' "$LOG")"; echo "URL=https://github.com/login/device"; exit 0
+  fi
+  pkill -f "gh auth login" 2>/dev/null
+  : > "$LOG"
+  setsid sh -c 'echo | gh auth login --hostname github.com --git-protocol https --web --scopes repo,workflow,read:org >> "$0" 2>&1 && lc-github finish >> "$0" 2>&1' "$LOG" </dev/null >/dev/null 2>&1 &
+  i=0; while [ $i -lt 20 ] && ! grep -q "one-time code" "$LOG"; do sleep 0.5; i=$((i+1)); done
+  code=$(sed -n 's/.*one-time code: \([A-Z0-9-]*\).*/\1/p' "$LOG")
+  [ -n "$code" ] || { cat "$LOG"; exit 1; }
+  echo "CODE=$code"
+  echo "URL=https://github.com/login/device"
+  echo "Open the link, enter the code and allow access. Then run: lc-github wait" ;;
+wait)
+  i=0; while [ $i -lt 60 ]; do grep -q "connected as" "$LOG" 2>/dev/null && { grep "connected as" "$LOG"; exit 0; }; sleep 2; i=$((i+1)); done
+  gh auth status >/dev/null 2>&1 && finish && exit 0
+  echo "not connected yet"; exit 1 ;;
+finish) finish ;;
+status)
+  if gh auth status >/dev/null 2>&1; then echo "connected as $(gh api user --jq .login)"; else echo "not connected"; exit 1; fi ;;
+logout)
+  gh auth logout --hostname github.com >/dev/null 2>&1; rm -f "$LOG"; echo "logged out" ;;
+*) echo "usage: lc-github login|wait|status|logout"; exit 1 ;;
+esac

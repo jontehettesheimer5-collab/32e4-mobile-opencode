@@ -1,0 +1,52 @@
+#!/bin/sh
+# Local Code plugin manager: installs Claude Code plugins (skills, commands, agents) from GitHub.
+#   lc-plugin install <owner/repo>[@ref][/sub/path]   or a github.com URL
+#   lc-plugin remove <owner__repo>
+#   lc-plugin list
+set -e
+LC=/workspace/.localcode
+DB=$LC/plugins
+mkdir -p "$DB" "$LC/skill" "$LC/command" "$LC/agent"
+
+norm() { # strip URL parts -> owner/repo[/path], ref
+  s=$(echo "$1" | sed -e 's#^https\?://github.com/##' -e 's#\.git$##' -e 's#/$##' -e 's#/tree/\([^/]*\)#@\1#')
+  echo "$s"
+}
+
+case "$1" in
+list)
+  for f in "$DB"/*.list; do [ -e "$f" ] || continue; n=$(basename "$f" .list); echo "$n $(wc -l < "$f")"; done ;;
+remove)
+  f="$DB/$2.list"; [ -f "$f" ] || { echo "not installed: $2"; exit 1; }
+  while read -r p; do rm -rf "$p"; done < "$f"; rm -f "$f"; echo "removed $2" ;;
+install)
+  spec=$(norm "$2"); [ -n "$spec" ] || { echo "usage: lc-plugin install owner/repo"; exit 1; }
+  ownerrepo=$(echo "$spec" | cut -d/ -f1-2 | cut -d@ -f1)
+  ref=HEAD; case "$spec" in *@*) ref=$(echo "$spec" | sed 's#.*@##' | cut -d/ -f1);; esac
+  sub=$(echo "$spec" | sed 's#@[^/]*##' | cut -d/ -f3-)
+  id=$(echo "$ownerrepo${sub:+/$sub}" | sed 's#/#__#g')
+  tmp=$(mktemp -d)
+  wget -q -O "$tmp/a.tgz" "https://codeload.github.com/$ownerrepo/tar.gz/$ref" || { echo "download failed: $ownerrepo"; rm -rf "$tmp"; exit 1; }
+  tar -xzf "$tmp/a.tgz" -C "$tmp"; rm "$tmp/a.tgz"
+  root=$(find "$tmp" -mindepth 1 -maxdepth 1 -type d | head -1); [ -n "$sub" ] && root="$root/$sub"
+  [ -d "$root" ] || { echo "path not found: $sub"; rm -rf "$tmp"; exit 1; }
+  list="$DB/$id.list"; : > "$list"; n=0
+  # skills: any folder holding SKILL.md
+  for s in $(find "$root" -name SKILL.md -not -path '*/node_modules/*' -not -path '*/.git/*'); do
+    d=$(dirname "$s"); name=$(basename "$d"); dest="$LC/skill/$name"
+    rm -rf "$dest"; cp -r "$d" "$dest"; echo "$dest" >> "$list"; n=$((n+1)); echo "skill  $name"
+  done
+  # commands and agents: markdown files in commands/ and agents/ folders
+  for kind in command agent; do
+    for f in $(find "$root" -path "*/${kind}s/*.md" -not -path '*/node_modules/*' -not -name README.md -not -path '*/skills/*'); do
+      name=$(basename "$f"); dest="$LC/$kind/$name"
+      # keep only the description in the frontmatter; Claude-only keys (model aliases, tool lists) do not apply here
+      awk -v kind="$kind" 'NR==1&&/^---/{fm=1;print;next} fm&&/^---/{fm=0;if(kind=="agent")print "mode: subagent";print;next} fm{if(/^description:/){v=$0;sub(/^description:[ \t]*/,"",v);if(v~/^[|>]/)v="Installed command";gsub(/^["\047]|["\047]$/,"",v);gsub(/\\/,"\\\\",v);gsub(/"/,"\\\"",v);print "description: \"" v "\""};next} {print}' "$f" > "$dest"
+      echo "$dest" >> "$list"; n=$((n+1)); echo "$kind $(basename "$name" .md)"
+    done
+  done
+  rm -rf "$tmp"
+  if [ "$n" = 0 ]; then rm -f "$list"; echo "nothing to install in $ownerrepo"; exit 1; fi
+  echo "installed $n items from $ownerrepo as $id" ;;
+*) echo "usage: lc-plugin install|remove|list"; exit 1 ;;
+esac

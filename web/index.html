@@ -193,6 +193,70 @@ input[type=text],input[type=url],input[type=password],select,#search,#modelSearc
 dialog{border-radius:16px}
 #modelPop{border-radius:12px}
 .sess{display:flex;align-items:center;gap:12px}.sess .lt{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:14px;font-weight:600}.sess .st{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* plugins */
+#plugins{max-width:520px}
+.pl-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pl-stat{background:var(--bg);border-radius:12px;padding:12px;text-align:center}.pl-stat b{display:block;font-size:22px;font-weight:600;color:var(--accent)}.pl-stat span{font-size:13px;color:var(--weak)}
+.pl-sugg{display:flex;flex-wrap:wrap;gap:6px}.pl-sugg button{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.pl-sugg button:hover{color:var(--text);border-color:var(--accent)}
+#plLog{background:var(--bg);border-radius:12px;padding:10px 12px;font:12px/1.5 var(--mono);max-height:180px;overflow:auto;white-space:pre-wrap;margin:12px 0 0}
+.pl-item{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line);font-size:14px}.pl-item span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.pl-item small{color:var(--weak)}.pl-item button{color:var(--err);font-size:13px}
+/* motion + 3d */
+@keyframes msgIn{from{opacity:0;transform:translateY(10px) scale(.99)}}
+.msg{animation:msgIn .35s cubic-bezier(.2,.8,.2,1) both}
+main.fresh{position:relative;overflow:hidden}
+main.fresh::before,main.fresh::after{content:"";position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.22;pointer-events:none;z-index:0}
+main.fresh::before{background:radial-gradient(circle,var(--accent),transparent 65%);top:-30vmax;left:-15vmax;animation:drift1 18s ease-in-out infinite alternate}
+main.fresh::after{background:radial-gradient(circle,#9b6bff,transparent 65%);bottom:-35vmax;right:-20vmax;opacity:.12;animation:drift2 22s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate(18vmax,10vmax) scale(1.15)}}@keyframes drift2{to{transform:translate(-14vmax,-12vmax) scale(.9)}}
+main.fresh>*{position:relative;z-index:1}
+.logo3d{width:96px;height:96px;margin:0 auto;perspective:500px}
+.logo3d .spin{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:spin3d 9s linear infinite}
+.logo3d svg{position:absolute;inset:0;width:100%!important;height:100%!important;color:var(--accent)}
+.logo3d svg:nth-child(1){transform:translateZ(-6px);opacity:.35;filter:blur(1px)}.logo3d svg:nth-child(2){transform:translateZ(0);opacity:.6}.logo3d svg:nth-child(3){transform:translateZ(6px);filter:drop-shadow(0 0 18px #d9775799)}
+@keyframes spin3d{0%{transform:rotateX(18deg) rotateY(0)}100%{transform:rotateX(18deg) rotateY(360deg)}}
+.empty h2{background:linear-gradient(90deg,var(--text),var(--accent),var(--text));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:-200% 0}}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:560px;margin:26px auto 0;perspective:800px}
+.card3d{text-align:left;padding:14px;border-radius:12px;background:var(--raised);border:1px solid var(--line);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,border-color .25s;transform-style:preserve-3d;animation:msgIn .5s both}
+.card3d:nth-child(2){animation-delay:.06s}.card3d:nth-child(3){animation-delay:.12s}.card3d:nth-child(4){animation-delay:.18s}
+.card3d b{display:block;font-size:14px;font-weight:500;color:var(--text);transform:translateZ(18px)}.card3d span{font-size:13px;color:var(--weak);transform:translateZ(10px);display:block;margin-top:3px}
+.card3d:hover{border-color:#d9775780;box-shadow:0 14px 30px #0000003d}
+#sendBtn{transition:transform .15s}#sendBtn:active{transform:scale(.9)}
+.box{transition:box-shadow .3s,transform .3s}.box:focus-within{box-shadow:0 10px 40px #d977572b}
+@media (max-width:520px){.cards{grid-template-columns:1fr}}
+
+/* account footer */
+footer.acct{display:block;padding:10px 10px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.who{display:flex;align-items:center;gap:10px;padding:4px 4px 10px}
+.av{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#d97757,#9b4a2f);color:#fff;flex:none;box-shadow:0 4px 14px #d977574d}
+.whot{flex:1;min-width:0}.whot b{display:block;font-size:14px;font-weight:500}.whot small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--weak);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--weak);flex:none}.dot.ok{background:#7ab86a;box-shadow:0 0 0 3px #7ab86a33;animation:pulse 2.4s infinite}.dot.bad{background:var(--err)}
+.ib{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:var(--weak)}.ib:hover{background:var(--raised);color:var(--err)}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.tools button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:10px;color:var(--muted);font-size:11px;transition:background .15s,color .15s,transform .15s}
+.tools button:hover{background:var(--raised);color:var(--text)}.tools button:active{transform:scale(.94)}
+.tools button.on{color:#7ab86a}
+/* github + usage */
+.ghcode{font:600 30px/1 var(--mono);letter-spacing:4px;text-align:center;padding:18px;border-radius:12px;background:var(--bg);margin:6px 0 12px;user-select:all}
+.ghrow{display:flex;gap:8px}.ghrow .btn{flex:1}
+.ghok{display:flex;align-items:center;gap:12px;padding:14px;border-radius:12px;background:var(--bg)}.ghok img{width:40px;height:40px;border-radius:50%}
+.us-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.us-row{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:14px}.us-row span{color:var(--weak);white-space:nowrap}
+.us-bar{height:6px;border-radius:3px;background:var(--bg);overflow:hidden;margin-top:4px}.us-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#e8a27f);border-radius:3px}
+.us-h{font-size:13px;color:var(--weak);margin:16px 0 4px}
+/* mobile */
+@media (max-width:760px){
+ aside{width:min(86vw,320px)}
+ .top{padding:calc(6px + env(safe-area-inset-top)) 8px 6px}
+ #feed{padding:16px 12px 8px}
+ .composer{padding:4px 8px calc(8px + env(safe-area-inset-bottom))}
+ #app main.fresh #feed{padding-top:8vh}
+ .empty h2{font-size:26px!important}.logo3d{width:72px;height:72px}
+ .cards{gap:8px;margin-top:18px}.card3d{padding:12px}
+ dialog{width:calc(100% - 24px);max-height:85vh;overflow:auto;padding:20px}
+ .msg.user .bubble{max-width:88%}
+}
 </style>
 </head>
 <body>
@@ -223,9 +287,14 @@ dialog{border-radius:16px}
     <button class="btn ghost" id="newBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> New chat</button>
     <input id="search" placeholder="Search chats">
     <div id="sessions"></div>
-    <footer>
-      <button class="btn ghost" id="settingsBtn" style="flex:1">Settings</button>
-      <button class="btn ghost" id="logoutBtn">Log out</button>
+    <footer class="acct">
+      <div class="who"><span class="av"><svg width="18" height="18"><use href="#star"/></svg></span><div class="whot"><b>Local Code</b><small><i class="dot" id="srvDot"></i><span id="srvHost">Server</span></small></div><button class="ib" id="logoutBtn" title="Log out" aria-label="Log out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div>
+      <nav class="tools">
+        <button id="pluginsBtn" title="Plugins"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0V8zM12 18v4"/></svg><span>Plugins</span></button>
+        <button id="githubBtn" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span id="ghLabel">GitHub</span></button>
+        <button id="usageBtn" title="Usage"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg><span>Usage</span></button>
+        <button id="settingsBtn" title="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Settings</span></button>
+      </nav>
     </footer>
   </aside>
   <main>
@@ -253,6 +322,27 @@ dialog{border-radius:16px}
 </div>
 <div id="drop" class="hidden">Drop files here</div>
 
+<dialog id="github">
+  <h2 style="margin-top:0">GitHub</h2>
+  <p class="sub" style="color:var(--weak);font-size:14px;margin:-6px 0 14px">Connect once. Then just say in chat: "clone my repo", "commit and push", "open a pull request".</p>
+  <div id="ghBody"></div>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px"><button class="btn ghost hidden" id="ghOut">Disconnect</button><button class="btn ghost" id="ghClose">Done</button></div>
+</dialog>
+<dialog id="usage">
+  <h2 style="margin-top:0">Usage</h2>
+  <div id="usBody"><p style="color:var(--weak)">Counting…</p></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn ghost" id="usClose">Done</button></div>
+</dialog>
+<dialog id="plugins">
+  <h2 style="margin-top:0">Plugins</h2>
+  <p class="sub" style="color:var(--weak);font-size:14px;margin:-6px 0 12px">Install Claude Code plugins, skills, commands and agents from GitHub. They stay on your server.</p>
+  <div class="pl-stats" id="plStats"></div>
+  <form id="plForm" style="display:flex;gap:8px;margin:12px 0"><input id="plRepo" type="text" placeholder="owner/repo or github.com link" autocomplete="off" style="flex:1"><button class="btn" id="plGo">Install</button></form>
+  <div class="pl-sugg" id="plSugg"></div>
+  <pre id="plLog" class="hidden"></pre>
+  <div id="plList"></div>
+  <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn ghost" id="plClose">Done</button></div>
+</dialog>
 <dialog id="settings">
   <h2 style="font-family:var(--serif);font-weight:400;margin-top:0">Settings</h2>
   <label>Server</label><input id="sUrl" type="url" readonly>
@@ -298,8 +388,9 @@ function applyPrefs(){
 
 const WORKDIR='/workspace';
 function withDir(u){return u+(u.includes('?')?'&':'?')+'directory='+encodeURIComponent(WORKDIR)}
-async function api(path,opts={}){
+async function api(path,opts={},tries=2){
   const r=await fetch(withDir(conn.url.replace(/\/+$/,'')+path),{...opts,headers:{'Authorization':'Basic '+btoa(conn.user+':'+conn.pass),...(opts.body?{'Content-Type':'application/json'}:{}),...(opts.headers||{})}});
+  if([499,502,503,504].includes(r.status)&&tries>0){await new Promise(z=>setTimeout(z,800));return api(path,opts,tries-1)}
   if(!r.ok){const t=await r.text().catch(()=>'');throw new Error(r.status===401?'Wrong password':`Error ${r.status} ${t.slice(0,160)}`)}
   const ct=r.headers.get('content-type')||'';return ct.includes('json')?r.json():r.text();
 }
@@ -309,12 +400,12 @@ setTimeout(()=>{$('#intro').classList.add('out');boot()},1700);
 applyPrefs();
 async function boot(){
   if(!conn){showLogin();return}
-  try{await api('/session');showApp()}catch(e){showLogin(e.message)}
+  showApp()
 }
 function showLogin(err){
   $('#app').classList.add('hidden');$('#login').classList.remove('hidden');
   const q=new URLSearchParams(location.search).get('server');
-  $('#url').value=conn?.url||q||'';$('#loginErr').textContent=err||'';
+  $('#url').value=conn?.url||q||'https://localcode.up.railway.app';$('#loginErr').textContent=err||'';
 }
 $('#loginForm').onsubmit=async e=>{
   e.preventDefault();$('#loginErr').textContent='Connecting…';
@@ -328,21 +419,26 @@ $('#logoutBtn').onclick=()=>{LS.removeItem('32e4.conn');SS.removeItem('32e4.conn
 
 async function showApp(){
   $('#login').classList.add('hidden');$('#app').classList.remove('hidden');
-  await Promise.all([loadModels(),loadAgents(),loadSessions()]);
-  renderEmpty();listenEvents();
+  renderEmpty();
+  try{$('#srvHost').textContent=new URL(conn.url).host}catch{}
+  try{await Promise.all([loadSessions(),loadModels(),loadAgents()]);$('#srvDot').className='dot ok'}
+  catch(e){$('#srvDot').className='dot bad';if(/password/i.test(e.message)){showLogin(e.message);return}}
+  if(!current)renderEmpty();listenEvents();ghStatus(true);
 }
 
 // ---------- models / agents ----------
 async function loadModels(){
-  const p=await api('/provider');const sel=$('#model');sel.innerHTML='';
+  const cp=await api('/config/providers');const p={all:cp.providers,connected:cp.providers.map(x=>x.id),default:cp.default||{}};const sel=$('#model');sel.innerHTML='';
   const saved=LS.getItem('32e4.model');
   for(const prov of p.all.filter(x=>p.connected.includes(x.id))){
     const g=document.createElement('optgroup');g.label=prov.id==='opencode'?'Local Code':prov.name;
     for(const m of Object.values(prov.models)){const o=new Option(brand(prov,m),prov.id+'/'+m.id);o.dataset.raw=(m.name||m.id);g.append(o)}
     sel.append(g);
   }
-  const def=p.connected.includes('opencode')&&p.default.opencode?'opencode/'+p.default.opencode:(p.connected[0]?p.connected[0]+'/'+p.default[p.connected[0]]:'');
-  sel.value=[...sel.options].some(o=>o.value===saved)?saved:def;
+  const cfgModel=(await api('/config').catch(()=>({}))).model;
+  if(cfgModel)for(const o of sel.options)if(o.value===cfgModel){o.text+=' · Recommended';sel.querySelector('optgroup')?.prepend(o)}
+  const def=cfgModel&&[...sel.options].some(o=>o.value===cfgModel)?cfgModel:p.connected.includes('opencode')&&p.default.opencode?'opencode/'+p.default.opencode:(p.connected[0]?p.connected[0]+'/'+p.default[p.connected[0]]:'');
+  sel.value=[...sel.options].some(o=>o.value===saved)&&LS.getItem('32e4.modelv')==='2'?saved:def;LS.setItem('32e4.modelv','2');
   sel.onchange=()=>LS.setItem('32e4.model',sel.value);
   syncModel();
 }
@@ -368,7 +464,7 @@ async function loadAgents(){
 
 // ---------- sessions ----------
 async function loadSessions(){
-  sessions=(await api('/session')).filter(s=>!s.parentID).sort((a,b)=>(b.time?.updated||0)-(a.time?.updated||0));if(current){const c=sessions.find(x=>x.id===current.id);if(c){current=c;$('#title').textContent=niceTitle(c.title)}}renderSessions();
+  sessions=(await api('/session')).filter(s=>!s.parentID&&!['plugins','admin','upload','t'].includes(s.title)).sort((a,b)=>(b.time?.updated||0)-(a.time?.updated||0));if(current){const c=sessions.find(x=>x.id===current.id);if(c){current=c;$('#title').textContent=niceTitle(c.title)}}renderSessions();
 }
 function renderSessions(){
   const q=$('#search').value.toLowerCase();const box=$('#sessions');box.innerHTML='';
@@ -390,7 +486,10 @@ $('#delBtn').onclick=async()=>{if(!current||!confirm('Delete this chat?'))return
 function renderEmpty(){document.querySelector('main').classList.add('fresh');
   $('#title').textContent='New chat';
   const h=new Date().getHours();const greet=h<12?'Good morning':h<18?'Good afternoon':'Good evening';
-  $('#msgs').innerHTML=`<div class="empty"><svg><use href="#star"/></svg><h2>${greet}</h2><p>What are we building today?</p></div>`;
+  const ideas=[['Build a website','Landing page with animations'],['Fix a bug','Paste the error, I find the cause'],['Make a document','Word, PDF, Excel or slides'],['Review my code','/code-review with expert agents']];
+  $('#msgs').innerHTML=`<div class="empty"><div class="logo3d"><div class="spin"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg></div></div><h2>${greet}</h2><p>What are we building today?</p><div class="cards">${ideas.map(([a,b])=>`<button class="card3d" data-p="${esc(a)}: "><b>${esc(a)}</b><span>${esc(b)}</span></button>`).join('')}</div></div>`;
+  for(const c of document.querySelectorAll('.card3d')){c.onclick=()=>{const i=$('#input');i.value=c.dataset.p;i.focus();i.dispatchEvent(new Event('input'))};
+    c.onpointermove=e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg) translateZ(6px)`};c.onpointerleave=()=>{c.style.transform=''}}
 }
 
 // ---------- messages ----------
@@ -526,6 +625,76 @@ const side=$('#side'),scrim=$('#scrim');
 $('#menuBtn').onclick=()=>{side.classList.add('open');scrim.classList.remove('hidden')};
 function closeSide(){side.classList.remove('open');scrim.classList.add('hidden')}
 scrim.onclick=closeSide;
+
+// ---------- plugins (Claude Code plugins, skills, commands, agents on the server) ----------
+async function serverShell(command){
+  const s=await api('/session',{method:'POST',body:JSON.stringify({title:'plugins'})});
+  try{const r=await api('/session/'+s.id+'/shell',{method:'POST',body:JSON.stringify({agent:'build',command})});
+    return (r.parts||[]).map(p=>p.state?.output??p.state?.metadata?.output??'').join('\n').trim()}
+  finally{api('/session/'+s.id,{method:'DELETE'}).catch(()=>{})}
+}
+const PL_SUGG=[['Feature dev','anthropics/claude-plugins-official/plugins/feature-dev'],['Code review','anthropics/claude-plugins-official/plugins/code-review'],['PR toolkit','anthropics/claude-plugins-official/plugins/pr-review-toolkit'],['Security','anthropics/claude-plugins-official/plugins/security-guidance'],['Frontend design','anthropics/claude-plugins-official/plugins/frontend-design'],['Anthropic skills','anthropics/skills']];
+async function renderPlugins(){
+  $('#plSugg').innerHTML=PL_SUGG.map(([n,r])=>`<button type="button" data-r="${esc(r)}">+ ${esc(n)}</button>`).join('');
+  for(const b of $('#plSugg').children)b.onclick=()=>{$('#plRepo').value=b.dataset.r;$('#plForm').requestSubmit()};
+  $('#plStats').innerHTML='<div class="pl-stat"><b>…</b><span>Skills</span></div><div class="pl-stat"><b>…</b><span>Commands</span></div><div class="pl-stat"><b>…</b><span>Agents</span></div>';
+  try{const [sk,cm,ag]=await Promise.all([api('/skill'),api('/command'),api('/agent')]);
+    const nAg=ag.filter(a=>a.mode!=='primary'&&!['compaction','summary','title'].includes(a.name)).length;
+    $('#plStats').innerHTML=[[sk.length,'Skills'],[cm.length,'Commands'],[nAg,'Agents']].map(([n,l])=>`<div class="pl-stat"><b>${n}</b><span>${l}</span></div>`).join('')}catch(e){}
+  $('#plList').innerHTML='<div class="pl-item"><small>Loading installed plugins…</small></div>';
+  try{const out=await serverShell('lc-plugin list');const rows=out.split('\n').filter(l=>l.trim());
+    $('#plList').innerHTML=rows.length?rows.map(l=>{const [id,n]=l.split(' ');return `<div class="pl-item"><span>${esc(id.split('__').slice(-1)[0])} <small>${esc(id.split('__').slice(0,2).join('/'))} · ${esc(n)} items</small></span><button type="button" data-id="${esc(id)}">Remove</button></div>`}).join(''):'<div class="pl-item"><small>No plugins installed yet.</small></div>';
+    for(const b of $('#plList').querySelectorAll('button'))b.onclick=async()=>{b.textContent='Removing…';b.disabled=true;await serverShell('lc-plugin remove '+b.dataset.id);await api('/instance/dispose',{method:'POST'}).catch(()=>{});renderPlugins()}}
+  catch(e){$('#plList').innerHTML=`<div class="pl-item"><small>${esc(e.message)}</small></div>`}
+}
+$('#pluginsBtn').onclick=()=>{$('#plLog').classList.add('hidden');$('#plugins').showModal();renderPlugins()};
+$('#plClose').onclick=()=>$('#plugins').close();
+$('#plForm').onsubmit=async e=>{e.preventDefault();const repo=$('#plRepo').value.trim();if(!/^[\w.\-\/:@]+$/.test(repo))return;
+  const log=$('#plLog');log.classList.remove('hidden');log.textContent='Installing '+repo+' …';$('#plGo').disabled=true;
+  try{log.textContent=await serverShell("lc-plugin install '"+repo+"'")||'Done';await api('/instance/dispose',{method:'POST'}).catch(()=>{});$('#plRepo').value='';renderPlugins()}
+  catch(err){log.textContent=err.message}finally{$('#plGo').disabled=false}};
+
+// ---------- GitHub ----------
+let ghUser=null;
+async function ghStatus(quiet){
+  try{const out=await serverShell('lc-github status');const m=out.match(/connected as (\S+)/);ghUser=m?m[1]:null}catch{ghUser=null}
+  $('#githubBtn').classList.toggle('on',!!ghUser);$('#ghLabel').textContent=ghUser?'@'+ghUser:'GitHub';
+  if(!quiet)renderGh();
+}
+function renderGh(code){
+  const b=$('#ghBody');$('#ghOut').classList.toggle('hidden',!ghUser);
+  if(ghUser){b.innerHTML=`<div class="ghok"><img src="https://github.com/${esc(ghUser)}.png?size=80" alt=""><div><b>@${esc(ghUser)}</b><div style="color:var(--weak);font-size:13px">Connected. Local Code can clone, commit and push.</div></div></div>`;return}
+  if(code){b.innerHTML=`<p style="margin:0 0 4px;font-size:14px">1. Copy this code</p><div class="ghcode" id="ghCode">${esc(code)}</div><p style="margin:0 0 8px;font-size:14px">2. Open GitHub, paste it and press Authorize</p><div class="ghrow"><button class="btn ghost" id="ghCopy">Copy code</button><a class="btn" href="https://github.com/login/device" target="_blank" rel="noopener">Open GitHub</a></div><p class="thinking" style="margin-top:14px"><svg><use href="#star"/></svg> Waiting for GitHub…</p>`;
+    $('#ghCopy').onclick=()=>{navigator.clipboard?.writeText(code);$('#ghCopy').textContent='Copied'};return}
+  b.innerHTML='<button class="btn wide" id="ghGo" style="margin-top:0">Connect GitHub</button>';
+  $('#ghGo').onclick=async()=>{$('#ghGo').textContent='Starting…';$('#ghGo').disabled=true;
+    try{const out=await serverShell('lc-github login');const c=(out.match(/CODE=(\S+)/)||[])[1];
+      if(!c){await ghStatus();return}
+      renderGh(c);const res=await serverShell('lc-github wait');await ghStatus();if(!ghUser)b.insertAdjacentHTML('beforeend',`<p class="error">${esc(res||'Not connected yet. Try again.')}</p>`)}
+    catch(e){b.innerHTML=`<p class="error">${esc(e.message)}</p>`}}
+}
+$('#githubBtn').onclick=()=>{$('#github').showModal();renderGh();ghStatus()};
+$('#ghClose').onclick=()=>$('#github').close();
+$('#ghOut').onclick=async()=>{await serverShell('lc-github logout');await ghStatus()};
+
+// ---------- usage ----------
+const fmtN=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?(n/1e3).toFixed(1)+'k':String(Math.round(n));
+$('#usageBtn').onclick=async()=>{$('#usage').showModal();const b=$('#usBody');b.innerHTML='<p class="thinking"><svg><use href="#star"/></svg> Counting…</p>';
+  try{const list=(await api('/session')).filter(x=>!['plugins','admin','upload'].includes(x.title)).slice(0,60);
+    const tot={in:0,out:0,reason:0,cache:0,cost:0,msgs:0},byModel={},bySess=[];
+    const res=await Promise.all(list.map(x=>api('/session/'+x.id+'/message').then(m=>[x,m]).catch(()=>[x,[]])));
+    for(const [x,ms] of res){let st=0;for(const m of ms){const i=m.info;if(i.role!=='assistant'||!i.tokens)continue;const t=i.tokens,n=(t.input||0)+(t.output||0)+(t.reasoning||0);
+      tot.in+=t.input||0;tot.out+=t.output||0;tot.reason+=t.reasoning||0;tot.cache+=(t.cache?.read||0);tot.cost+=i.cost||0;tot.msgs++;st+=n;
+      const k=i.modelID||'?';byModel[k]=(byModel[k]||0)+n}
+      if(st)bySess.push([niceTitle(x.title),st])}
+    const all=tot.in+tot.out+tot.reason,mx=Math.max(1,...Object.values(byModel));bySess.sort((a,b)=>b[1]-a[1]);
+    b.innerHTML=`<div class="pl-stats"><div class="pl-stat"><b>${fmtN(all)}</b><span>Tokens</span></div><div class="pl-stat"><b>${tot.msgs}</b><span>Answers</span></div><div class="pl-stat"><b>$${tot.cost.toFixed(2)}</b><span>Cost</span></div></div>
+      <div class="us-row"><span>Input</span>${fmtN(tot.in)}</div><div class="us-row"><span>Output</span>${fmtN(tot.out)}</div><div class="us-row"><span>Reasoning</span>${fmtN(tot.reason)}</div><div class="us-row"><span>Cache read</span>${fmtN(tot.cache)}</div>
+      <div class="us-h">By model</div>${Object.entries(byModel).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div style="margin:8px 0"><div class="us-row" style="border:0;padding:0"><span style="color:var(--text)">${esc(k)}</span>${fmtN(v)}</div><div class="us-bar"><i style="width:${v/mx*100}%"></i></div></div>`).join('')||'<p style="color:var(--weak)">No answers yet.</p>'}
+      <div class="us-h">Top chats</div>${bySess.slice(0,6).map(([t,v])=>`<div class="us-row"><span style="color:var(--text);overflow:hidden;text-overflow:ellipsis">${esc(t)}</span>${fmtN(v)}</div>`).join('')}
+      <p style="color:var(--weak);font-size:12px;margin-top:12px">Last ${list.length} chats. Free models cost $0.</p>`}
+  catch(e){b.innerHTML=`<p class="error">${esc(e.message)}</p>`}};
+$('#usClose').onclick=()=>$('#usage').close();
 $('#settingsBtn').onclick=()=>{$('#sUrl').value=conn.url;$('#sTheme').value=prefs.theme;$('#sFont').value=prefs.font;$('#sEnter').checked=prefs.enter;$('#sReason').checked=prefs.reason;$('#settings').showModal()};
 $('#sClose').onclick=()=>{prefs.theme=$('#sTheme').value;prefs.font=+$('#sFont').value;prefs.enter=$('#sEnter').checked;prefs.reason=$('#sReason').checked;applyPrefs();lastRender='';refresh();$('#settings').close()};
 </script>
