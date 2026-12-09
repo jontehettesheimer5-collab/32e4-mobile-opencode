@@ -161,6 +161,38 @@ aside header{padding:18px 16px 14px}
 .dl:hover{background:var(--accent2)}
 .note{text-align:center;color:var(--weak);font-size:12px;margin:0 0 18px}
 .msg.user .bubble .path{display:block;margin-top:6px;font-size:13px;color:var(--weak)}
+/* app parity: native iOS Linen theme (system font, type ramp 28/20/16/14/13, radii 8/12/18) */
+:root{--serif:var(--sans);--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Inter,sans-serif;--panel:#262624;--raised:#30302e;--line:#3a3935;--bubble:#3a2d27;--accent:#d97757;--accent2:#c96442;--weaker:#5a4e42}
+@media (prefers-color-scheme:light){:root{--panel:#faf9f5;--raised:#fff;--line:#e8e6dc;--bubble:#f5e6df;--accent:#c96442;--accent2:#b3573a;--weaker:#c4b8a4}}
+body{font-size:16px}
+aside{background:var(--bg);border-right:1px solid var(--line)}
+aside header b,.card h2,.empty h2,#intro h1,.top h3,.md h1,.md h2,.md h3{font-family:var(--sans)!important;font-variation-settings:normal}
+aside header b{font-size:20px;font-weight:500}
+.card h2{font-size:28px;font-weight:500}
+.empty h2{font-size:28px!important;font-weight:500!important;letter-spacing:0}
+#intro h1{font-size:28px;font-weight:500}
+.top{border-bottom:0;padding:10px 12px}.top h3{font-size:16px!important;font-weight:500!important;text-align:center}
+.msg.assistant{font-family:var(--sans);font-size:16px;line-height:1.55;color:var(--text)}
+.msg.assistant .md>*{max-width:none}
+.msg.user .bubble{background:var(--bubble);border:0;border-radius:8px;padding:10px 14px;max-width:80%}
+.sess{border-radius:8px;padding:10px 12px;font-size:16px;color:var(--text)}
+.sess small{font-size:13px;color:var(--weak)}
+.sess.on,.sess:hover{background:var(--raised)}
+.sgroup{font-size:13px;font-weight:500;color:var(--weak);text-transform:none}
+.btn{border-radius:12px;font-weight:500;font-size:14px}
+input[type=text],input[type=url],input[type=password],select,#search,#modelSearch{border-radius:12px;background:var(--raised)}
+.card{background:transparent;border:0;max-width:420px}
+.composer{padding:4px 12px calc(8px + env(safe-area-inset-bottom))}
+.box{border-radius:18px;background:var(--raised);border:1px solid var(--line);box-shadow:0 8px 24px #00000026}
+.box:focus-within{border-color:var(--line)}
+#sendBtn{border-radius:999px}
+#modelBtn,.row select{border-radius:999px;background:transparent;border:1px solid var(--line)}
+.tool{border-radius:12px;background:var(--raised);border:0}
+.md pre{border-radius:12px}
+.md code{border-radius:6px}
+dialog{border-radius:16px}
+#modelPop{border-radius:12px}
+.sess{display:flex;align-items:center;gap:12px}.sess .lt{flex:none;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;font-size:14px;font-weight:600}.sess .st{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -345,7 +377,8 @@ function renderSessions(){
     const t=s.time?.updated||s.time?.created;const diff=(today-day(t))/864e5;const grp=diff<=0?'Today':diff<=1?'Yesterday':diff<=7?'Previous 7 days':'Older';
     if(grp!==last){last=grp;const h=document.createElement('div');h.className='sgroup';h.textContent=grp;box.append(h)}
     const b=document.createElement('button');b.className='sess'+(current?.id===s.id?' on':'');
-    b.innerHTML=`${esc(niceTitle(s.title))}`;
+    {const tt=niceTitle(s.title);const L=[['#3a2f47','#d8c8ee'],['#243832','#a8edd8'],['#4a3224','#ffaa55'],['#1e2d42','#9ec8ff'],['#4a2533','#ffa8cc'],['#24304a','#a8b8ff']];let h=0;for(const c of s.id)h=(h*31+c.charCodeAt(0))>>>0;const [f,k]=L[h%L.length];
+    b.innerHTML=`<span class="lt" style="background:${f};color:${k}">${esc((tt.trim()[0]||'?').toUpperCase())}</span><span class="st">${esc(tt)}</span>`}
     b.onclick=()=>openSession(s);box.append(b);
   });
 }
