@@ -10,5 +10,5 @@ ENV OPENCODE_SERVER_USERNAME=localcode
 WORKDIR /workspace
 VOLUME /workspace
 EXPOSE 4096
-# OPENCODE_SERVER_PASSWORD must be set; the server refuses to start without it.
+# LOCALCODE_PASSWORD must be set; the server refuses to start without it.
 ENTRYPOINT ["/bin/sh", "/opt/localcode/start.sh"]

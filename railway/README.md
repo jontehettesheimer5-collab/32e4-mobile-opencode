@@ -10,7 +10,7 @@ ghcr.io/jontehettesheimer5-collab/localcode-server:latest
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/N463WO)
 
-Railway asks for `OPENCODE_SERVER_PASSWORD` (pick a long random password) and sets up the
+Railway asks for `LOCALCODE_PASSWORD` (pick a long random password) and sets up the
 volume and domain for you. When the deploy is done, open Local Code and sign in with the
 service's `https://<name>.up.railway.app` address, username `localcode` and your password.
 
@@ -18,7 +18,7 @@ service's `https://<name>.up.railway.app` address, username `localcode` and your
 
 1. Railway → **New Project** → **Docker Image** → paste the image name above.
 2. **Variables** on the new service:
-   - `OPENCODE_SERVER_PASSWORD`: a long random password. The server refuses to start without it.
+   - `LOCALCODE_PASSWORD`: a long random password. The server refuses to start without it.
 3. Right-click the service → **Attach Volume** → mount path `/workspace`.
    Your projects, chats, skills and GitHub login live there and survive redeploys.
 4. **Settings → Networking → Generate Domain**, target port `4096`.
@@ -32,7 +32,7 @@ On the first start the server installs the default skills and plugins in the bac
 
 ```sh
 docker run -d --name localcode -p 4096:4096 \
-  -e OPENCODE_SERVER_PASSWORD=change-me \
+  -e LOCALCODE_PASSWORD=change-me \
   -v localcode:/workspace \
   ghcr.io/jontehettesheimer5-collab/localcode-server:latest
 ```
@@ -44,7 +44,7 @@ HTTP to the internet.
 
 | Variable | Default | What it does |
 | --- | --- | --- |
-| `OPENCODE_SERVER_USERNAME` | `localcode` | Sign-in username |
+| `LOCALCODE_USERNAME` | `localcode` | Sign-in username |
 | `LC_DEFAULT_PLUGINS` | `1` | `0` skips installing the default skills and plugins |
 | `LC_PORT` | `4096` | Port the server listens on |
 | `LC_CORS` | | Extra web origins allowed to connect, comma separated |

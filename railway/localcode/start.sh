@@ -2,8 +2,11 @@
 # Local Code server start for the Docker image. Everything the user keeps (projects, chats,
 # skills, plugins, GitHub login) lives on the volume mounted at /workspace.
 LC=/workspace/.localcode IMG=/opt/localcode
-if [ -z "${OPENCODE_SERVER_PASSWORD:-}" ]; then
-  echo "Local Code: set the OPENCODE_SERVER_PASSWORD variable, then redeploy." >&2; exit 1
+# LOCALCODE_PASSWORD / LOCALCODE_USERNAME are the documented names; the older OPENCODE_SERVER_* still work.
+export OPENCODE_SERVER_PASSWORD="${LOCALCODE_PASSWORD:-${OPENCODE_SERVER_PASSWORD:-}}"
+export OPENCODE_SERVER_USERNAME="${LOCALCODE_USERNAME:-${OPENCODE_SERVER_USERNAME:-localcode}}"
+if [ -z "$OPENCODE_SERVER_PASSWORD" ]; then
+  echo "Local Code: set the LOCALCODE_PASSWORD variable, then redeploy." >&2; exit 1
 fi
 export GH_CONFIG_DIR=$LC/gh GIT_CONFIG_GLOBAL=$LC/gitconfig
 mkdir -p $LC/gh $LC/data $LC/skill $LC/command $LC/agent $LC/plugin $LC/plugins $LC/claude /root/.local/share /root/.config/opencode
