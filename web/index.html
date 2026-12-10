@@ -67,8 +67,10 @@ aside header b{font-size:19px;font-weight:600;letter-spacing:-.01em;flex:1}
 .snav button:active,.sess:active{background:var(--raised2)}
 .snav button{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border-radius:10px;color:var(--text);font-size:15px;text-align:left;transition:background .15s}
 .snav button:hover,.snav button:focus-visible{background:var(--raised)}
-.snav .ni{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--muted)}
-#newBtn .ni{background:var(--accent);color:var(--on-accent)}
+.snav .ni{flex:none;width:30px;height:30px;display:grid;place-items:center;color:var(--text)}
+.snav button.on{background:var(--raised2)}
+.beta{font-style:normal;font-size:12px;line-height:1;padding:5px 9px;border-radius:999px;background:var(--raised2);color:var(--weak);margin-left:2px}
+html.noproj #projBtn,html.noproj #projChip{display:none!important}
 .snav kbd{margin-left:auto;font:11px var(--mono);color:var(--faint);opacity:0;transition:opacity .15s}
 .snav button:hover kbd{opacity:1}
 @media (hover:none){.snav kbd{display:none}}
@@ -120,12 +122,39 @@ footer.acct{padding:10px 10px calc(10px + env(safe-area-inset-bottom));border-to
 .tools button.on{color:var(--text)}
 .tools button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 main{flex:1;display:flex;flex-direction:column;min-width:0;position:relative}
-.top{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.top{display:flex;align-items:center;gap:10px;padding:10px 12px;position:relative}
 .top h3{flex:1;margin:0;font-weight:500;font-size:15px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--weak);flex:none}
 .icon:hover{background:var(--raised);color:var(--text)}
 #menuBtn{display:none}
 main.fresh #delBtn{visibility:hidden}
+#projChip{position:absolute;left:56px;top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:6px;max-width:30%;padding:5px 10px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+#projChip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#projChip:hover{color:var(--text);border-color:var(--line2)}
+@media (min-width:761px){#projChip{left:12px}}
+@media (max-width:760px){#projChip{position:static;transform:none;max-width:34%}.top:has(#projChip:not(.hidden)) h3{text-align:left}}
+/* projects */
+.pj{max-width:640px;margin:0 auto;padding:12px 4px 30px}
+.pj-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.pj-head h2{margin:0;font-size:24px;font-weight:600;letter-spacing:-.015em}
+.pj-head .spacer{flex:1}
+.pj-head .btn{padding:9px 14px;font-size:14px}
+.pj-sub{margin:0 0 22px;color:var(--weak);font-size:14px;line-height:1.5}
+.pj-list{display:grid;gap:8px}
+.pj-card{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;border-radius:14px;border:1px solid var(--line);background:var(--raised);transition:border-color .15s,background .15s}
+.pj-card:hover{border-color:var(--line2);background:var(--raised2)}
+.pj-ico{flex:none;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--raised2);color:var(--text);border:1px solid var(--line)}
+.pj-card b{display:block;font-size:15px;font-weight:600}.pj-card small{display:block;font-size:13px;color:var(--weak);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pj-card .pj-t{flex:1;min-width:0}
+.pj-back{display:inline-flex;align-items:center;gap:6px;color:var(--weak);font-size:13.5px;margin-bottom:16px;padding:4px 0}.pj-back:hover{color:var(--text)}
+.pj-head small{display:block;color:var(--weak);font-size:13px;font-family:var(--mono);margin-top:3px}
+.pj-inst{margin:18px 0 26px;padding:14px;border-radius:14px;border:1px dashed var(--line2);color:var(--muted);font-size:14px;line-height:1.5;white-space:pre-wrap;cursor:pointer;text-align:left;width:100%}
+.pj-inst b{display:block;font-size:12.5px;font-weight:500;color:var(--weak);margin-bottom:4px}
+.pj-inst:hover{border-color:var(--weak)}
+.pj h3{margin:0 0 6px;font-size:13px;font-weight:500;color:var(--weak)}
+.pj .recent{max-width:none;margin:0}
+.pj-none{padding:26px 10px;text-align:center;color:var(--weak);font-size:14px;line-height:1.5}
+#projDlg label{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+#projDlg textarea{min-height:110px;resize:vertical}
 #feed{flex:1;overflow:auto;padding:20px 16px 8px}
 .col{max-width:var(--colw);margin:0 auto}
 /* new chat */
@@ -133,6 +162,7 @@ main.fresh{overflow:hidden}
 main.fresh::before{content:"";position:absolute;left:50%;top:-34vmax;width:90vmax;height:64vmax;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(var(--glow),.065),transparent);pointer-events:none}
 main.fresh>*{position:relative}
 #app main.fresh #feed{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding-bottom:4vh}
+#app main.fresh #feed:has(.pj){justify-content:flex-start;padding-top:5vh}
 .empty{text-align:center;position:relative}
 .empty>*{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
 .empty>.saturn{animation:none}
@@ -473,8 +503,9 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
   <aside id="side">
     <header><svg width="24" height="24" style="color:var(--accent)"><use href="#star"/></svg><b>Local Code</b></header>
     <nav class="snav">
-      <button id="newBtn"><span class="ni"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>New chat<kbd>Ctrl ⇧ O</kbd></button>
-      <button id="findBtn"><span class="ni"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>Search chats<kbd>Ctrl K</kbd></button>
+      <button id="newBtn"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>New chat<kbd>Ctrl ⇧ O</kbd></button>
+      <button id="findBtn"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>Search<kbd>Ctrl K</kbd></button>
+      <button id="projBtn"><span class="ni"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10M5 7h14"/><path d="M4.5 10.5h15v7.5a2.5 2.5 0 0 1-2.5 2.5H7a2.5 2.5 0 0 1-2.5-2.5z"/></svg></span>Projects<em class="beta">Beta</em></button>
     </nav>
     <div id="sessions"></div>
     <footer class="acct">
@@ -491,6 +522,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
     <div class="top">
       <button class="icon" id="menuBtn" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       <h3 id="title">New chat</h3>
+      <button id="projChip" class="hidden" title="Open project"></button>
       <button class="icon" id="delBtn" title="Delete chat" aria-label="Delete chat"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button>
     </div>
     <div id="feed"><div id="goalBar" class="hidden"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg><div class="gt"><small id="goalState">Goal</small><span id="goalText"></span></div><button class="gbtn" id="goalGo">Continue</button><button class="icon" id="goalX" title="Remove goal" aria-label="Remove goal"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div class="col" id="msgs"></div><div class="col" id="pending" aria-live="polite"></div></div>
@@ -516,6 +548,14 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 
 <dialog id="finder" aria-label="Search chats"><div class="fd-in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="fq" placeholder="Search chats" autocomplete="off" enterkeyhint="go"><span class="kbd" id="fdClose">Esc</span></div><div id="fres" role="listbox"></div></dialog>
 <dialog id="viewer" aria-label="File preview"><div class="vw-head"><span class="fext" id="vwExt"></span><b id="vwName"></b><button class="fbtn" id="vwDl" title="Download" aria-label="Download"></button><button class="fbtn" id="vwClose" title="Close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div id="vwBody"></div></dialog>
+<dialog id="projDlg" aria-label="Project">
+  <div class="dlg-head"><span class="dlg-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10M5 7h14"/><path d="M4.5 10.5h15v7.5a2.5 2.5 0 0 1-2.5 2.5H7a2.5 2.5 0 0 1-2.5-2.5z"/></svg></span><div><h2 id="pjDlgT">New project</h2><p>Chats in a project share a folder and these instructions.</p></div></div>
+  <label for="pjName">Name</label><input type="text" id="pjName" maxlength="60" placeholder="Bakery website" autocomplete="off">
+  <label for="pjAbout">Instructions <small style="color:var(--weak)">(optional)</small></label>
+  <textarea class="field" id="pjAbout" maxlength="2000" placeholder="What the project is, the stack you use, how answers should look."></textarea>
+  <div class="error" id="pjErr"></div>
+  <div class="dlg-foot"><button class="btn danger hidden" id="pjDel">Delete</button><span class="spacer"></span><button class="btn ghost" id="pjCancel">Cancel</button><button class="btn" id="pjSave">Create</button></div>
+</dialog>
 <dialog id="github">
   <div class="dlg-head"><span class="dlg-ico gh"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></span><div><h2>GitHub</h2><p>Connect once, then ask in chat to clone, commit, push or open a pull request.</p></div></div>
   <div id="ghBody"></div>
@@ -547,6 +587,9 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
     <div class="set-row"><span>Show thought process</span><input type="checkbox" class="sw" data-pref="reason" aria-label="Show thought process"></div>
     <div class="set-row"><span>Show tool steps<small>Commands and file edits inside answers</small></span><input type="checkbox" class="sw" data-pref="tools" aria-label="Show tool steps"></div>
   </div>
+  <div class="set-sec"><h4>Beta</h4>
+    <div class="set-row"><span>Projects<small>Group chats with their own folder and instructions</small></span><input type="checkbox" class="sw" data-pref="projects" aria-label="Projects"></div>
+  </div>
   <div class="set-sec"><h4>Code mode</h4>
     <div class="set-row"><span>File changes<small>When Local Code asks before it acts</small></span><div class="seg" data-pref="approve"><button data-v="ask">Ask</button><button data-v="auto">Auto</button><button data-v="full">Full</button></div></div>
   </div>
@@ -566,7 +609,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 <script>
 const $=s=>document.querySelector(s);
 const LS=localStorage, SS=sessionStorage;
-const prefs=Object.assign({theme:'auto',font:16,enter:true,reason:true,tools:true,width:'normal',motion:true,lang:'auto',style:'balanced',custom:'',approve:'auto'},JSON.parse(LS.getItem('32e4.prefs')||'{}'));
+const prefs=Object.assign({theme:'auto',font:16,enter:true,reason:true,tools:true,width:'normal',motion:true,lang:'auto',style:'balanced',custom:'',approve:'auto',projects:true},JSON.parse(LS.getItem('32e4.prefs')||'{}'));
 const HIDDEN_TITLES=['plugins','admin','upload','t'];
 // ---------- theme colours for the canvases ----------
 const TH={ink:'255,255,255',bg:'20,20,22',light:false};
@@ -601,7 +644,7 @@ window.copyCode=b=>{navigator.clipboard.writeText(b.closest('pre').querySelector
 function applyPrefs(){const h=document.documentElement;
   if(prefs.theme==='auto')h.removeAttribute('data-theme');else h.dataset.theme=prefs.theme;
   h.style.setProperty('--fs',prefs.font+'px');h.style.setProperty('--colw',prefs.width==='wide'?'980px':'760px');
-  h.classList.toggle('calm',!prefs.motion);h.classList.toggle('notools',!prefs.tools);
+  h.classList.toggle('calm',!prefs.motion);h.classList.toggle('noproj',!prefs.projects);h.classList.toggle('notools',!prefs.tools);
   readTheme();const m=document.querySelector('meta[name=theme-color]');if(m)m.content='rgb('+TH.bg+')';
   LS.setItem('32e4.prefs',JSON.stringify(prefs));if(window.apprReady)syncAppr();
 }
@@ -640,7 +683,7 @@ async function showApp(){
   $('#login').classList.add('hidden');$('#app').classList.remove('hidden');
   renderEmpty();
   try{$('#srvHost').textContent=new URL(conn.url).host}catch{}
-  try{await Promise.all([loadSessions(),loadModels(),loadAgents(),loadCommands()]);$('#srvDot').className='dot ok'}
+  try{await Promise.all([loadSessions(),loadModels(),loadAgents(),loadCommands(),loadProjects()]);$('#srvDot').className='dot ok'}
   catch(e){$('#srvDot').className='dot bad';if(/password/i.test(e.message)){showLogin(e.message);return}}
   if(!current)renderEmpty();listenEvents();ghStatus(true);
 }
@@ -703,14 +746,15 @@ function renderSessions(){
     if(grp!==last){last=grp;const h=document.createElement('div');h.className='sgroup';h.textContent=grp;box.append(h)}
     const b=document.createElement('button');b.className='sess'+(current?.id===s.id?' on':'');
     {const tt=niceTitle(s.title);
-    b.innerHTML=`<span class="lt">${esc((tt.trim()[0]||'?').toUpperCase())}</span><span class="st">${esc(tt)}</span><small class="sa">${shortAgo(t)}</small>`}
+    const pj=projOf(s);if(pj)b.title='Project: '+pj.name;
+    b.innerHTML=`<span class="lt">${pj?PJ_ICO(15):esc((tt.trim()[0]||'?').toUpperCase())}</span><span class="st">${esc(tt)}</span><small class="sa">${shortAgo(t)}</small>`}
     b.onclick=()=>openSession(s);box.append(b);
   });
   if(!box.children.length)box.innerHTML=`<div class="s-empty"><svg width="34" height="34"><use href="#star"/></svg><b>No chats yet</b><span>Start one with New chat. Type <kbd>/</kbd> in the message box for commands like <kbd>/goal</kbd>.</span></div>`;
 }
 function shortAgo(t){const d=(Date.now()-(t||Date.now()))/1000;return d<60?'now':d<3600?Math.floor(d/60)+'m':d<86400?Math.floor(d/3600)+'h':d<604800?Math.floor(d/86400)+'d':new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'})}
 function dayGroup(t){const day=x=>{const d=new Date(x);d.setHours(0,0,0,0);return d.getTime()};const diff=(day(Date.now())-day(t))/864e5;return diff<=0?'Today':diff<=1?'Yesterday':diff<=7?'Previous 7 days':'Older'}
-function newChat(text){current=null;clearPending();renderGoal();setBusy(false);renderSessions();renderEmpty();closeSide();const i=$('#input');if(text){i.value=text;i.dispatchEvent(new Event('input'))}i.focus()}
+function newChat(text,keepProject){current=null;if(!keepProject)activeProject=null;navOn(null);clearPending();renderGoal();setBusy(false);renderSessions();renderEmpty();closeSide();const i=$('#input');if(text){i.value=text;i.dispatchEvent(new Event('input'))}i.focus()}
 $('#newBtn').onclick=()=>newChat();
 // ---------- search chats ----------
 let fSel=0;
@@ -736,7 +780,7 @@ $('#fres').onpointermove=e=>{const r=e.target.closest('.fr');if(!r)return;const 
 $('#fdClose').onclick=()=>$('#finder').close();
 $('#finder').onclick=e=>{if(e.target.id==='finder')$('#finder').close()};
 $('#findBtn').onclick=openFinder;
-async function openSession(s){clearPending();setTimeout(renderGoal);document.querySelector('main').classList.remove('fresh');current=s;$('#title').textContent=niceTitle(s.title);renderSessions();closeSide();lastRender='';await refresh();scrollDown(true)}
+async function openSession(s){clearPending();setTimeout(renderGoal);activeProject=projOf(s)||null;navOn(null);document.querySelector('main').classList.remove('fresh');current=s;$('#title').textContent=niceTitle(s.title);renderSessions();closeSide();lastRender='';await refresh();scrollDown(true)}
 $('#delBtn').onclick=async()=>{if(!current||!confirm('Delete this chat?'))return;await api('/session/'+current.id,{method:'DELETE'});current=null;await loadSessions();renderEmpty()};
 
 const ICONS={"web": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 9h18M7 6.5h.01M10 6.5h.01\"/><path class=\"ani\" d=\"M8 14l2 2 4-4\"/></svg>", "bug": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 8a4 4 0 0 1 8 0v6a4 4 0 0 1-8 0z\"/><path d=\"M12 10v8M4 13h4M16 13h4M5 7l3 2M19 7l-3 2M5 19l3-2M19 19l-3-2\"/></svg>", "doc": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5M9 13h6M9 17h4\"/></svg>", "eye": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z\"/><circle class=\"ani\" cx=\"12\" cy=\"12\" r=\"3\"/></svg>", "bulb": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z\"/></svg>", "pen": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z\"/><path d=\"M13.5 6.5l4 4\"/></svg>", "cal": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 10h18M8 3v4M16 3v4\"/><path class=\"ani\" d=\"M8 15l2.5 2.5L16 13\"/></svg>", "spark": "<svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path class=\"ani\" d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z\"/><path d=\"M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z\"/></svg>"};
@@ -750,7 +794,7 @@ function startTyper(){clearTimeout(typer);const inp=$('#input');let i=0,k=0,dir=
     if(k>=t.length){dir=-1;typer=setTimeout(run,1900);return}if(k<=0){dir=1;i++;typer=setTimeout(run,400);return}
     typer=setTimeout(run,dir>0?38+Math.random()*40:14)};
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)typer=setTimeout(run,1600)}
-function renderEmpty(){document.querySelector('main').classList.add('fresh');
+function renderEmpty(){if(activeProject&&prefs.projects)return renderProject(activeProject);document.querySelector('main').classList.add('fresh');
   $('#title').textContent='New chat';
   const h=new Date().getHours();const greet=h<5?'Still up?':h<12?'Good morning':h<18?'Good afternoon':'Good evening';
   const chat=$('#agent').value==='chat';
@@ -968,6 +1012,7 @@ function hint(){let h=$('#agent').value==='chat'?CHAT_HINT:SYSTEM_HINT;
   if(prefs.style==='short')h+=' Keep answers short: the result first, a few sentences or a compact list, details only when asked.';
   else if(prefs.style==='detailed')h+=' Give thorough answers: explain the reasoning, cover edge cases and add examples.';
   if($('#agent').value!=='chat')h+=APPR_HINT[apprMode()]||'';
+  const pj=(current&&projOf(current))||(!current&&activeProject);if(pj)h+='\n\nThis chat is part of the project "'+pj.name+'". Its files are in '+WORKDIR+'/'+pj.folder+'; create and change files there unless the user says otherwise.'+(pj.about?'\nProject instructions from the user:\n'+pj.about.slice(0,2000):'');
   const g=current&&goals[current.id];if(g)h+='\n\nThe user\'s goal for this chat: '+g.slice(0,800)+'\nWork toward this goal in every reply and keep going until it is fully reached. When it is reached, start your reply with "Goal reached" and say what was done. If you are blocked, say exactly what you need.';
   const c=(prefs.custom||'').trim();if(c)h+='\n\nThe user\'s own instructions for you:\n'+c.slice(0,1500);
   return h}
@@ -1059,7 +1104,7 @@ $('#pending').addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.match
 window.apprReady=true;syncAppr();
 // ---------- slash commands ----------
 const APP_CMDS=[['goal','Set a goal Local Code works toward in this chat','text'],['new','Start a new chat'],['search','Search your chats'],['github','Connect GitHub, clone and push'],['plugins','Install and manage plugins'],['model','Pick a model'],
-  ['code','Switch to Code mode'],['chat','Switch to Chat mode'],['ask','Ask before every file change'],['auto','Auto approvals'],['full','Full access, never ask'],['compact','Summarize this chat to free memory'],['stats','Your usage stats'],['settings','Open settings']];
+  ['code','Switch to Code mode'],['chat','Switch to Chat mode'],['ask','Ask before every file change'],['auto','Auto approvals'],['full','Full access, never ask'],['compact','Summarize this chat to free memory'],['projects','Your projects'],['stats','Your usage stats'],['settings','Open settings']];
 const CMD_DESC={init:'Set up AGENTS.md for a project',review:'Review your uncommitted changes','feature-dev':'Build a feature step by step','code-review':'Review a pull request','review-pr':'Deep pull request review with expert agents',
   docx:'Make or edit a Word document',xlsx:'Make or edit a spreadsheet',pptx:'Make or edit slides',pdf:'Make, fill or read a PDF','algorithmic-art':'Generative art with p5.js','theme-factory':'Apply a theme to a document or page','doc-coauthoring':'Write a document together',
   'mcp-builder':'Build an MCP server','web-artifacts-builder':'Build a bigger web app','webapp-testing':'Test a web app in a browser','skill-creator':'Create your own skill','frontend-design':'Distinctive web design','canvas-design':'Posters and art as PNG or PDF','brand-guidelines':'Apply brand colors and type'};
@@ -1089,12 +1134,12 @@ $('#slashPop').addEventListener('pointerdown',e=>e.preventDefault());
 $('#slashPop').onclick=e=>{const r=e.target.closest('.sl');if(r)pickSlash(+r.dataset.i)};
 $('#input').addEventListener('blur',()=>setTimeout(closeSlash,150));
 function clearInput(){$('#input').value='';autosize()}
-async function ensureSession(){if(!current){current=await api('/session',{method:'POST',body:'{}'});await loadSessions();$('#title').textContent=niceTitle(current.title)}return current.id}
-function startTurn(label){$('#msgs').querySelector('.empty')?.remove();document.querySelector('main').classList.remove('fresh');
+async function ensureSession(){if(!current){current=await api('/session',{method:'POST',body:newSessBody()});await loadSessions();$('#title').textContent=niceTitle(current.title)}return current.id}
+function startTurn(label){$('#msgs').querySelector('.empty,.pj')?.remove();navOn(null);document.querySelector('main').classList.remove('fresh');
   $('#msgs').insertAdjacentHTML('beforeend',`<div class="msg user"><div class="bubble">${label}</div></div>${TURN_OPEN.replace('turn','turn live')}${thinkingRow()}</div></div>`);SatAv.scan();scrollDown(true)}
 async function runSlash(name,args){
   const app={new:()=>newChat(),search:openFinder,github:()=>$('#githubBtn').click(),plugins:()=>$('#pluginsBtn').click(),stats:()=>$('#usageBtn').click(),settings:()=>$('#settingsBtn').click(),
-    model:()=>setTimeout(openModels),code:()=>setMode('build'),chat:()=>setMode('chat'),
+    model:()=>setTimeout(openModels),projects:()=>renderProjects(),code:()=>setMode('build'),chat:()=>setMode('chat'),
     ask:()=>setAppr('ask'),auto:()=>setAppr('auto'),full:()=>setAppr('full')};
   if(app[name]){clearInput();app[name]();return true}
   if(name==='goal'){
@@ -1110,10 +1155,50 @@ async function runSlash(name,args){
   api('/session/'+id+'/command',{method:'POST',body:JSON.stringify({command:name,arguments:args,agent:c.agent||'build',...(model?{model}:{})})}).catch(e=>{if(current?.id===id)alert(e.message)}).finally(()=>{if(current?.id===id)refresh()});
   setTimeout(async()=>{await refresh();loadSessions()},900);return true}
 function setAppr(m){prefs.approve=m;if(current&&fullChats.delete(current.id))LS.setItem('lc.fullChats',JSON.stringify([...fullChats]));applyPrefs();if(current)applyRules(current.id).catch(()=>{})}
+// ---------- projects (beta) ----------
+// Definitions live in a JSON file on the server; a chat belongs to a project through its metadata.
+const PJ_FILE=WORKDIR+'/.localcode/projects.json';
+const PJ_ICO=(n=20)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h10M5 7h14"/><path d="M4.5 10.5h15v7.5a2.5 2.5 0 0 1-2.5 2.5H7a2.5 2.5 0 0 1-2.5-2.5z"/></svg>`;
+let projects=[],activeProject=null,pjEditing=null;
+async function loadProjects(){try{const f=await api('/file/content?path='+encodeURIComponent(PJ_FILE));const v=JSON.parse(f.content||'[]');projects=Array.isArray(v)?v:[]}catch{projects=[]}renderSessions()}
+async function saveProjects(extra=''){const b64=btoa(unescape(encodeURIComponent(JSON.stringify(projects,null,1))));
+  const out=await serverShell(`mkdir -p '${WORKDIR}/.localcode' && printf %s '${b64}' | base64 -d > '${PJ_FILE}'${extra} && echo saved`);if(!/saved/.test(out))throw new Error(out||'Could not save the project')}
+function projOf(s){const id=s?.metadata?.project;return id?projects.find(p=>p.id===id):null}
+function newSessBody(){return JSON.stringify(activeProject&&prefs.projects?{metadata:{project:activeProject.id}}:{})}
+function navOn(id){for(const b of document.querySelectorAll('.snav button'))b.classList.toggle('on',b.id===id)}
+function renderChip(){const c=$('#projChip');const pj=current?projOf(current):activeProject;const show=!!pj&&prefs.projects&&!(!current&&$('#msgs .pj'));c.classList.toggle('hidden',!show);if(show)c.innerHTML=PJ_ICO(14)+`<span>${esc(pj.name)}</span>`}
+$('#projChip').onclick=()=>{const pj=current?projOf(current):activeProject;if(pj)renderProject(pj)};
+function slugify(n){let b=n.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'project';let s=b,i=2;while(projects.some(p=>p.folder===s))s=b+'-'+i++;return s}
+function pjChats(pj){return sessions.filter(s=>s.metadata?.project===pj.id)}
+function projPage(){current=null;clearPending();renderGoal();document.querySelector('main').classList.add('fresh');closeSide()}
+function renderProjects(){projPage();activeProject=null;navOn('projBtn');$('#title').textContent='Projects';renderChip();
+  $('#msgs').innerHTML=`<div class="pj"><div class="pj-head"><h2>Projects</h2><em class="beta">Beta</em><span class="spacer"></span><button class="btn" id="pjNew">New project</button></div>
+    <p class="pj-sub">A project keeps related chats together. Each one gets its own folder and instructions that Local Code follows in every chat of the project.</p>
+    ${projects.length?`<div class="pj-list">${projects.map(p=>{const n=pjChats(p).length;return `<button class="pj-card" data-id="${esc(p.id)}"><span class="pj-ico">${PJ_ICO()}</span><span class="pj-t"><b>${esc(p.name)}</b><small>${n} chat${n===1?'':'s'} · ${esc(p.about?p.about.split('\n')[0]:'/'+p.folder)}</small></span></button>`}).join('')}</div>`
+      :`<div class="pj-none">No projects yet. Create one for a website, an app or anything you work on across several chats.</div>`}</div>`;
+  $('#pjNew').onclick=()=>openProjDlg();for(const c of document.querySelectorAll('.pj-card'))c.onclick=()=>renderProject(projects.find(p=>p.id===c.dataset.id))}
+function renderProject(pj){if(!pj)return renderProjects();projPage();activeProject=pj;navOn('projBtn');$('#title').textContent=pj.name;renderChip();const list=pjChats(pj);
+  $('#msgs').innerHTML=`<div class="pj"><button class="pj-back"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>Projects</button>
+    <div class="pj-head"><span class="pj-ico">${PJ_ICO()}</span><div><h2>${esc(pj.name)}</h2><small>${esc(WORKDIR+'/'+pj.folder)}</small></div><span class="spacer"></span><button class="btn ghost" id="pjEdit">Edit</button></div>
+    <button class="pj-inst" id="pjInst"><b>Instructions</b>${pj.about?esc(pj.about):'Add instructions Local Code should follow in this project, for example the stack, the style or the goal.'}</button>
+    <h3>Chats</h3>${list.length?`<div class="recent">${list.map(s=>`<button data-id="${esc(s.id)}"><span>${esc(niceTitle(s.title))}</span><small>${shortAgo(s.time?.updated||s.time?.created)}</small></button>`).join('')}</div>`:`<div class="pj-none">No chats yet. Write below to start the first chat in this project.</div>`}</div>`;
+  $('.pj-back').onclick=renderProjects;$('#pjEdit').onclick=$('#pjInst').onclick=()=>openProjDlg(pj);
+  for(const b of document.querySelectorAll('.pj .recent button'))b.onclick=()=>{const s=sessions.find(x=>x.id===b.dataset.id);if(s)openSession(s)};
+  $('#input').focus({preventScroll:true})}
+function openProjDlg(pj){pjEditing=pj||null;$('#pjDlgT').textContent=pj?'Edit project':'New project';$('#pjSave').textContent=pj?'Save':'Create';$('#pjDel').classList.toggle('hidden',!pj);
+  $('#pjName').value=pj?.name||'';$('#pjAbout').value=pj?.about||'';$('#pjErr').textContent='';$('#projDlg').showModal();$('#pjName').focus()}
+$('#pjCancel').onclick=()=>$('#projDlg').close();
+$('#pjSave').onclick=async()=>{const name=$('#pjName').value.trim(),about=$('#pjAbout').value.trim();if(!name){$('#pjErr').textContent='Give the project a name.';return}
+  const btn=$('#pjSave');btn.disabled=true;$('#pjErr').textContent='Saving…';const before=JSON.stringify(projects);let pj=pjEditing,extra='';
+  if(pj){pj.name=name;pj.about=about}else{pj={id:'prj_'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,about,folder:slugify(name),created:Date.now()};projects.push(pj);extra=` && mkdir -p '${WORKDIR}/${pj.folder}'`}
+  try{await saveProjects(extra);$('#projDlg').close();renderProject(pj)}catch(e){projects=JSON.parse(before);$('#pjErr').textContent=e.message}finally{btn.disabled=false}};
+$('#pjDel').onclick=async()=>{const pj=pjEditing;if(!pj||!confirm(`Delete the project "${pj.name}"? Its chats and the folder ${pj.folder} stay.`))return;const before=JSON.stringify(projects);projects=projects.filter(p=>p.id!==pj.id);
+  try{await saveProjects();$('#projDlg').close();renderProjects();renderSessions()}catch(e){projects=JSON.parse(before);$('#pjErr').textContent=e.message}};
+$('#projBtn').onclick=renderProjects;
 // ---------- chat goal ----------
 const goals=JSON.parse(LS.getItem('lc.goals')||'{}');
 function saveGoals(){const k=Object.keys(goals);while(k.length>100)delete goals[k.shift()];LS.setItem('lc.goals',JSON.stringify(goals))}
-function renderGoal(msgs){const g=current&&goals[current.id];const bar=$('#goalBar');bar.classList.toggle('hidden',!g);if(!g)return;
+function renderGoal(msgs){renderChip();const g=current&&goals[current.id];const bar=$('#goalBar');bar.classList.toggle('hidden',!g);if(!g)return;
   $('#goalText').textContent=g;
   if(msgs){const last=[...msgs].reverse().find(m=>m.info.role==='assistant');const t=(last?.parts||[]).filter(p=>p.type==='text').map(p=>p.text).join(' ').trim();
     const done=/^\**\s*goal reached/i.test(t)||/^\**\s*ziel erreicht/i.test(t);bar.classList.toggle('done',done);$('#goalState').textContent=done?'Goal reached':'Goal'}}
@@ -1125,7 +1210,7 @@ async function send(){
   let text=$('#input').value.trim();if(!text&&!attachments.length)return;
   closeSlash();
   if(text.startsWith('/')&&!attachments.length){const m=text.match(/^\/([\w.-]+)(?:\s+([\s\S]*))?$/);if(m){if(await runSlash(m[1].toLowerCase(),(m[2]||'').trim()))return;text=$('#input').value.trim()}}
-  if(!current){current=await api('/session',{method:'POST',body:'{}'});await loadSessions()}
+  if(!current){current=await api('/session',{method:'POST',body:newSessBody()});await loadSessions()}
   const [providerID,...rest]=$('#model').value.split('/');
   const files=attachments;const images=files.filter(a=>a.mime.startsWith('image/')),docs=files.filter(a=>!a.mime.startsWith('image/'));
   $('#input').value='';autosize();attachments=[];renderChips();
@@ -1136,7 +1221,7 @@ async function send(){
   let full=text;if(saved.length)full+=(full?'\n\n':'')+'Attached file'+(saved.length>1?'s':'')+' (already saved in the workspace): '+saved.join(', ');
   const parts=[];if(full)parts.push({type:'text',text:full});
   images.forEach(a=>parts.push({type:'file',mime:a.mime,filename:a.name,url:a.url}));
-  $('#msgs').querySelector('.empty')?.remove();document.querySelector('main').classList.remove('fresh');
+  $('#msgs').querySelector('.empty,.pj')?.remove();navOn(null);document.querySelector('main').classList.remove('fresh');
   $('#msgs').insertAdjacentHTML('beforeend',`<div class="msg user"><div class="bubble">${esc(text)}</div></div>${TURN_OPEN.replace('turn','turn live')}${thinkingRow()}</div></div>`);SatAv.scan();scrollDown(true);
   await applyRules(id).catch(()=>{});
   try{await api('/session/'+id+'/prompt_async',{method:'POST',body:JSON.stringify({parts,system:hint(),agent:$('#agent').value,...(providerID?{model:{providerID,modelID:rest.join('/')}}:{})})})}
