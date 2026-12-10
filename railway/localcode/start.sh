@@ -17,7 +17,8 @@ cp $IMG/opencode.json /root/.config/opencode/opencode.json
 if [ -f $LC/AGENTS.md ]; then ln -sf $LC/AGENTS.md /root/.config/opencode/AGENTS.md; else ln -sf $IMG/AGENTS.md /root/.config/opencode/AGENTS.md; fi
 rm -rf /root/.claude; ln -s $LC/claude /root/.claude
 gh auth status >/dev/null 2>&1 && gh auth setup-git >/dev/null 2>&1
-PORT=${PORT:-4096}
+# Always 4096: Railway injects its own PORT, which would not match the domain's target port.
+PORT=${LC_PORT:-4096}
 # first start: install the default skills and plugins in the background (LC_DEFAULT_PLUGINS=0 skips this)
 if [ ! -f $LC/.seeded ] && [ "${LC_DEFAULT_PLUGINS:-1}" != 0 ]; then
   (

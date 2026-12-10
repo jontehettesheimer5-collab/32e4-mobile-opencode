@@ -6,7 +6,7 @@ import WebKit
 /// Uploads use the system file picker; files the agent sends open in the share sheet,
 /// so they can be opened in another app or saved to Files.
 struct LocalCodeWebRoot: UIViewRepresentable {
-    static let appURL = URL(string: "https://jontehettesheimer5-collab.github.io/32e4-mobile-opencode/")!
+    static let appURL = URL(string: "https://chat.localcode.workers.dev/")!
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
