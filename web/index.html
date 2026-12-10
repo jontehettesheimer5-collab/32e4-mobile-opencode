@@ -63,11 +63,36 @@ aside{width:280px;flex:none;background:var(--panel);border-right:1px solid var(-
 aside header{display:flex;align-items:center;gap:10px;padding:18px 16px 14px}
 aside header svg{color:var(--text)!important}
 aside header b{font-size:19px;font-weight:600;letter-spacing:-.01em;flex:1}
-#newBtn{margin:0 12px 8px;justify-content:flex-start;width:calc(100% - 24px)}
-#newBtn{border-color:var(--line2);color:var(--text)}#newBtn::after{content:"Ctrl K";margin-left:auto;font:11px var(--mono);color:var(--faint)}
-@media (hover:none){#newBtn::after{display:none}}
-.srch{position:relative;margin:0 12px 6px}.srch svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none}
-#search{width:100%;padding:9px 12px 9px 33px;border-radius:10px}
+.snav{display:flex;flex-direction:column;gap:2px;padding:0 8px 6px}
+.snav button{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px;border-radius:10px;color:var(--text);font-size:15px;text-align:left;transition:background .15s}
+.snav button:hover,.snav button:focus-visible{background:var(--raised)}
+.snav .ni{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--muted)}
+#newBtn .ni{background:var(--accent);color:var(--on-accent)}
+.snav kbd{margin-left:auto;font:11px var(--mono);color:var(--faint);opacity:0;transition:opacity .15s}
+.snav button:hover kbd{opacity:1}
+@media (hover:none){.snav kbd{display:none}}
+/* finder */
+#finder{padding:0;max-width:560px;margin-top:12vh;overflow:hidden}
+.fd-in{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);color:var(--weak)}
+#fq{flex:1;border:0;background:none;padding:4px 0;font-size:17px;border-radius:0;color:var(--text)}#fq:focus,#fq:focus-visible{box-shadow:none;outline:none}
+main.fresh #toBottom{display:none}
+.fd-in .kbd{cursor:pointer}
+#fres{max-height:min(420px,60vh);overflow:auto;padding:6px}
+.fr{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border-radius:10px;text-align:left;color:var(--muted);font-size:15px}
+.fr .ni{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--raised2);color:var(--muted);font-size:12px;font-weight:600}
+.fr .ft{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.fr small{flex:none;color:var(--faint);font-size:12px}
+.fr.sel{background:var(--raised2);color:var(--text)}
+.fr mark{background:none;color:var(--text);font-weight:600}
+.fgrp{padding:10px 10px 4px;font-size:12px;color:var(--weak)}
+.fnone{padding:22px 12px;text-align:center;color:var(--weak);font-size:14px}
+@media (max-width:760px){#finder{margin:8px auto auto;max-height:none}#fres{max-height:62vh}}
+/* recent chats on the new chat screen */
+.recent{width:100%;max-width:520px;margin-top:22px}
+.recent h3{margin:0 0 6px;padding:0 4px;font-size:12.5px;font-weight:500;color:var(--weak);text-align:left}
+.recent button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:10px;color:var(--muted);text-align:left;font-size:14.5px;transition:background .15s,color .15s}
+.recent button:hover{background:var(--raised);color:var(--text)}
+.recent button span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.recent small{color:var(--faint);font-size:12px}
 .sess .sa{margin-left:auto;flex:none;font-size:11.5px;color:var(--faint);padding-left:6px}
 .s-empty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:48px 18px;color:var(--weak);font-size:13px;line-height:1.45}
 .s-empty svg{color:var(--faint);margin-bottom:6px}.s-empty b{color:var(--muted);font-size:14px;font-weight:500}
@@ -167,8 +192,30 @@ html.notools .tool{display:none}
 .reason>div{border-left:2px solid var(--line);padding:6px 0 6px 12px;margin-top:6px;white-space:pre-wrap}
 .att{display:inline-flex;gap:6px;align-items:center;font-size:12px;background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:4px 8px;margin:4px 4px 0 0}
 .att img{max-width:220px;max-height:160px;border-radius:8px;display:block}
-.dl{display:inline-flex;align-items:center;gap:8px;margin:6px 6px 8px 0;padding:9px 14px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:14px;transition:opacity .15s,transform .12s}
-.dl:hover{opacity:.9}.dl:active{transform:scale(.97)}
+.files{display:grid;gap:8px;margin:10px 0 6px;max-width:440px}
+.fcard{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px;border-radius:14px;background:var(--raised);border:1px solid var(--line);cursor:pointer;transition:border-color .15s,background .15s}
+.fcard:hover{border-color:var(--line2);background:var(--raised2)}
+.fext{flex:none;width:40px;height:46px;border-radius:7px 14px 7px 7px;display:grid;place-items:end center;padding-bottom:7px;background:var(--accent);color:var(--on-accent);font:700 10px var(--mono);letter-spacing:.02em}
+.fmeta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fmeta b{font-size:14.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmeta small{font-size:12.5px;color:var(--weak)}
+.fbtn{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--muted);transition:background .15s,color .15s}
+.fbtn:hover{background:var(--line);color:var(--text)}
+.fbtn.busy{animation:pulse 1s infinite}
+code.fpath{font-family:inherit;font-weight:600;background:none;border:0;padding:0;color:var(--text)}
+/* viewer */
+#viewer{padding:0;max-width:min(1000px,96vw);width:96vw;height:88vh;display:none;flex-direction:column;overflow:hidden}
+#viewer[open]{display:flex}
+.vw-head{display:flex;align-items:center;gap:12px;padding:12px 12px 12px 16px;border-bottom:1px solid var(--line)}
+.vw-head .fext{width:32px;height:36px;padding-bottom:5px;font-size:8.5px}
+.vw-head b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+#vwBody{flex:1;min-height:0;overflow:auto;background:var(--bg)}
+#vwBody iframe{width:100%;height:100%;border:0;background:#fff}
+#vwBody img{display:block;max-width:100%;max-height:100%;margin:auto;object-fit:contain;padding:16px}
+#vwBody pre{margin:0;padding:16px;font:13px/1.55 var(--mono);white-space:pre;tab-size:2}
+#vwBody .md{padding:18px 22px;max-width:760px;margin:auto}
+.vw-msg{display:grid;place-items:center;height:100%;color:var(--weak);font-size:14px;text-align:center;padding:20px}
+@media (max-width:760px){#viewer{width:100%;max-width:100%;height:100%;max-height:100%;margin:0;border-radius:0;border:0}}
 .note{text-align:center;color:var(--weak);font-size:12px;margin:0 0 18px}
 .turn{display:flex;gap:12px;align-items:flex-start;margin:0 0 24px}
 .tbody{flex:1;min-width:0}
@@ -368,8 +415,10 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
   <div id="scrim" class="hidden"></div>
   <aside id="side">
     <header><svg width="24" height="24" style="color:var(--accent)"><use href="#star"/></svg><b>Local Code</b></header>
-    <button class="btn ghost" id="newBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> New chat</button>
-    <div class="srch"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="search" placeholder="Search chats" autocomplete="off"></div>
+    <nav class="snav">
+      <button id="newBtn"><span class="ni"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>New chat<kbd>Ctrl ⇧ O</kbd></button>
+      <button id="findBtn"><span class="ni"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>Search chats<kbd>Ctrl K</kbd></button>
+    </nav>
     <div id="sessions"></div>
     <footer class="acct">
       <div class="who"><span class="av"><svg width="18" height="18"><use href="#star"/></svg></span><div class="whot"><b>Local Code</b><small><i class="dot" id="srvDot"></i><span id="srvHost">Server</span></small></div><button class="ib" id="logoutBtn" title="Log out" aria-label="Log out"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div>
@@ -407,6 +456,8 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
 </div>
 <div id="drop" class="hidden">Drop files here</div>
 
+<dialog id="finder" aria-label="Search chats"><div class="fd-in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="fq" placeholder="Search chats" autocomplete="off" enterkeyhint="go"><span class="kbd" id="fdClose">Esc</span></div><div id="fres" role="listbox"></div></dialog>
+<dialog id="viewer" aria-label="File preview"><div class="vw-head"><span class="fext" id="vwExt"></span><b id="vwName"></b><button class="fbtn" id="vwDl" title="Download" aria-label="Download"></button><button class="fbtn" id="vwClose" title="Close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div><div id="vwBody"></div></dialog>
 <dialog id="github">
   <div class="dlg-head"><span class="dlg-ico gh"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></span><div><h2>GitHub</h2><p>Connect once, then ask in chat to clone, commit, push or open a pull request.</p></div></div>
   <div id="ghBody"></div>
@@ -446,7 +497,7 @@ html.calm *,html.calm *::before,html.calm *::after{animation:none!important;tran
   </div>
   <div class="set-sec"><h4>Server</h4>
     <div class="srv"><i class="dot" id="sDot"></i><div style="flex:1;min-width:0"><b id="sHost">Server</b><br><small id="sInfo">Checking…</small></div><button class="btn ghost" id="sCheck" style="padding:7px 12px">Check</button></div>
-    <div class="set-row"><span>Shortcuts</span><small style="color:var(--weak)"><span class="kbd">Ctrl K</span> new chat &nbsp; <span class="kbd">/</span> write</small></div>
+    <div class="set-row"><span>Shortcuts</span><small style="color:var(--weak)"><span class="kbd">Ctrl K</span> search &nbsp; <span class="kbd">Ctrl ⇧ O</span> new chat &nbsp; <span class="kbd">/</span> write</small></div>
   </div>
   <div class="dlg-foot"><button class="btn danger" id="sLogout">Log out</button><span class="spacer"></span><button class="btn" id="sClose">Done</button></div>
 </dialog>
@@ -478,6 +529,8 @@ renderer.code=({text,lang})=>{
   let html; try{html=l&&hljs.getLanguage(l)?hljs.highlight(text,{language:l}).value:hljs.highlightAuto(text).value}catch{html=esc(text)}
   return `<pre><div class="bar"><span>${esc(l||'code')}</span><button onclick="copyCode(this)">Copy</button></div><code class="hljs">${html}</code></pre>`;
 };
+const FILE_RE=/\/workspace\/[\w.\-\/]*[\w\-]\.[A-Za-z0-9]{1,8}\b/g,FILE_RE1=/^\/workspace\/[\w.\-\/]*[\w\-]\.[A-Za-z0-9]{1,8}$/;
+renderer.codespan=({text:t})=>FILE_RE1.test(t)?`<code class="fpath">${esc(t.split('/').pop())}</code>`:`<code>${esc(t)}</code>`;
 marked.use({renderer});
 function md(t){return DOMPurify.sanitize(marked.parse(t||''))}
 function niceTitle(t){return !t||/^New session - /.test(t)?'New chat':t}
@@ -582,22 +635,46 @@ async function loadSessions(){
   sessions=(await api('/session')).filter(s=>!s.parentID&&!HIDDEN_TITLES.includes(s.title)).sort((a,b)=>(b.time?.updated||0)-(a.time?.updated||0));if(current){const c=sessions.find(x=>x.id===current.id);if(c){current=c;$('#title').textContent=niceTitle(c.title)}}renderSessions();
 }
 function renderSessions(){
-  const q=$('#search').value.toLowerCase();const box=$('#sessions');box.innerHTML='';
+  const box=$('#sessions');box.innerHTML='';
   const day=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};const today=day(Date.now());let last='';
-  sessions.filter(s=>niceTitle(s.title).toLowerCase().includes(q)).forEach(s=>{
-    const t=s.time?.updated||s.time?.created;const diff=(today-day(t))/864e5;const grp=diff<=0?'Today':diff<=1?'Yesterday':diff<=7?'Previous 7 days':'Older';
+  sessions.forEach(s=>{
+    const t=s.time?.updated||s.time?.created;const grp=dayGroup(t);
     if(grp!==last){last=grp;const h=document.createElement('div');h.className='sgroup';h.textContent=grp;box.append(h)}
     const b=document.createElement('button');b.className='sess'+(current?.id===s.id?' on':'');
     {const tt=niceTitle(s.title);
     b.innerHTML=`<span class="lt">${esc((tt.trim()[0]||'?').toUpperCase())}</span><span class="st">${esc(tt)}</span><small class="sa">${shortAgo(t)}</small>`}
     b.onclick=()=>openSession(s);box.append(b);
   });
-  if(!box.children.length)box.innerHTML=q?`<div class="s-empty"><b>No chats match “${esc(q)}”</b><span>Try another word.</span></div>`
-    :`<div class="s-empty"><svg width="34" height="34"><use href="#star"/></svg><b>No chats yet</b><span>Start one with New chat. Your chats are saved on your server.</span></div>`;
+  if(!box.children.length)box.innerHTML=`<div class="s-empty"><svg width="34" height="34"><use href="#star"/></svg><b>No chats yet</b><span>Start one with New chat. Your chats are saved on your server.</span></div>`;
 }
 function shortAgo(t){const d=(Date.now()-(t||Date.now()))/1000;return d<60?'now':d<3600?Math.floor(d/60)+'m':d<86400?Math.floor(d/3600)+'h':d<604800?Math.floor(d/86400)+'d':new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'})}
-$('#search').oninput=renderSessions;
-$('#newBtn').onclick=()=>{current=null;renderSessions();renderEmpty();closeSide();$('#input').focus()};
+function dayGroup(t){const day=x=>{const d=new Date(x);d.setHours(0,0,0,0);return d.getTime()};const diff=(day(Date.now())-day(t))/864e5;return diff<=0?'Today':diff<=1?'Yesterday':diff<=7?'Previous 7 days':'Older'}
+function newChat(text){current=null;setBusy(false);renderSessions();renderEmpty();closeSide();const i=$('#input');if(text){i.value=text;i.dispatchEvent(new Event('input'))}i.focus()}
+$('#newBtn').onclick=()=>newChat();
+// ---------- search chats ----------
+let fSel=0;
+function openFinder(){if(!conn)return;closeSide();const d=$('#finder');$('#fq').value='';renderFinder();if(!d.open)d.showModal();$('#fq').focus()}
+function hl(t,q){if(!q)return esc(t);const i=t.toLowerCase().indexOf(q);return i<0?esc(t):esc(t.slice(0,i))+'<mark>'+esc(t.slice(i,i+q.length))+'</mark>'+esc(t.slice(i+q.length))}
+function renderFinder(){const raw=$('#fq').value.trim(),q=raw.toLowerCase();const box=$('#fres');
+  const hits=sessions.filter(s=>niceTitle(s.title).toLowerCase().includes(q)).slice(0,q?40:12);
+  const pen='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+  let h=`<button class="fr" data-new="1"><span class="ni">${pen}</span><span class="ft">${raw?'New chat: <mark>'+esc(raw)+'</mark>':'New chat'}</span></button>`;let last='';
+  hits.forEach(s=>{const t=s.time?.updated||s.time?.created;const g=q?'Chats':dayGroup(t);if(g!==last){last=g;h+=`<div class="fgrp">${q?'Chats':g}</div>`}
+    const tt=niceTitle(s.title);h+=`<button class="fr" data-id="${esc(s.id)}"><span class="ni">${esc((tt.trim()[0]||'?').toUpperCase())}</span><span class="ft">${hl(tt,q)}</span><small>${shortAgo(t)}</small></button>`});
+  if(q&&!hits.length)h+=`<div class="fnone">No chat title contains “${esc(raw)}”.</div>`;
+  box.innerHTML=h;fSel=q&&hits.length?1:0;markSel()}
+function markSel(){const rows=[...$('#fres').querySelectorAll('.fr')];rows.forEach((r,i)=>r.classList.toggle('sel',i===fSel));rows[fSel]?.scrollIntoView({block:'nearest'})}
+function pickFinder(r){if(!r)return;$('#finder').close();if(r.dataset.new)newChat($('#fq').value.trim());else{const s=sessions.find(x=>x.id===r.dataset.id);if(s)openSession(s)}}
+$('#fq').oninput=renderFinder;
+$('#fq').onkeydown=e=>{const rows=$('#fres').querySelectorAll('.fr');
+  if(e.key==='ArrowDown'){e.preventDefault();fSel=Math.min(rows.length-1,fSel+1);markSel()}
+  else if(e.key==='ArrowUp'){e.preventDefault();fSel=Math.max(0,fSel-1);markSel()}
+  else if(e.key==='Enter'){e.preventDefault();pickFinder(rows[fSel])}};
+$('#fres').onclick=e=>pickFinder(e.target.closest('.fr'));
+$('#fres').onpointermove=e=>{const r=e.target.closest('.fr');if(!r)return;const i=[...$('#fres').querySelectorAll('.fr')].indexOf(r);if(i!==fSel){fSel=i;markSel()}};
+$('#fdClose').onclick=()=>$('#finder').close();
+$('#finder').onclick=e=>{if(e.target.id==='finder')$('#finder').close()};
+$('#findBtn').onclick=openFinder;
 async function openSession(s){document.querySelector('main').classList.remove('fresh');current=s;$('#title').textContent=niceTitle(s.title);renderSessions();closeSide();lastRender='';await refresh();scrollDown(true)}
 $('#delBtn').onclick=async()=>{if(!current||!confirm('Delete this chat?'))return;await api('/session/'+current.id,{method:'DELETE'});current=null;await loadSessions();renderEmpty()};
 
@@ -622,7 +699,9 @@ function renderEmpty(){document.querySelector('main').classList.add('fresh');
     <canvas class="saturn" id="star3d" aria-hidden="true"></canvas>
     <h2>${greet}</h2><p class="sub2">${chat?'What is on your mind?':'What are we building today?'}</p>
     <div class="cards pills">${ideas.map(([ic,a])=>`<button class="card3d" data-p="${esc(a)}: "><span class="cic">${ICONS[ic]}</span><b>${esc(a)}</b></button>`).join('')}</div>
+    ${sessions.length?`<div class="recent"><h3>Pick up where you left off</h3>${sessions.slice(0,3).map(s=>`<button data-id="${esc(s.id)}"><span>${esc(niceTitle(s.title))}</span><small>${shortAgo(s.time?.updated||s.time?.created)}</small></button>`).join('')}</div>`:''}
   </div>`;
+  for(const b of document.querySelectorAll('.recent button'))b.onclick=()=>{const s=sessions.find(x=>x.id===b.dataset.id);if(s)openSession(s)};
   Star3D.mount($('#star3d'));
   for(const c of document.querySelectorAll('.card3d')){c.onclick=()=>{Star3D.spin();const i=$('#input');i.value=c.dataset.p;i.focus();i.dispatchEvent(new Event('input'))};
     c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}}
@@ -708,6 +787,7 @@ async function refresh(){
   const id=current.id;const msgs=await api('/session/'+id+'/message');
   if(current?.id!==id)return;
   const st=await api('/session/status').catch(()=>({}));
+  if(current?.id!==id)return;
   setBusy(!!st[id]&&st[id].type!=='idle');
   shownPaths=new Set();let html='',open=false;
   for(const m of msgs){const h=renderMsg(m);if(!h)continue;
@@ -754,20 +834,20 @@ function renderMsg({info,parts}){
     if(!text.trim()&&!files)return parts.some(p=>p.type==='compaction')?'<div class="note">Earlier messages were summarized to save memory</div>':'';
     return `<div class="msg user"><div class="bubble">${esc(text)}${files?'<div>'+files+'</div>':''}</div></div>`;
   }
-  let out='';const shown=shownPaths;
+  let out='';const shown=shownPaths,files=[];
   const up=parts.find(p=>p.type==='tool'&&/\/tmp\/\.up\./.test(p.state?.input?.command||''));
   if(up){const m=(up.state.input.command||'').match(/> '([^']+)' && rm/);return m?`<div class="msg assistant"><span class="att">${FILE_ICON} Saved ${esc(m[1].replace(WORKDIR+'/',''))} to workspace</span></div>`:''}
   for(const p of parts){
     if(p.type==='text'&&!p.synthetic){out+=`<div class="md">${md(p.text)}</div>`;
-      const paths=[...new Set((p.text.match(/\/workspace\/[\w.\-\/]+\.[\w]+/g)||[]))].filter(x=>!shown.has(x));
-      paths.forEach(x=>{shown.add(x);out+=`<button class="dl" data-path="${esc(x)}">${DL_ICON} Download ${esc(x.split('/').pop())}</button> `})}
+      for(const x of p.text.match(FILE_RE)||[])if(!shown.has(x)){shown.add(x);files.push(x)}}
     else if(p.type==='reasoning'&&prefs.reason&&p.text?.trim())out+=`<details class="reason"><summary>Thought process</summary><div>${esc(p.text)}</div></details>`;
     else if(p.type==='tool'){const s=p.state||{};const title=s.title||(s.input&&(s.input.filePath||s.input.command||s.input.pattern||s.input.description))||'';
       const body=[s.input?JSON.stringify(s.input,null,2):'',s.output||s.error||''].filter(Boolean).join('\n\n— Output —\n');
       out+=`<details class="tool ${esc(s.status||'')}"><summary><b>${esc(p.tool)}</b> ${esc(String(title).slice(0,90))}</summary><pre>${esc(body.slice(0,20000))}</pre></details>`;
-      const fp=s.input?.filePath;if(fp&&['write','edit','patch','multiedit'].includes(p.tool)&&s.status==='completed'&&!shown.has(fp)&&shown.add(fp))out+=`<button class="dl" data-path="${esc(fp)}">${DL_ICON} Download ${esc(fp.split('/').pop())}</button>`}
+      const fp=s.input?.filePath;if(fp&&['write','edit','patch','multiedit'].includes(p.tool)&&s.status==='completed'&&!shown.has(fp)){shown.add(fp);files.push(fp)}}
     else if(p.type==='file')out+=fileChip(p);
   }
+  if(files.length)out+=`<div class="files">${files.map(fileCard).join('')}</div>`;
   if(info.error)out+=`<div class="error">${esc(info.error.data?.message||info.error.name||'Error')}</div>`;
   return `<div class="msg assistant">${out}</div>`;
 }
@@ -779,11 +859,40 @@ async function saveFile(blob,name){
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 const FILE_ICON='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>';
 const DL_ICON='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>';
-document.addEventListener('click',async e=>{const b=e.target.closest('.dl');if(!b)return;const path=b.dataset.path;const old=b.innerHTML;b.textContent='Downloading…';
-  try{const f=await api('/file/content?path='+encodeURIComponent(path));
-    const blob=f.encoding==='base64'?new Blob([Uint8Array.from(atob(f.content),c=>c.charCodeAt(0))],{type:f.mimeType||'application/octet-stream'}):new Blob([f.content??''],{type:'text/plain'});
-    await saveFile(blob,path.split('/').pop());b.innerHTML=old}
-  catch(err){b.textContent='Download failed: '+err.message}});
+const MIME={html:'text/html',htm:'text/html',css:'text/css',js:'text/javascript',mjs:'text/javascript',ts:'text/plain',json:'application/json',md:'text/markdown',txt:'text/plain',csv:'text/csv',xml:'application/xml',svg:'image/svg+xml',py:'text/x-python',sh:'application/x-sh',yml:'text/yaml',yaml:'text/yaml',
+  png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',pdf:'application/pdf',zip:'application/zip',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',mp3:'audio/mpeg',mp4:'video/mp4'};
+const KIND={html:'Web page',htm:'Web page',css:'Stylesheet',js:'JavaScript',ts:'TypeScript',json:'JSON',md:'Markdown',txt:'Text',csv:'Table',py:'Python',sh:'Script',svg:'Image',png:'Image',jpg:'Photo',jpeg:'Photo',gif:'Image',webp:'Image',pdf:'PDF',docx:'Word document',xlsx:'Spreadsheet',pptx:'Slides',zip:'Archive',mp3:'Audio',mp4:'Video'};
+const extOf=p=>(p.split('/').pop().match(/\.([A-Za-z0-9]+)$/)||[,''])[1].toLowerCase();
+const canView=x=>/^(html?|svg|png|jpe?g|gif|webp|md|txt|css|js|mjs|ts|tsx|jsx|json|csv|py|sh|ya?ml|xml|java|kt|swift|go|rs|c|cpp|h|rb|php|sql|toml|ini|log)$/.test(x);
+const EYE='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+function fileCard(path){const name=path.split('/').pop(),x=extOf(path),v=canView(x);
+  return `<div class="fcard" data-path="${esc(path)}" ${v?'data-view="1"':''} role="button" tabindex="0" title="${v?'Open':'Download'} ${esc(name)}"><span class="fext">${esc((x||'file').slice(0,4).toUpperCase())}</span><span class="fmeta"><b>${esc(name)}</b><small>${esc(KIND[x]||(x?x.toUpperCase()+' file':'File'))}${v?' · tap to open':''}</small></span>${v?`<button class="fbtn fopen" title="Open" aria-label="Open ${esc(name)}">${EYE}</button>`:''}<button class="fbtn fdl" title="Download" aria-label="Download ${esc(name)}">${DL_ICON.replace(/15/g,'18')}</button></div>`}
+async function fetchFile(path){const f=await api('/file/content?path='+encodeURIComponent(path));const x=extOf(path);
+  if(f.encoding==='base64'){const bytes=Uint8Array.from(atob(f.content||''),c=>c.charCodeAt(0));return{blob:new Blob([bytes],{type:MIME[x]||f.mimeType||'application/octet-stream'}),text:null}}
+  const text=f.content??'';return{blob:new Blob([text],{type:MIME[x]||'application/octet-stream'}),text}}
+async function downloadPath(path,btn){btn?.classList.add('busy');try{const{blob}=await fetchFile(path);await saveFile(blob,path.split('/').pop())}catch(err){alert('Download failed: '+err.message)}finally{btn?.classList.remove('busy')}}
+const vwUrls=[];
+// The preview runs sandboxed without access to this app's storage; pages that use localStorage get an in-memory stand-in.
+const STORE_SHIM='<script>(function(){try{localStorage.length}catch(e){function m(){var d={};return{getItem:function(k){return k in d?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null},get length(){return Object.keys(d).length}}}Object.defineProperty(window,"localStorage",{value:m()});Object.defineProperty(window,"sessionStorage",{value:m()})}})()<\/script>';
+async function inlineAssets(html,path){const dir=path.slice(0,path.lastIndexOf('/')+1);const local=u=>u&&!/^([a-z]+:|\/\/|#|data:)/i.test(u);
+  const jobs=[];html.replace(/<link\b[^>]*href=["']([^"']+\.css)["'][^>]*>/gi,(m,u)=>{if(local(u))jobs.push([m,u,'css'])});html.replace(/<script\b[^>]*src=["']([^"']+\.m?js)["'][^>]*>\s*<\/script>/gi,(m,u)=>{if(local(u))jobs.push([m,u,'js'])});
+  for(const[m,u,k]of jobs){try{const f=await api('/file/content?path='+encodeURIComponent(u.startsWith('/')?u:dir+u));const c=(f.content||'').replace(/<\/(script|style)/gi,'<\\/$1');html=html.replace(m,()=>k==='css'?`<style>${c}</style>`:`<script>${c}<\/script>`)}catch{}}
+  return html}
+async function openViewer(path){const d=$('#viewer'),body=$('#vwBody'),x=extOf(path),name=path.split('/').pop();
+  $('#vwExt').textContent=(x||'file').slice(0,4).toUpperCase();$('#vwName').textContent=name;$('#vwDl').innerHTML=DL_ICON.replace(/15/g,'18');$('#vwDl').onclick=e=>downloadPath(path,e.currentTarget);
+  body.innerHTML='<div class="vw-msg">Loading…</div>';if(!d.open)d.showModal();
+  try{const{blob,text}=await fetchFile(path);
+    if(/^html?$/.test(x)){const fr=document.createElement('iframe');fr.setAttribute('sandbox','allow-scripts allow-forms allow-modals allow-popups');fr.srcdoc=STORE_SHIM+await inlineAssets(text??await blob.text(),path);body.innerHTML='';body.append(fr)}
+    else if(blob.type.startsWith('image/')){const u=URL.createObjectURL(blob);vwUrls.push(u);body.innerHTML=`<img src="${u}" alt="${esc(name)}">`}
+    else if(x==='md')body.innerHTML=`<div class="md">${md(text)}</div>`;
+    else if(text!=null){let h;try{h=hljs.getLanguage(x)?hljs.highlight(text,{language:x}).value:esc(text)}catch{h=esc(text)}body.innerHTML=`<pre><code class="hljs">${h}</code></pre>`}
+    else body.innerHTML='<div class="vw-msg">No preview for this file type. Use Download to open it in another app.</div>'}
+  catch(err){body.innerHTML=`<div class="vw-msg">Could not load the file: ${esc(err.message)}</div>`}}
+$('#vwClose').onclick=()=>$('#viewer').close();
+$('#viewer').onclose=()=>{$('#vwBody').innerHTML='';vwUrls.splice(0).forEach(u=>URL.revokeObjectURL(u))};
+document.addEventListener('click',e=>{const c=e.target.closest('.fcard');if(!c)return;const path=c.dataset.path;
+  if(e.target.closest('.fdl')||!c.dataset.view)downloadPath(path,c.querySelector('.fdl'));else openViewer(path)});
+document.addEventListener('keydown',e=>{const c=e.target.closest?.('.fcard');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click()}});
 function fileChip(p){return p.mime?.startsWith('image/')&&p.url?.startsWith('data:')?`<span class="att"><img src="${esc(p.url)}" alt=""></span>`:`<span class="att"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg> ${esc(p.filename||'File')}</span>`}
 function isNearBottom(){const f=$('#feed');return f.scrollHeight-f.scrollTop-f.clientHeight<160}
 function scrollDown(force){const f=$('#feed');if(force||isNearBottom())f.scrollTop=f.scrollHeight}
@@ -792,7 +901,7 @@ function setBusy(b){busy=b;const s=$('#sendBtn');s.classList.toggle('stop',b);s.
   clearInterval(pollTimer);if(b)pollTimer=setInterval(refresh,1500)}
 
 const CHAT_HINT='You are Local Chat by Local Code, a friendly and sharp assistant. Never call yourself opencode. Reply in the user\'s language. Lead with the answer, then the details that matter. Use clean Markdown: short paragraphs, lists or a table when they help; no filler and no repeating the question. If the request is ambiguous, answer the most likely meaning and offer the other one in one line. Say clearly when you are not sure about a fact.';
-const SYSTEM_HINT='You are Local Code, a coding agent. Call yourself Local Code, never opencode. The user works from a phone; their files live in '+WORKDIR+'. To send the user a file, save it under '+WORKDIR+' and write its full path in backticks in your reply; the app turns that into a download button. Never paste a whole file you created into the chat, give the path instead. When asked to change a file, never retype it: copy it with cp if a new output file is wanted, then change only the needed parts with the edit tool. Work like a careful senior engineer: understand the request, act with tools instead of guessing, run or read the result to check it before you say it is done, and finish the whole task. For a short question give a short answer. Reply in the user\'s language with clear Markdown and language tags on code blocks. End a task with a short summary: what changed, and how to run or open it.';
+const SYSTEM_HINT='You are Local Code, a coding agent. Call yourself Local Code, never opencode. The user works from a phone; their files live in '+WORKDIR+'. To give the user a file, save it under '+WORKDIR+' with its real extension (index.html, app.py, report.pdf; never add .txt) and put its full path in backticks once in your reply; the app shows it as a file card the user can open and download in the chat. Do not tell the user where the file is stored or how to find it, and never paste the content of a file you created into the chat. When asked to change a file, never retype it: copy it with cp if a new output file is wanted, then change only the needed parts with the edit tool. Work like a careful senior engineer: understand the request, act with tools instead of guessing, run or read the result to check it before you say it is done, and finish the whole task. For a short question give a short answer. Reply in the user\'s language with clear Markdown and language tags on code blocks. End a task with a short summary: what changed, and how to run or open it.';
 function hint(){let h=$('#agent').value==='chat'?CHAT_HINT:SYSTEM_HINT;
   if(prefs.lang==='de')h+=' Always answer in German.';else if(prefs.lang==='en')h+=' Always answer in English.';
   if(prefs.style==='short')h+=' Keep answers short: the result first, a few sentences or a compact list, details only when asked.';
@@ -973,7 +1082,8 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(pre
 
 // ---------- keyboard, copy, jump to latest ----------
 addEventListener('keydown',e=>{
-  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&conn){e.preventDefault();$('#newBtn').click()}
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&conn){e.preventDefault();if($('#finder').open)$('#finder').close();else if(!document.querySelector('dialog[open]'))openFinder()}
+  else if((e.metaKey||e.ctrlKey)&&e.shiftKey&&e.key.toLowerCase()==='o'&&conn){e.preventDefault();document.querySelector('dialog[open]')?.close();newChat()}
   else if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||'')&&!document.querySelector('dialog[open]')&&conn){e.preventDefault();$('#input').focus()}});
 document.addEventListener('click',async e=>{const b=e.target.closest('.acts .cp');if(!b)return;
   const t=[...b.closest('.turn').querySelectorAll('.md')].map(x=>x.innerText.trim()).filter(Boolean).join('\n\n');
