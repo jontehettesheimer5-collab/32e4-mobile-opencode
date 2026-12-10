@@ -8,7 +8,7 @@ ghcr.io/jontehettesheimer5-collab/localcode-server:latest
 
 ## Railway in one click
 
-[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/N463WO)
+[![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/pOoiCO)
 
 Railway asks for `LOCALCODE_PASSWORD` (pick a long random password) and sets up the
 volume and domain for you. When the deploy is done, open Local Code and sign in with the
