@@ -50,7 +50,14 @@
       "permission": {
         "edit": "deny",
         "bash": "deny"
-      }
+      },
+      "prompt": "__LC_PROMPT_CHAT__"
+    },
+    "build": {
+      "prompt": "__LC_PROMPT_CODE__"
+    },
+    "plan": {
+      "prompt": "__LC_PROMPT_CODE__"
     }
   }
 }

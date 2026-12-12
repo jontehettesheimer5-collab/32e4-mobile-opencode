@@ -15,7 +15,21 @@ touch $LC/gitconfig
 if [ ! -L /root/.local/share/opencode ]; then rm -rf /root/.local/share/opencode; ln -s $LC/data /root/.local/share/opencode; fi
 for d in skill command agent plugin; do rm -rf /root/.config/opencode/$d; ln -s $LC/$d /root/.config/opencode/$d; done
 cp $IMG/connect-github.md $LC/command/connect-github.md
-cp $IMG/opencode.json /root/.config/opencode/opencode.json
+# the Local Code system prompts replace the harness's own one (your own copies in /workspace/.localcode win)
+python3 - "$IMG" "$LC" <<'PY' || cp $IMG/opencode.json /root/.config/opencode/opencode.json
+import json, os, sys
+img, lc = sys.argv[1], sys.argv[2]
+def prompt(name):
+    for d in (lc, img):
+        f = os.path.join(d, name)
+        if os.path.isfile(f):
+            return open(f, encoding="utf-8").read().strip()
+cfg = open(os.path.join(img, "opencode.json"), encoding="utf-8").read()
+cfg = cfg.replace("__LC_PROMPT_CODE__", json.dumps(prompt("prompt-code.md"))[1:-1])
+cfg = cfg.replace("__LC_PROMPT_CHAT__", json.dumps(prompt("prompt-chat.md"))[1:-1])
+json.loads(cfg)
+open("/root/.config/opencode/opencode.json", "w", encoding="utf-8").write(cfg)
+PY
 # your own rules in /workspace/.localcode/AGENTS.md replace the built-in ones
 if [ -f $LC/AGENTS.md ]; then ln -sf $LC/AGENTS.md /root/.config/opencode/AGENTS.md; else ln -sf $IMG/AGENTS.md /root/.config/opencode/AGENTS.md; fi
 rm -rf /root/.claude; ln -s $LC/claude /root/.claude
