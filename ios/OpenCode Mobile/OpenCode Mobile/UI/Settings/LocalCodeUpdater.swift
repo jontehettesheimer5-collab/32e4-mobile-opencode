@@ -21,7 +21,7 @@ final class LocalCodeUpdater {
     private(set) var state: State = .idle
 
     private static let latestReleaseURL = URL(
-        string: "https://api.github.com/repos/jontehettesheimer5-collab/local-code/releases/latest"
+        string: "https://api.github.com/repos/jontehettesheimer5-collab/32e4-mobile-opencode/releases/latest"
     )!
 
     var installedVersion: String {
