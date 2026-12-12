@@ -57,9 +57,6 @@ struct ConnectionSetupView: View {
                                         } else if viewModel.showsInstructionEssay {
                                             instructionEssay
                                         } else {
-                                            if viewModel.showsManualForm {
-                                                scanQRInsteadRow
-                                            }
                                             manualHostField
                                             connectionNameField
                                             manualCredentials
@@ -220,7 +217,7 @@ struct ConnectionSetupView: View {
                 .font(OpenCodeTypography.body)
                 .foregroundStyle(OpenCodeColors.textStrong)
                 .fixedSize(horizontal: false, vertical: true)
-            OpenCodeCodeSnippet("opencode pair --remote")
+            OpenCodeCodeSnippet("localcode pair --remote")
             Text("connection.setup.instructions.first_run")
                 .font(OpenCodeTypography.bodySecondary)
                 .foregroundStyle(OpenCodeColors.textBase)
@@ -235,8 +232,8 @@ struct ConnectionSetupView: View {
                     .font(OpenCodeTypography.bodySecondary)
                     .foregroundStyle(OpenCodeColors.textBase)
                     .fixedSize(horizontal: false, vertical: true)
-                OpenCodeCodeSnippet("opencode service set hostname 0.0.0.0")
-                OpenCodeCodeSnippet("opencode pair")
+                OpenCodeCodeSnippet("localcode service set hostname 0.0.0.0")
+                OpenCodeCodeSnippet("localcode pair")
             }
         }
     }
@@ -342,7 +339,7 @@ struct ConnectionSetupView: View {
     private var connectionSetupActions: some View {
         VStack(spacing: 12) {
             if viewModel.addressRecovery != nil {
-                OpenCodeCodeSnippet("opencode pair --remote")
+                OpenCodeCodeSnippet("localcode pair --remote")
                 OpenCodeButton(
                     variant: .fullWidthText(title: viewModel.primaryActionLabel),
                     enabled: !viewModel.isBusy,

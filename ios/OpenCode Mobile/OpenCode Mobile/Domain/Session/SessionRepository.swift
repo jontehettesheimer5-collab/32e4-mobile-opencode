@@ -112,7 +112,7 @@ extension SessionRepository {
     func queuePendingPrompt(sessionID _: String, inboxID _: String) async throws -> Bool { false }
     func markSessionViewed(sessionId _: String, idleAtEpochMs _: Int64) async throws {}
     func moveSession(id _: String, directory _: String) async throws {
-        throw SessionError.http(statusCode: 404, message: "Needs an opencode v2 server")
+        throw SessionError.http(statusCode: 404, message: "Needs a newer Local Code server")
     }
     /// v1 sets `time.archived` but cannot clear it, so it neither lists nor restores archived sessions.
     func listArchivedSessions(directory _: String?) async throws -> [Session] {
@@ -121,9 +121,9 @@ extension SessionRepository {
     func unarchiveSession(id _: String, directory _: String?) async throws -> Session {
         throw SessionError.http(statusCode: 404, message: Self.archivedSessionsUnavailable)
     }
-    static var archivedSessionsUnavailable: String { "archived sessions need an opencode v2 server with archive" }
+    static var archivedSessionsUnavailable: String { "archived chats need a newer Local Code server" }
     func askSideQuestion(sessionID _: String, question _: String) async throws -> String {
-        throw SessionError.http(statusCode: 404, message: "Needs an opencode v2 server")
+        throw SessionError.http(statusCode: 404, message: "Needs a newer Local Code server")
     }
     func commitRevert(id _: String) async throws -> Bool { true }
 

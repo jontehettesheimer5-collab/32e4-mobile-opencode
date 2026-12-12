@@ -10,7 +10,7 @@ nonisolated enum WorktreeCreateCopy {
     static var moveRowSubtitle: LocalizedStringResource {
         LocalizedStringResource("worktree.move_subtitle", defaultValue: "Create a checkout and move there")
     }
-    static var needsV2: LocalizedStringResource { LocalizedStringResource("worktree.needs_v2", defaultValue: "Needs an opencode v2 server") }
+    static var needsV2: LocalizedStringResource { LocalizedStringResource("worktree.needs_v2", defaultValue: "Needs a newer Local Code server") }
     static var turnOnWorktrees: LocalizedStringResource {
         LocalizedStringResource("worktree.turn_on", defaultValue: "Turn on Worktrees in Settings")
     }
@@ -26,17 +26,17 @@ nonisolated enum WorktreeCreateCopy {
     static var branchLabel: LocalizedStringResource { LocalizedStringResource("worktree.branch", defaultValue: "Branch") }
     static var baseLabel: LocalizedStringResource { LocalizedStringResource("worktree.base", defaultValue: "Create from") }
     static var v1BranchNote: LocalizedStringResource {
-        LocalizedStringResource("worktree.v1_branch_note", defaultValue: "opencode v1 names it after the worktree")
+        LocalizedStringResource("worktree.v1_branch_note", defaultValue: "Older servers name it after the worktree")
     }
     static var v2NoBranch: LocalizedStringResource { LocalizedStringResource("worktree.v2_no_branch", defaultValue: "No branch (detached)") }
     static var v2BranchNote: LocalizedStringResource {
-        LocalizedStringResource("worktree.v2_branch_note", defaultValue: "opencode v2 checkouts have no branch")
+        LocalizedStringResource("worktree.v2_branch_note", defaultValue: "Newer servers' checkouts have no branch")
     }
     static var currentCheckout: LocalizedStringResource {
         LocalizedStringResource("worktree.current_checkout", defaultValue: "Current checkout")
     }
     static var v1BaseNote: LocalizedStringResource {
-        LocalizedStringResource("worktree.v1_base_note", defaultValue: "opencode v1 uses the current checkout")
+        LocalizedStringResource("worktree.v1_base_note", defaultValue: "Older servers use the current checkout")
     }
     static var basePickHint: LocalizedStringResource { LocalizedStringResource("worktree.base_pick_hint", defaultValue: "Tap to pick a branch") }
     static var baseLoading: LocalizedStringResource { LocalizedStringResource("worktree.base_loading", defaultValue: "Loading branches\u{2026}") }

@@ -750,7 +750,7 @@
           "kind": "fixed",
           "icon": "archive",
           "title": "Archive on newer servers",
-          "body": "Archiving sessions works again on OpenCode 2.1 and later.",
+          "body": "Archiving sessions works again on newer servers.",
           "prs": [
             758
           ]
@@ -969,8 +969,8 @@
         {
           "kind": "fixed",
           "icon": "server",
-          "title": "OpenCode 2 servers",
-          "body": "OpenCode 2 servers are detected correctly.",
+          "title": "Newer servers",
+          "body": "Newer servers are detected correctly.",
           "prs": [
             348,
             654
@@ -1041,7 +1041,7 @@
         {
           "kind": "new",
           "icon": "server",
-          "title": "Connect to your opencode server",
+          "title": "Connect to your Local Code server",
           "body": "Over your LAN, VPN, HTTPS or a tunnel. Passwords stay in the device keychain.",
           "prs": []
         },

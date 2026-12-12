@@ -60,7 +60,7 @@ final class ConnectionSetupViewModel {
     static var qrScanFailureMessage: String {
         String(
             localized: "connection.error.qr_scan_failed",
-            defaultValue: "QR didn't connect. OpenCode 2's pairing API is still changing, so a scan can fail while this app is working. Enter the host and connect. Password is optional. A pairing code works too."
+            defaultValue: "QR didn't connect. Local Code's pairing API is still changing, so a scan can fail while this app is working. Enter the host and connect. Password is optional. A pairing code works too."
         )
     }
 
@@ -151,7 +151,7 @@ final class ConnectionSetupViewModel {
     private(set) var profileId = ""
     private(set) var requestPasswordFocus = false
     private(set) var snackbar: OpenCodeSnackbarMessage?
-    private(set) var entry: ConnectionSetupEntry = .instructions
+    private(set) var entry: ConnectionSetupEntry = .manual
     private(set) var addressRecovery: ConnectionAddressRecovery?
 
     private let connectionProbeService: ConnectionProbing
@@ -399,7 +399,7 @@ final class ConnectionSetupViewModel {
             await completeScannedPairing()
         case .failure(.invalidPayload):
             snackbar = OpenCodeSnackbarMessage(
-                text: String(localized: "connection.error.invalid_qr", defaultValue: "This isn't an OpenCode 2 pairing QR"),
+                text: String(localized: "connection.error.invalid_qr", defaultValue: "This isn't a Local Code pairing QR"),
                 variant: .error
             )
             logConnectionAction(

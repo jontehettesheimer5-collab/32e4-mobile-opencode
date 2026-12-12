@@ -496,19 +496,6 @@ struct SettingsView: View {
             .padding(.horizontal, 16)
 
             OpenCodeListItem(
-                title: "settings.privacy_policy.title",
-                subtitle: "settings.privacy_policy.subtitle",
-                style: .card,
-                startDecorator: .icon(.description, accessibilityLabel: "settings.privacy_policy.title"),
-                accessory: .disclosure,
-                action: {
-                    logSettingsAction(ProductAnalytics.Action.settingsOpenPrivacyPolicy)
-                    openURL(PrivacyPolicy.url)
-                }
-            )
-            .padding(.horizontal, 16)
-
-            OpenCodeListItem(
                 title: "settings.analytics.title",
                 subtitle: "settings.analytics.subtitle",
                 style: .card,
@@ -616,58 +603,18 @@ struct SettingsView: View {
             )
             .padding(.horizontal, 16)
 
+            // GPL-3.0 asks the app to show its license; this is the one place it does.
             OpenCodeListItem(
-                title: "settings.source_code.title",
-                subtitle: "settings.source_code.subtitle",
+                title: .verbatim("License"),
+                subtitle: .verbatim("GNU GPL v3"),
                 style: .card,
-                startDecorator: .icon(.code, accessibilityLabel: "settings.source_code.title"),
+                startDecorator: .icon(.description, accessibilityLabel: .verbatim("License")),
                 accessory: .disclosure,
-                action: { openURL(SourceCode.url) }
+                action: { openURL(URL(string: "https://www.gnu.org/licenses/gpl-3.0.html")!) }
             )
             .padding(.horizontal, 16)
 
-            OpenCodeListItem(
-                title: "settings.rate_app.title",
-                subtitle: "settings.rate_app.subtitle",
-                style: .card,
-                startDecorator: .icon(.rateReview, accessibilityLabel: "settings.rate_app.title"),
-                accessory: .disclosure,
-                action: {
-                    logSettingsAction(ProductAnalytics.Action.settingsRateApp)
-                    openURL(SupportLinks.appStoreReview)
-                }
-            )
-            .padding(.horizontal, 16)
-            .accessibilityIdentifier("settings.rateApp")
-
-            OpenCodeListItem(
-                title: "settings.star_on_github.title",
-                subtitle: .verbatim(SourceCode.repository),
-                style: .card,
-                startDecorator: .icon(.star, accessibilityLabel: "settings.star_on_github.title"),
-                accessory: .disclosure,
-                action: {
-                    logSettingsAction(ProductAnalytics.Action.settingsStarOnGitHub)
-                    openURL(SupportLinks.gitHub)
-                }
-            )
-            .padding(.horizontal, 16)
-            .accessibilityIdentifier("settings.starOnGitHub")
-
-            OpenCodeListItem(
-                title: "settings.follow_on_x.title",
-                subtitle: .verbatim(SupportLinks.xHandle),
-                style: .card,
-                startDecorator: .icon(.atSign, accessibilityLabel: "settings.follow_on_x.title"),
-                accessory: .disclosure,
-                action: {
-                    logSettingsAction(ProductAnalytics.Action.settingsFollowOnX)
-                    openURL(SupportLinks.xProfile)
-                }
-            )
-            .padding(.horizontal, 16)
-            .accessibilityIdentifier("settings.followOnX")
-
+            #if DEBUG
             // Developer Tools rows are developer-only and stay English.
             OpenCodeListItem(
                 title: .verbatim("Developer Tools"),
@@ -680,6 +627,7 @@ struct SettingsView: View {
             )
             .padding(.horizontal, 16)
             .accessibilityIdentifier("settings.developerTools")
+            #endif
         }
         .typeErased()
     }

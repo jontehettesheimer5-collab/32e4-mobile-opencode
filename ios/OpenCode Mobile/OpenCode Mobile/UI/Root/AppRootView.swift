@@ -246,7 +246,7 @@ extension AppRootView {
             return
         }
         if await appLockAuthenticator.authenticate(
-            reason: String(localized: "app_lock.prompt_title", defaultValue: "Unlock OpenCode Mobile")
+            reason: String(localized: "app_lock.prompt_title", defaultValue: "Unlock Local Code")
         ) {
             locked = false
             privacyCoverVisible = AppLockPolicy.coverVisible(isForeground: scenePhase == .active, locked: false, enabled: appLockPreferences.enabled)

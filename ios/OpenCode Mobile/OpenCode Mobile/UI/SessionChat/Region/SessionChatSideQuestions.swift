@@ -42,11 +42,11 @@ final class SessionChatSideQuestions {
     static var unsupportedNotice: LocalizedStringResource {
         LocalizedStringResource(
             "session_chat.side_question.unsupported",
-            defaultValue: "/btw needs an opencode v2 server that answers side questions. This server can't answer without adding to the conversation."
+            defaultValue: "/btw needs a newer Local Code server that answers side questions. This server can't answer without adding to the conversation."
         )
     }
     static var unavailableNotice: String {
-        String(localized: "session_chat.side_question.unavailable", defaultValue: "/btw needs a newer opencode server.")
+        String(localized: "session_chat.side_question.unavailable", defaultValue: "/btw needs a newer Local Code server.")
     }
     static var copiedNotice: String {
         String(localized: "session_chat.side_question.copied", defaultValue: "Answer copied")

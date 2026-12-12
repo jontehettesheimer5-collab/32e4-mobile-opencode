@@ -179,10 +179,10 @@ struct V1SessionRemote: SessionRemote, Sendable {
 
     /// v1 has no move endpoint; Session Chat keeps the action disabled there.
     func moveSession(id _: String, directory _: String) async throws {
-        throw SessionError.http(statusCode: 404, message: "Needs an opencode v2 server")
+        throw SessionError.http(statusCode: 404, message: "Needs a newer Local Code server")
     }
 
     func askSideQuestion(sessionID _: String, question _: String) async throws -> String {
-        throw SessionError.http(statusCode: 404, message: "Needs an opencode v2 server")
+        throw SessionError.http(statusCode: 404, message: "Needs a newer Local Code server")
     }
 }

@@ -194,8 +194,7 @@ private struct AppOnboardingSetupGuideView: View {
                     setupStep(
                         number: 1,
                         title: "onboarding.setup.step1.title",
-                        body: "onboarding.setup.step1.body",
-                        code: "opencode serve"
+                        body: "onboarding.setup.step1.body"
                     )
                     setupStep(
                         number: 2,

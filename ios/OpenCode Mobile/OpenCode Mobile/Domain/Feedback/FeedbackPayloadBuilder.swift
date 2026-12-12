@@ -80,7 +80,7 @@ nonisolated enum FeedbackSharePayloadBuilder {
         let app = FeedbackPayloadBuilder.app(submission.metadata)
         let context = FeedbackPayloadBuilder.context(submission.metadata)
         var lines = [
-            "OpenCode Mobile \(submission.kind.label.lowercased()) report · Ref \(submission.reference)",
+            "Local Code \(submission.kind.label.lowercased()) report · Ref \(submission.reference)",
             "",
             submission.message,
             "",

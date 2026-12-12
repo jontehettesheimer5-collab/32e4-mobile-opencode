@@ -166182,13 +166182,13 @@
         "am" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code በልማት ኮምፒውተርዎ ላይ በሚሰራ opencode አገልጋይ ላይ ክፍለ ጊዜዎችን ይቆጣጠራል።"
+            "value" : "Local Code በልማት ኮምፒውተርዎ ላይ በሚሰራ Local Code አገልጋይ ላይ ክፍለ ጊዜዎችን ይቆጣጠራል።"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يتحكم Local Code في الجلسات على خادم opencode يعمل على جهاز التطوير الخاص بك."
+            "value" : "يتحكم Local Code في الجلسات على خادم Local Code يعمل على جهاز التطوير الخاص بك."
           }
         },
         "az" : {
@@ -166200,13 +166200,13 @@
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code управлява сесии на opencode сървър, който работи на вашия компютър за разработка."
+            "value" : "Local Code управлява сесии на Local Code сървър, който работи на вашия компютър за разработка."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code আপনার ডেভেলপমেন্ট মেশিনে চলা opencode সার্ভারের সেশন নিয়ন্ত্রণ করে।"
+            "value" : "Local Code আপনার ডেভেলপমেন্ট মেশিনে চলা Local Code সার্ভারের সেশন নিয়ন্ত্রণ করে।"
           }
         },
         "bs" : {
@@ -166218,43 +166218,43 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code controla sessions en un servidor opencode que s'executa a la teva màquina de desenvolupament."
+            "value" : "Local Code controla sessions en un servidor Local Code que s'executa a la teva màquina de desenvolupament."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code ovládá relace na serveru opencode běžícím na vašem vývojovém počítači."
+            "value" : "Local Code ovládá relace na serveru Local Code běžícím na vašem vývojovém počítači."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code styrer sessioner på en opencode-server, der kører på din udviklingsmaskine."
+            "value" : "Local Code styrer sessioner på en Local Code-server, der kører på din udviklingsmaskine."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code steuert Sitzungen auf einem opencode-Server, der auf deinem Entwicklungsrechner läuft."
+            "value" : "Local Code steuert Sitzungen auf einem Local-Code-Server, der auf deinem Entwicklungsrechner läuft."
           }
         },
         "dv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code އިން ކޮންޓްރޯލްކުރަނީ، ތިބާގެ ޑިވެލޮޕްމަންޓް މެޝިނުގައި ދުވާ opencode ސަރވަރެއްގައިވާ ސެޝަންތައް."
+            "value" : "Local Code އިން ކޮންޓްރޯލްކުރަނީ، ތިބާގެ ޑިވެލޮޕްމަންޓް މެޝިނުގައި ދުވާ Local Code ސަރވަރެއްގައިވާ ސެޝަންތައް."
           }
         },
         "dz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code གིས་ཁྱོད་ཀྱི་ཡར་འཕེལ་འཕྲུལ་ཆས་གུ་གཡོག་བཀོལ་དོ་པའི་ opencode སར་བར་གྱི་ལཱ་ཡུན་ཚུ་ཚད་འཛིན་འབདཝ་ཨིན།"
+            "value" : "Local Code གིས་ཁྱོད་ཀྱི་ཡར་འཕེལ་འཕྲུལ་ཆས་གུ་གཡོག་བཀོལ་དོ་པའི་ Local Code སར་བར་གྱི་ལཱ་ཡུན་ཚུ་ཚད་འཛིན་འབདཝ་ཨིན།"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το Local Code ελέγχει συνεδρίες σε έναν διακομιστή opencode που τρέχει στον υπολογιστή ανάπτυξής σας."
+            "value" : "Το Local Code ελέγχει συνεδρίες σε έναν διακομιστή Local Code που τρέχει στον υπολογιστή ανάπτυξής σας."
           }
         },
         "en" : {
@@ -166266,7 +166266,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code controla sesiones en un servidor opencode que se ejecuta en tu equipo de desarrollo."
+            "value" : "Local Code controla sesiones en un servidor Local Code que se ejecuta en tu equipo de desarrollo."
           }
         },
         "et" : {
@@ -166278,103 +166278,103 @@
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code جلسات را روی یک سرور opencode کنترل می‌کند که روی رایانهٔ توسعهٔ شما اجرا می‌شود."
+            "value" : "Local Code جلسات را روی یک سرور Local Code کنترل می‌کند که روی رایانهٔ توسعهٔ شما اجرا می‌شود."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code ohjaa istuntoja kehityskoneellasi toimivalla opencode-palvelimella."
+            "value" : "Local Code ohjaa istuntoja kehityskoneellasi toimivalla Local Code-palvelimella."
           }
         },
         "fo" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code stýrir setum á einum opencode ambætara, sum rekur á tølvuni hjá tær."
+            "value" : "Local Code stýrir setum á einum Local Code ambætara, sum rekur á tølvuni hjá tær."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code pilote les sessions d’un serveur opencode exécuté sur votre machine de développement."
+            "value" : "Local Code pilote les sessions d’un serveur Local Code exécuté sur votre machine de développement."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code שולטת בהפעלות בשרת opencode שרץ במחשב הפיתוח שלך."
+            "value" : "Local Code שולטת בהפעלות בשרת Local Code שרץ במחשב הפיתוח שלך."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code आपकी डेवलपमेंट मशीन पर चल रहे opencode सर्वर के सेशन को कंट्रोल करता है।"
+            "value" : "Local Code आपकी डेवलपमेंट मशीन पर चल रहे Local Code सर्वर के सेशन को कंट्रोल करता है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code upravlja sesijama na opencode poslužitelju koji radi na tvom razvojnom računalu."
+            "value" : "Local Code upravlja sesijama na Local Code poslužitelju koji radi na tvom razvojnom računalu."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Az Local Code a fejlesztői gépeden futó opencode kiszolgáló munkameneteit vezérli."
+            "value" : "Az Local Code a fejlesztői gépeden futó Local Code kiszolgáló munkameneteit vezérli."
           }
         },
         "hy" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code-ը կառավարում է ձեր համակարգչում աշխատող opencode սերվերի նիստերը։"
+            "value" : "Local Code-ը կառավարում է ձեր համակարգչում աշխատող Local Code սերվերի նիստերը։"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code mengendalikan sesi di server opencode yang berjalan di mesin pengembangan Anda."
+            "value" : "Local Code mengendalikan sesi di server Local Code yang berjalan di mesin pengembangan Anda."
           }
         },
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code stjórnar lotum á opencode netþjóni sem keyrir á þróunartölvunni þinni."
+            "value" : "Local Code stjórnar lotum á Local Code netþjóni sem keyrir á þróunartölvunni þinni."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code controlla le sessioni su un server opencode in esecuzione sul tuo computer di sviluppo."
+            "value" : "Local Code controlla le sessioni su un server Local Code in esecuzione sul tuo computer di sviluppo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Codeは、開発マシンで動作しているopencodeサーバー上のセッションを操作します。"
+            "value" : "Local Codeは、開発マシンで動作しているLocal Codeサーバー上のセッションを操作します。"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code მართავს სესიებს opencode სერვერზე, რომელიც თქვენს სამუშაო კომპიუტერზე მუშაობს."
+            "value" : "Local Code მართავს სესიებს Local Code სერვერზე, რომელიც თქვენს სამუშაო კომპიუტერზე მუშაობს."
           }
         },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code គ្រប់គ្រងសម័យនៅលើម៉ាស៊ីនមេ opencode ដែលដំណើរការលើម៉ាស៊ីនអភិវឌ្ឍន៍របស់អ្នក។"
+            "value" : "Local Code គ្រប់គ្រងសម័យនៅលើម៉ាស៊ីនមេ Local Code ដែលដំណើរការលើម៉ាស៊ីនអភិវឌ្ឍន៍របស់អ្នក។"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code은 개발 컴퓨터에서 실행 중인 opencode 서버의 세션을 제어해요."
+            "value" : "Local Code은 개발 컴퓨터에서 실행 중인 Local Code 서버의 세션을 제어해요."
           }
         },
         "lo" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code ຄວບຄຸມເຊດຊັນຢູ່ເຊີບເວີ opencode ທີ່ແລ່ນຢູ່ເຄື່ອງພັດທະນາຂອງທ່ານ."
+            "value" : "Local Code ຄວບຄຸມເຊດຊັນຢູ່ເຊີບເວີ Local Code ທີ່ແລ່ນຢູ່ເຄື່ອງພັດທະນາຂອງທ່ານ."
           }
         },
         "lt" : {
@@ -166392,145 +166392,145 @@
         "mk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code управува со сесии на opencode сервер што работи на вашиот развоен компјутер."
+            "value" : "Local Code управува со сесии на Local Code сервер што работи на вашиот развоен компјутер."
           }
         },
         "mn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code нь таны хөгжүүлэлтийн компьютер дээр ажиллаж буй opencode сервер дэх сессүүдийг удирдана."
+            "value" : "Local Code нь таны хөгжүүлэлтийн компьютер дээр ажиллаж буй Local Code сервер дэх сессүүдийг удирдана."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code mengawal sesi pada pelayan opencode yang berjalan di mesin pembangunan anda."
+            "value" : "Local Code mengawal sesi pada pelayan Local Code yang berjalan di mesin pembangunan anda."
           }
         },
         "my" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code သည် သင့်ဖွံ့ဖြိုးရေးစက်ပေါ်တွင် လည်ပတ်နေသော opencode ဆာဗာရှိ ဆက်ရှင်များကို ထိန်းချုပ်သည်။"
+            "value" : "Local Code သည် သင့်ဖွံ့ဖြိုးရေးစက်ပေါ်တွင် လည်ပတ်နေသော Local Code ဆာဗာရှိ ဆက်ရှင်များကို ထိန်းချုပ်သည်။"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code styrer sesjoner på en opencode-server som kjører på utviklingsmaskinen din."
+            "value" : "Local Code styrer sesjoner på en Local Code-server som kjører på utviklingsmaskinen din."
           }
         },
         "ne" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code ले तपाईंको डेभलपमेन्ट मेसिनमा चलिरहेको opencode सर्भरका सत्रहरू नियन्त्रण गर्छ।"
+            "value" : "Local Code ले तपाईंको डेभलपमेन्ट मेसिनमा चलिरहेको Local Code सर्भरका सत्रहरू नियन्त्रण गर्छ।"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code bestuurt sessies op een opencode-server die op je ontwikkelmachine draait."
+            "value" : "Local Code bestuurt sessies op een Local Code-server die op je ontwikkelmachine draait."
           }
         },
         "pa-Arab" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code تہاڈی ڈویلپمنٹ مشین تے چلدے opencode سرور دے سیشن کنٹرول کردی اے۔"
+            "value" : "Local Code تہاڈی ڈویلپمنٹ مشین تے چلدے Local Code سرور دے سیشن کنٹرول کردی اے۔"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code steruje sesjami na serwerze opencode działającym na Twoim komputerze deweloperskim."
+            "value" : "Local Code steruje sesjami na serwerze Local Code działającym na Twoim komputerze deweloperskim."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Local Code controla sessões em um servidor opencode executado na sua máquina de desenvolvimento."
+            "value" : "O Local Code controla sessões em um servidor Local Code executado na sua máquina de desenvolvimento."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code controlează sesiuni pe un server opencode care rulează pe computerul tău de dezvoltare."
+            "value" : "Local Code controlează sesiuni pe un server Local Code care rulează pe computerul tău de dezvoltare."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code управляет сессиями на сервере opencode, запущенном на вашем компьютере для разработки."
+            "value" : "Local Code управляет сессиями на сервере Local Code, запущенном на вашем компьютере для разработки."
           }
         },
         "si" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code මඟින් ඔබේ සංවර්ධන යන්ත්‍රයේ ධාවනය වන opencode සේවාදායකයක සැසි පාලනය කරයි."
+            "value" : "Local Code මඟින් ඔබේ සංවර්ධන යන්ත්‍රයේ ධාවනය වන Local Code සේවාදායකයක සැසි පාලනය කරයි."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code ovláda relácie na serveri opencode, ktorý beží na vašom vývojovom počítači."
+            "value" : "Local Code ovláda relácie na serveri Local Code, ktorý beží na vašom vývojovom počítači."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code upravlja seje na strežniku opencode, ki teče na vašem razvojnem računalniku."
+            "value" : "Local Code upravlja seje na strežniku Local Code, ki teče na vašem razvojnem računalniku."
           }
         },
         "sq" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code kontrollon sesionet në një server opencode që punon në kompjuterin tënd të zhvillimit."
+            "value" : "Local Code kontrollon sesionet në një server Local Code që punon në kompjuterin tënd të zhvillimit."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code управља сесијама на opencode серверу који ради на вашем развојном рачунару."
+            "value" : "Local Code управља сесијама на Local Code серверу који ради на вашем развојном рачунару."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code styr sessioner på en opencode-server som körs på din utvecklingsdator."
+            "value" : "Local Code styr sessioner på en Local Code-server som körs på din utvecklingsdator."
           }
         },
         "tg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code сессияҳоро дар сервери opencode, ки дар компютери барномасозии шумо кор мекунад, идора мекунад."
+            "value" : "Local Code сессияҳоро дар сервери Local Code, ки дар компютери барномасозии шумо кор мекунад, идора мекунад."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code ควบคุมเซสชันบนเซิร์ฟเวอร์ opencode ที่รันอยู่บนเครื่องพัฒนาของคุณ"
+            "value" : "Local Code ควบคุมเซสชันบนเซิร์ฟเวอร์ Local Code ที่รันอยู่บนเครื่องพัฒนาของคุณ"
           }
         },
         "tk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code işläp ýetişdirme kompýuteriňizde işleýän opencode serwerindäki sessiýalary dolandyrýar."
+            "value" : "Local Code işläp ýetişdirme kompýuteriňizde işleýän Local Code serwerindäki sessiýalary dolandyrýar."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code, geliştirme makinende çalışan bir opencode sunucusundaki oturumları yönetir."
+            "value" : "Local Code, geliştirme makinende çalışan bir Local Code sunucusundaki oturumları yönetir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code керує сесіями на сервері opencode, що працює на вашому комп'ютері для розробки."
+            "value" : "Local Code керує сесіями на сервері Local Code, що працює на вашому комп'ютері для розробки."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code آپ کی ڈویلپمنٹ مشین پر چلنے والے opencode سرور کے سیشنز کو کنٹرول کرتی ہے۔"
+            "value" : "Local Code آپ کی ڈویلپمنٹ مشین پر چلنے والے Local Code سرور کے سیشنز کو کنٹرول کرتی ہے۔"
           }
         },
         "uz" : {
@@ -166542,19 +166542,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code điều khiển các phiên trên máy chủ opencode đang chạy trên máy phát triển của bạn."
+            "value" : "Local Code điều khiển các phiên trên máy chủ Local Code đang chạy trên máy phát triển của bạn."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code 用来控制运行在你开发电脑上的 opencode 服务器中的会话。"
+            "value" : "Local Code 用来控制运行在你开发电脑上的 Local Code 服务器中的会话。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Local Code 可控制在你開發機器上執行的 opencode 伺服器中的工作階段。"
+            "value" : "Local Code 可控制在你開發機器上執行的 Local Code 伺服器中的工作階段。"
           }
         }
       }
@@ -175428,7 +175428,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LAN, Tailscale MagicDNS oder Tunnel – nicht localhost auf einem Smartphone."
+            "value" : "Die Adresse deines Local-Code-Servers, zum Beispiel von Railway."
           }
         },
         "dv" : {
@@ -175452,7 +175452,7 @@
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "LAN, Tailscale MagicDNS, or tunnel — not localhost on a phone."
+            "value" : "The address of your Local Code server, for example from Railway."
           }
         },
         "es" : {
@@ -175757,379 +175757,379 @@
         "am" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "bs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "dv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "dz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "fo" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "hy" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "lo" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "mk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "mn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "my" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "ne" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "pa-Arab" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "si" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "sq" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "tg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "tk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "macbook.local:4096"
+            "value" : "your-server.up.railway.app"
           }
         }
       }
@@ -177403,7 +177403,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un simple opencode pair n'affiche un QR que lorsque le serveur est joignable au-delà de localhost."
+            "value" : "Un simple Local Code pair n'affiche un QR que lorsque le serveur est joignable au-delà de localhost."
           }
         },
         "he" : {
@@ -177547,7 +177547,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zwykłe opencode pair pokazuje kod QR dopiero, gdy serwer jest osiągalny poza localhost."
+            "value" : "Zwykłe Local Code pair pokazuje kod QR dopiero, gdy serwer jest osiągalny poza localhost."
           }
         },
         "pt-BR" : {
@@ -179970,379 +179970,379 @@
         "am" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ነባሪ ተጠቃሚ opencode ነው። የይለፍ ቃል አማራጭ ነው።"
+            "value" : "ነባሪ ተጠቃሚ localcode ነው። የይለፍ ቃል አማራጭ ነው።"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "المستخدم الافتراضي هو opencode. كلمة المرور اختيارية."
+            "value" : "المستخدم الافتراضي هو localcode. كلمة المرور اختيارية."
           }
         },
         "az" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Defolt istifadəçi opencode-dur. Şifrə istəyə bağlıdır."
+            "value" : "Defolt istifadəçi localcode-dur. Şifrə istəyə bağlıdır."
           }
         },
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Потребителят по подразбиране е opencode. Паролата е по избор."
+            "value" : "Потребителят по подразбиране е localcode. Паролата е по избор."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ডিফল্ট ইউজার opencode। পাসওয়ার্ড ঐচ্ছিক।"
+            "value" : "ডিফল্ট ইউজার localcode। পাসওয়ার্ড ঐচ্ছিক।"
           }
         },
         "bs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zadani korisnik je opencode. Lozinka je opcionalna."
+            "value" : "Zadani korisnik je localcode. Lozinka je opcionalna."
           }
         },
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'usuari per defecte és opencode. La contrasenya és opcional."
+            "value" : "L'usuari per defecte és localcode. La contrasenya és opcional."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Výchozí uživatel je opencode. Heslo je volitelné."
+            "value" : "Výchozí uživatel je localcode. Heslo je volitelné."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standardbrugeren er opencode. Adgangskode er valgfri."
+            "value" : "Standardbrugeren er localcode. Adgangskode er valgfri."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standardbenutzer ist opencode. Das Passwort ist optional."
+            "value" : "Das Passwort deines Local-Code-Servers. Der Benutzername ist localcode."
           }
         },
         "dv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ޑިފޯލްޓް ޔޫޒަރަކީ opencode. ޕާސްވޯޑް އިޚްތިޔާރީ."
+            "value" : "ޑިފޯލްޓް ޔޫޒަރަކީ localcode. ޕާސްވޯޑް އިޚްތިޔާރީ."
           }
         },
         "dz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "སྔོན་སྒྲིག་ལག་ལེན་པ་ནི་ opencode ཨིན། ཆོག་ཡིག་ནི་གདམ་ཁ་ཅན་ཨིན།"
+            "value" : "སྔོན་སྒྲིག་ལག་ལེན་པ་ནི་ localcode ཨིན། ཆོག་ཡིག་ནི་གདམ་ཁ་ཅན་ཨིན།"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ο προεπιλεγμένος χρήστης είναι opencode. Ο κωδικός πρόσβασης είναι προαιρετικός."
+            "value" : "Ο προεπιλεγμένος χρήστης είναι localcode. Ο κωδικός πρόσβασης είναι προαιρετικός."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Default user is localcode. Password is optional."
+            "value" : "The password of your Local Code server. The username is localcode."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El usuario predeterminado es opencode. La contraseña es opcional."
+            "value" : "El usuario predeterminado es localcode. La contraseña es opcional."
           }
         },
         "et" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vaikekasutaja on opencode. Parool on valikuline."
+            "value" : "Vaikekasutaja on localcode. Parool on valikuline."
           }
         },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "کاربر پیش‌فرض opencode است. رمز عبور اختیاری است."
+            "value" : "کاربر پیش‌فرض localcode است. رمز عبور اختیاری است."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oletuskäyttäjä on opencode. Salasana on valinnainen."
+            "value" : "Oletuskäyttäjä on localcode. Salasana on valinnainen."
           }
         },
         "fo" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sjálvvalda brúkaranavnið er opencode. Loyniorð er valfrítt."
+            "value" : "Sjálvvalda brúkaranavnið er localcode. Loyniorð er valfrítt."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'utilisateur par défaut est opencode. Le mot de passe est optionnel."
+            "value" : "L'utilisateur par défaut est localcode. Le mot de passe est optionnel."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "משתמש ברירת המחדל הוא opencode. הסיסמה אופציונלית."
+            "value" : "משתמש ברירת המחדל הוא localcode. הסיסמה אופציונלית."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "डिफ़ॉल्ट उपयोगकर्ता opencode है। पासवर्ड वैकल्पिक है।"
+            "value" : "डिफ़ॉल्ट उपयोगकर्ता localcode है। पासवर्ड वैकल्पिक है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zadani korisnik je opencode. Lozinka nije obavezna."
+            "value" : "Zadani korisnik je localcode. Lozinka nije obavezna."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Az alapértelmezett felhasználó: opencode. A jelszó nem kötelező."
+            "value" : "Az alapértelmezett felhasználó: localcode. A jelszó nem kötelező."
           }
         },
         "hy" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Լռելյայն օգտատերը opencode-ն է։ Գաղտնաբառը պարտադիր չէ։"
+            "value" : "Լռելյայն օգտատերը localcode-ն է։ Գաղտնաբառը պարտադիր չէ։"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nama pengguna default adalah opencode. Kata sandi bersifat opsional."
+            "value" : "Nama pengguna default adalah localcode. Kata sandi bersifat opsional."
           }
         },
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sjálfgefinn notandi er opencode. Lykilorð er valfrjálst."
+            "value" : "Sjálfgefinn notandi er localcode. Lykilorð er valfrjálst."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'utente predefinito è opencode. La password è facoltativa."
+            "value" : "L'utente predefinito è localcode. La password è facoltativa."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "デフォルトのユーザーは opencode です。パスワードは任意です。"
+            "value" : "デフォルトのユーザーは localcode です。パスワードは任意です。"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ნაგულისხმევი მომხმარებელია opencode. პაროლი არასავალდებულოა."
+            "value" : "ნაგულისხმევი მომხმარებელია localcode. პაროლი არასავალდებულოა."
           }
         },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "អ្នកប្រើលំនាំដើមគឺ opencode។ ពាក្យសម្ងាត់ជាជម្រើស។"
+            "value" : "អ្នកប្រើលំនាំដើមគឺ localcode។ ពាក្យសម្ងាត់ជាជម្រើស។"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "기본 사용자는 opencode예요. 비밀번호는 선택 사항이에요."
+            "value" : "기본 사용자는 localcode예요. 비밀번호는 선택 사항이에요."
           }
         },
         "lo" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ຜູ້ໃຊ້ເລີ່ມຕົ້ນແມ່ນ opencode. ລະຫັດຜ່ານເປັນທາງເລືອກ."
+            "value" : "ຜູ້ໃຊ້ເລີ່ມຕົ້ນແມ່ນ localcode. ລະຫັດຜ່ານເປັນທາງເລືອກ."
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Numatytasis naudotojas yra opencode. Slaptažodis neprivalomas."
+            "value" : "Numatytasis naudotojas yra localcode. Slaptažodis neprivalomas."
           }
         },
         "lv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Noklusējuma lietotājs ir opencode. Parole nav obligāta."
+            "value" : "Noklusējuma lietotājs ir localcode. Parole nav obligāta."
           }
         },
         "mk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Стандарден корисник е opencode. Лозинката е изборна."
+            "value" : "Стандарден корисник е localcode. Лозинката е изборна."
           }
         },
         "mn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Үндсэн хэрэглэгч нь opencode. Нууц үг заавал биш."
+            "value" : "Үндсэн хэрэглэгч нь localcode. Нууц үг заавал биш."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pengguna lalai ialah opencode. Kata laluan adalah pilihan."
+            "value" : "Pengguna lalai ialah localcode. Kata laluan adalah pilihan."
           }
         },
         "my" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "မူလအသုံးပြုသူမှာ opencode ဖြစ်သည်။ စကားဝှက် ချန်လှပ်ထားနိုင်သည်။"
+            "value" : "မူလအသုံးပြုသူမှာ localcode ဖြစ်သည်။ စကားဝှက် ချန်လှပ်ထားနိုင်သည်။"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standardbrukeren er opencode. Passord er valgfritt."
+            "value" : "Standardbrukeren er localcode. Passord er valgfritt."
           }
         },
         "ne" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "पूर्वनिर्धारित प्रयोगकर्ता opencode हो। पासवर्ड वैकल्पिक छ।"
+            "value" : "पूर्वनिर्धारित प्रयोगकर्ता localcode हो। पासवर्ड वैकल्पिक छ।"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standaardgebruiker is opencode. Wachtwoord is optioneel."
+            "value" : "Standaardgebruiker is localcode. Wachtwoord is optioneel."
           }
         },
         "pa-Arab" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ڈیفالٹ یوزر opencode اے۔ پاس ورڈ اختیاری اے۔"
+            "value" : "ڈیفالٹ یوزر localcode اے۔ پاس ورڈ اختیاری اے۔"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Domyślny użytkownik to opencode. Hasło jest opcjonalne."
+            "value" : "Domyślny użytkownik to localcode. Hasło jest opcjonalne."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O usuário padrão é opencode. A senha é opcional."
+            "value" : "O usuário padrão é localcode. A senha é opcional."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Utilizatorul implicit este opencode. Parola este opțională."
+            "value" : "Utilizatorul implicit este localcode. Parola este opțională."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Пользователь по умолчанию — opencode. Пароль необязателен."
+            "value" : "Пользователь по умолчанию — localcode. Пароль необязателен."
           }
         },
         "si" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "පෙරනිමි පරිශීලකයා opencode ය. මුරපදය විකල්පයකි."
+            "value" : "පෙරනිමි පරිශීලකයා localcode ය. මුරපදය විකල්පයකි."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Predvolený používateľ je opencode. Heslo je voliteľné."
+            "value" : "Predvolený používateľ je localcode. Heslo je voliteľné."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Privzeti uporabnik je opencode. Geslo je neobvezno."
+            "value" : "Privzeti uporabnik je localcode. Geslo je neobvezno."
           }
         },
         "sq" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Përdoruesi i parazgjedhur është opencode. Fjalëkalimi është opsional."
+            "value" : "Përdoruesi i parazgjedhur është localcode. Fjalëkalimi është opsional."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Подразумевани корисник је opencode. Лозинка је опциона."
+            "value" : "Подразумевани корисник је localcode. Лозинка је опциона."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standardanvändare är opencode. Lösenord är valfritt."
+            "value" : "Standardanvändare är localcode. Lösenord är valfritt."
           }
         },
         "tg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Корбари пешфарз opencode аст. Рамз ихтиёрӣ аст."
+            "value" : "Корбари пешфарз localcode аст. Рамз ихтиёрӣ аст."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ผู้ใช้เริ่มต้นคือ opencode รหัสผ่านไม่บังคับ"
+            "value" : "ผู้ใช้เริ่มต้นคือ localcode รหัสผ่านไม่บังคับ"
           }
         },
         "tk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adaty ulanyjy opencode. Parol islege görä."
+            "value" : "Adaty ulanyjy localcode. Parol islege görä."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Varsayılan kullanıcı opencode. Parola isteğe bağlıdır."
+            "value" : "Varsayılan kullanıcı localcode. Parola isteğe bağlıdır."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Типовий користувач — opencode. Пароль необов'язковий."
+            "value" : "Типовий користувач — localcode. Пароль необов'язковий."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ڈیفالٹ صارف opencode ہے۔ پاس ورڈ اختیاری ہے۔"
+            "value" : "ڈیفالٹ صارف localcode ہے۔ پاس ورڈ اختیاری ہے۔"
           }
         },
         "uz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Standart foydalanuvchi — opencode. Parol ixtiyoriy."
+            "value" : "Standart foydalanuvchi — localcode. Parol ixtiyoriy."
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Người dùng mặc định là opencode. Mật khẩu là tùy chọn."
+            "value" : "Người dùng mặc định là localcode. Mật khẩu là tùy chọn."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "默认用户为 opencode。密码为可选项。"
+            "value" : "默认用户为 localcode。密码为可选项。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "預設使用者為 opencode。密碼為選填。"
+            "value" : "預設使用者為 localcode。密碼為選填。"
           }
         }
       }
@@ -435919,13 +435919,13 @@
         "am" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw ይበልጥ አዲስ የሆነ opencode አገልጋይ ይፈልጋል።"
+            "value" : "/btw ይበልጥ አዲስ የሆነ Local Code አገልጋይ ይፈልጋል።"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يتطلب /btw إصدارًا أحدث من خادم opencode."
+            "value" : "يتطلب /btw إصدارًا أحدث من خادم Local Code."
           }
         },
         "az" : {
@@ -435937,13 +435937,13 @@
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw изисква по-нов opencode сървър."
+            "value" : "/btw изисква по-нов Local Code сървър."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw-এর জন্য আরও নতুন opencode সার্ভার লাগবে।"
+            "value" : "/btw-এর জন্য আরও নতুন Local Code সার্ভার লাগবে।"
           }
         },
         "bs" : {
@@ -435955,43 +435955,43 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw necessita un servidor opencode més recent."
+            "value" : "/btw necessita un servidor Local Code més recent."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw vyžaduje novější server opencode."
+            "value" : "/btw vyžaduje novější server Local Code."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw kræver en nyere opencode-server."
+            "value" : "/btw kræver en nyere Local Code-server."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw benötigt einen neueren opencode-Server."
+            "value" : "/btw benötigt einen neueren Local-Code-Server."
           }
         },
         "dv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw އަށް އިތުރަށް އައު opencode ސަރވަރެއް ބޭނުންވޭ."
+            "value" : "/btw އަށް އިތުރަށް އައު Local Code ސަރވަރެއް ބޭނުންވޭ."
           }
         },
         "dz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw གིས་ opencode སར་བར་གསརཔ་དགོས།"
+            "value" : "/btw གིས་ Local Code སར་བར་གསརཔ་དགོས།"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Το /btw απαιτεί έναν νεότερο διακομιστή opencode."
+            "value" : "Το /btw απαιτεί έναν νεότερο διακομιστή Local Code."
           }
         },
         "en" : {
@@ -436003,7 +436003,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw requiere un servidor opencode más reciente."
+            "value" : "/btw requiere un servidor Local Code más reciente."
           }
         },
         "et" : {
@@ -436015,103 +436015,103 @@
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw به نسخه‌ی جدیدتری از سرور opencode نیاز دارد."
+            "value" : "/btw به نسخه‌ی جدیدتری از سرور Local Code نیاز دارد."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw vaatii uudemman opencode-palvelimen."
+            "value" : "/btw vaatii uudemman Local Code-palvelimen."
           }
         },
         "fo" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw krevur ein nýggjari opencode ambætara."
+            "value" : "/btw krevur ein nýggjari Local Code ambætara."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw nécessite un serveur opencode plus récent."
+            "value" : "/btw nécessite un serveur Local Code plus récent."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw דורש שרת opencode חדש יותר."
+            "value" : "/btw דורש שרת Local Code חדש יותר."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw के लिए नया opencode सर्वर चाहिए।"
+            "value" : "/btw के लिए नया Local Code सर्वर चाहिए।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw zahtijeva noviji opencode poslužitelj."
+            "value" : "/btw zahtijeva noviji Local Code poslužitelj."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A /btw újabb opencode kiszolgálót igényel."
+            "value" : "A /btw újabb Local Code kiszolgálót igényel."
           }
         },
         "hy" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw հրամանին անհրաժեշտ է ավելի նոր opencode սերվեր։"
+            "value" : "/btw հրամանին անհրաժեշտ է ավելի նոր Local Code սերվեր։"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw memerlukan server opencode yang lebih baru."
+            "value" : "/btw memerlukan server Local Code yang lebih baru."
           }
         },
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw krefst nýrrar útgáfu af opencode netþjóni."
+            "value" : "/btw krefst nýrrar útgáfu af Local Code netþjóni."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw richiede un server opencode più recente."
+            "value" : "/btw richiede un server Local Code più recente."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw には、より新しいopencodeサーバーが必要です。"
+            "value" : "/btw には、より新しいLocal Codeサーバーが必要です。"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw-სთვის საჭიროა უფრო ახალი opencode სერვერი."
+            "value" : "/btw-სთვის საჭიროა უფრო ახალი Local Code სერვერი."
           }
         },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw ត្រូវការម៉ាស៊ីនមេ opencode ថ្មីជាងនេះ។"
+            "value" : "/btw ត្រូវការម៉ាស៊ីនមេ Local Code ថ្មីជាងនេះ។"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw를 쓰려면 최신 버전의 opencode 서버가 필요해요."
+            "value" : "/btw를 쓰려면 최신 버전의 Local Code 서버가 필요해요."
           }
         },
         "lo" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw ຕ້ອງໃຊ້ເຊີບເວີ opencode ທີ່ໃໝ່ກວ່າ."
+            "value" : "/btw ຕ້ອງໃຊ້ເຊີບເວີ Local Code ທີ່ໃໝ່ກວ່າ."
           }
         },
         "lt" : {
@@ -436129,145 +436129,145 @@
         "mk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw бара понов opencode сервер."
+            "value" : "/btw бара понов Local Code сервер."
           }
         },
         "mn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw нь илүү шинэ opencode сервер шаардана."
+            "value" : "/btw нь илүү шинэ Local Code сервер шаардана."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw memerlukan pelayan opencode yang lebih baharu."
+            "value" : "/btw memerlukan pelayan Local Code yang lebih baharu."
           }
         },
         "my" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw သည် ပိုသစ်သော opencode ဆာဗာ ဗားရှင်း လိုအပ်သည်။"
+            "value" : "/btw သည် ပိုသစ်သော Local Code ဆာဗာ ဗားရှင်း လိုအပ်သည်။"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw krever en nyere opencode-server."
+            "value" : "/btw krever en nyere Local Code-server."
           }
         },
         "ne" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw लाई नयाँ opencode सर्भर चाहिन्छ।"
+            "value" : "/btw लाई नयाँ Local Code सर्भर चाहिन्छ।"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw vereist een nieuwere opencode-server."
+            "value" : "/btw vereist een nieuwere Local Code-server."
           }
         },
         "pa-Arab" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw لئی نواں opencode سرور چاہیدا اے۔"
+            "value" : "/btw لئی نواں Local Code سرور چاہیدا اے۔"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw wymaga nowszego serwera opencode."
+            "value" : "/btw wymaga nowszego serwera Local Code."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw requer um servidor opencode mais recente."
+            "value" : "/btw requer um servidor Local Code mais recente."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw necesită un server opencode mai nou."
+            "value" : "/btw necesită un server Local Code mai nou."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для /btw нужен более новый сервер opencode."
+            "value" : "Для /btw нужен более новый сервер Local Code."
           }
         },
         "si" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw සඳහා වඩා අලුත් opencode සේවාදායකයක් අවශ්‍යයි."
+            "value" : "/btw සඳහා වඩා අලුත් Local Code සේවාදායකයක් අවශ්‍යයි."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw vyžaduje novší server opencode."
+            "value" : "/btw vyžaduje novší server Local Code."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw potrebuje novejši strežnik opencode."
+            "value" : "/btw potrebuje novejši strežnik Local Code."
           }
         },
         "sq" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw kërkon një server opencode më të ri."
+            "value" : "/btw kërkon një server Local Code më të ri."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw захтева новији opencode сервер."
+            "value" : "/btw захтева новији Local Code сервер."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw kräver en nyare opencode-server."
+            "value" : "/btw kräver en nyare Local Code-server."
           }
         },
         "tg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw сервери навтари opencode-ро талаб мекунад."
+            "value" : "/btw сервери навтари Local Code-ро талаб мекунад."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw ต้องใช้เซิร์ฟเวอร์ opencode ที่ใหม่กว่านี้"
+            "value" : "/btw ต้องใช้เซิร์ฟเวอร์ Local Code ที่ใหม่กว่านี้"
           }
         },
         "tk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw has täze opencode serwerini talap edýär."
+            "value" : "/btw has täze Local Code serwerini talap edýär."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw için daha yeni bir opencode sunucusu gerekir."
+            "value" : "/btw için daha yeni bir Local Code sunucusu gerekir."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Для /btw потрібен новіший сервер opencode."
+            "value" : "Для /btw потрібен новіший сервер Local Code."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw کے لیے opencode سرور کا نیا ورژن درکار ہے۔"
+            "value" : "/btw کے لیے Local Code سرور کا نیا ورژن درکار ہے۔"
           }
         },
         "uz" : {
@@ -436279,19 +436279,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw cần máy chủ opencode mới hơn."
+            "value" : "/btw cần máy chủ Local Code mới hơn."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw 需要更新版本的 opencode 服务器。"
+            "value" : "/btw 需要更新版本的 Local Code 服务器。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "/btw 需要較新版本的 opencode 伺服器。"
+            "value" : "/btw 需要較新版本的 Local Code 伺服器。"
           }
         }
       }
@@ -451229,13 +451229,13 @@
         "am" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "በዚህ opencode አገልጋይ ላይ ምንም አልተዋቀረም።"
+            "value" : "በዚህ Local Code አገልጋይ ላይ ምንም አልተዋቀረም።"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "لا يوجد أي خادم مهيأ على خادم opencode هذا."
+            "value" : "لا يوجد أي خادم مهيأ على خادم Local Code هذا."
           }
         },
         "az" : {
@@ -451247,13 +451247,13 @@
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На този opencode сървър няма конфигурирани."
+            "value" : "На този Local Code сървър няма конфигурирани."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "এই opencode সার্ভারে কোনোটি কনফিগার করা নেই।"
+            "value" : "এই Local Code সার্ভারে কোনোটি কনফিগার করা নেই।"
           }
         },
         "bs" : {
@@ -451265,43 +451265,43 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No n'hi ha cap de configurat en aquest servidor opencode."
+            "value" : "No n'hi ha cap de configurat en aquest servidor Local Code."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na tomto serveru opencode žádné nejsou nastavené."
+            "value" : "Na tomto serveru Local Code žádné nejsou nastavené."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der er ingen konfigureret på denne opencode-server."
+            "value" : "Der er ingen konfigureret på denne Local Code-server."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Auf diesem opencode-Server sind keine konfiguriert."
+            "value" : "Auf diesem Local-Code-Server sind keine konfiguriert."
           }
         },
         "dv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "މި opencode ސަރވަރުގައި އެއްވެސް ސަރވަރެއް ކޮންފިގަރކޮށްފައެއް ނެތް."
+            "value" : "މި Local Code ސަރވަރުގައި އެއްވެސް ސަރވަރެއް ކޮންފިގަރކޮށްފައެއް ނެތް."
           }
         },
         "dz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "opencode སར་བར་འདི་ལུ་ཅི་ཡང་སྒྲིག་བཀོད་མ་འབད་བས།"
+            "value" : "Local Code སར་བར་འདི་ལུ་ཅི་ཡང་སྒྲིག་བཀོད་མ་འབད་བས།"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δεν έχει ρυθμιστεί κανένας σε αυτόν τον διακομιστή opencode."
+            "value" : "Δεν έχει ρυθμιστεί κανένας σε αυτόν τον διακομιστή Local Code."
           }
         },
         "en" : {
@@ -451313,7 +451313,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No hay ninguno configurado en este servidor opencode."
+            "value" : "No hay ninguno configurado en este servidor Local Code."
           }
         },
         "et" : {
@@ -451325,103 +451325,103 @@
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "هیچ سروری روی این سرور opencode پیکربندی نشده است."
+            "value" : "هیچ سروری روی این سرور Local Code پیکربندی نشده است."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tällä opencode-palvelimella ei ole määritettyjä MCP-palvelimia."
+            "value" : "Tällä Local Code-palvelimella ei ole määritettyjä MCP-palvelimia."
           }
         },
         "fo" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Eingir eru uppsettir á hesum opencode ambætara."
+            "value" : "Eingir eru uppsettir á hesum Local Code ambætara."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucun n'est configuré sur ce serveur opencode."
+            "value" : "Aucun n'est configuré sur ce serveur Local Code."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "לא הוגדרו שרתים כאלה בשרת opencode הזה."
+            "value" : "לא הוגדרו שרתים כאלה בשרת Local Code הזה."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "इस opencode सर्वर पर कोई कॉन्फ़िगर नहीं है।"
+            "value" : "इस Local Code सर्वर पर कोई कॉन्फ़िगर नहीं है।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nijedan nije konfiguriran na ovom opencode poslužitelju."
+            "value" : "Nijedan nije konfiguriran na ovom Local Code poslužitelju."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ezen az opencode kiszolgálón egy sincs beállítva."
+            "value" : "Ezen az Local Code kiszolgálón egy sincs beállítva."
           }
         },
         "hy" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Այս opencode սերվերում ոչ մեկը կարգավորված չէ։"
+            "value" : "Այս Local Code սերվերում ոչ մեկը կարգավորված չէ։"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Belum ada yang dikonfigurasi di server opencode ini."
+            "value" : "Belum ada yang dikonfigurasi di server Local Code ini."
           }
         },
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enginn er stilltur á þessum opencode-netþjóni."
+            "value" : "Enginn er stilltur á þessum Local Code-netþjóni."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nessuno è configurato su questo server opencode."
+            "value" : "Nessuno è configurato su questo server Local Code."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このopencodeサーバーには設定されていません。"
+            "value" : "このLocal Codeサーバーには設定されていません。"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ამ opencode სერვერზე არცერთი არ არის დაყენებული."
+            "value" : "ამ Local Code სერვერზე არცერთი არ არის დაყენებული."
           }
         },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "មិនទាន់បានកំណត់ម៉ាស៊ីនមេ MCP ណាមួយនៅលើម៉ាស៊ីនមេ opencode នេះទេ។"
+            "value" : "មិនទាន់បានកំណត់ម៉ាស៊ីនមេ MCP ណាមួយនៅលើម៉ាស៊ីនមេ Local Code នេះទេ។"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 opencode 서버에 설정된 MCP 서버가 없어요."
+            "value" : "이 Local Code 서버에 설정된 MCP 서버가 없어요."
           }
         },
         "lo" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ບໍ່ໄດ້ຕັ້ງຄ່າໃດໆໃນເຊີບເວີ opencode ນີ້."
+            "value" : "ບໍ່ໄດ້ຕັ້ງຄ່າໃດໆໃນເຊີບເວີ Local Code ນີ້."
           }
         },
         "lt" : {
@@ -451439,145 +451439,145 @@
         "mk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На овој opencode сервер нема ниеден конфигуриран."
+            "value" : "На овој Local Code сервер нема ниеден конфигуриран."
           }
         },
         "mn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Энэ opencode серверт тохируулсан нэг ч алга."
+            "value" : "Энэ Local Code серверт тохируулсан нэг ч алга."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tiada yang dikonfigurasi pada pelayan opencode ini."
+            "value" : "Tiada yang dikonfigurasi pada pelayan Local Code ini."
           }
         },
         "my" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ဤ opencode ဆာဗာတွင် တစ်ခုမျှ မသတ်မှတ်ထားပါ။"
+            "value" : "ဤ Local Code ဆာဗာတွင် တစ်ခုမျှ မသတ်မှတ်ထားပါ။"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingen er konfigurert på denne opencode-serveren."
+            "value" : "Ingen er konfigurert på denne Local Code-serveren."
           }
         },
         "ne" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "यो opencode सर्भरमा कुनै पनि कन्फिगर गरिएको छैन।"
+            "value" : "यो Local Code सर्भरमा कुनै पनि कन्फिगर गरिएको छैन।"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Er zijn er geen ingesteld op deze opencode-server."
+            "value" : "Er zijn er geen ingesteld op deze Local Code-server."
           }
         },
         "pa-Arab" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ایس opencode سرور تے کوئی وی سیٹ نہیں کیتا گیا۔"
+            "value" : "ایس Local Code سرور تے کوئی وی سیٹ نہیں کیتا گیا۔"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na tym serwerze opencode nie skonfigurowano żadnego."
+            "value" : "Na tym serwerze Local Code nie skonfigurowano żadnego."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nenhum está configurado neste servidor opencode."
+            "value" : "Nenhum está configurado neste servidor Local Code."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Niciunul nu este configurat pe acest server opencode."
+            "value" : "Niciunul nu este configurat pe acest server Local Code."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На этом сервере opencode не настроено ни одного сервера MCP."
+            "value" : "На этом сервере Local Code не настроено ни одного сервера MCP."
           }
         },
         "si" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "මෙම opencode සේවාදායකයේ කිසිවක් වින්‍යාස කර නැත."
+            "value" : "මෙම Local Code සේවාදායකයේ කිසිවක් වින්‍යාස කර නැත."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na tomto serveri opencode nie sú nastavené žiadne."
+            "value" : "Na tomto serveri Local Code nie sú nastavené žiadne."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Na tem strežniku opencode noben ni nastavljen."
+            "value" : "Na tem strežniku Local Code noben ni nastavljen."
           }
         },
         "sq" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Asnjë nuk është konfiguruar në këtë server opencode."
+            "value" : "Asnjë nuk është konfiguruar në këtë server Local Code."
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ниједан није подешен на овом opencode серверу."
+            "value" : "Ниједан није подешен на овом Local Code серверу."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Inga är konfigurerade på den här opencode-servern."
+            "value" : "Inga är konfigurerade på den här Local Code-servern."
           }
         },
         "tg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Дар ин сервери opencode ягонтои он танзим нашудааст."
+            "value" : "Дар ин сервери Local Code ягонтои он танзим нашудааст."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ยังไม่ได้ตั้งค่าบนเซิร์ฟเวอร์ opencode นี้"
+            "value" : "ยังไม่ได้ตั้งค่าบนเซิร์ฟเวอร์ Local Code นี้"
           }
         },
         "tk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bu opencode serwerinde hiç biri sazlanmandyr."
+            "value" : "Bu Local Code serwerinde hiç biri sazlanmandyr."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bu opencode sunucusunda hiçbiri yapılandırılmamış."
+            "value" : "Bu Local Code sunucusunda hiçbiri yapılandırılmamış."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "На цьому сервері opencode жодного не налаштовано."
+            "value" : "На цьому сервері Local Code жодного не налаштовано."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اس opencode سرور پر کوئی کنفیگر نہیں ہے۔"
+            "value" : "اس Local Code سرور پر کوئی کنفیگر نہیں ہے۔"
           }
         },
         "uz" : {
@@ -451589,19 +451589,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chưa cấu hình máy chủ nào trên máy chủ opencode này."
+            "value" : "Chưa cấu hình máy chủ nào trên máy chủ Local Code này."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 opencode 服务器上未配置任何 MCP 服务器。"
+            "value" : "此 Local Code 服务器上未配置任何 MCP 服务器。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 opencode 伺服器尚未設定任何 MCP 伺服器。"
+            "value" : "此 Local Code 伺服器尚未設定任何 MCP 伺服器。"
           }
         }
       }
@@ -454003,13 +454003,13 @@
         "am" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ሁኔታውን ከopencode አገልጋይ በማንበብ ላይ"
+            "value" : "ሁኔታውን ከLocal Code አገልጋይ በማንበብ ላይ"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "جارٍ قراءة الحالة من خادم opencode"
+            "value" : "جارٍ قراءة الحالة من خادم Local Code"
           }
         },
         "az" : {
@@ -454021,13 +454021,13 @@
         "bg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Четене на състоянието от opencode сървъра"
+            "value" : "Четене на състоянието от Local Code сървъра"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "opencode সার্ভার থেকে স্ট্যাটাস পড়া হচ্ছে"
+            "value" : "Local Code সার্ভার থেকে স্ট্যাটাস পড়া হচ্ছে"
           }
         },
         "bs" : {
@@ -454039,43 +454039,43 @@
         "ca" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Llegint l'estat del servidor opencode"
+            "value" : "Llegint l'estat del servidor Local Code"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Načítání stavu ze serveru opencode"
+            "value" : "Načítání stavu ze serveru Local Code"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Henter status fra opencode-serveren"
+            "value" : "Henter status fra Local Code-serveren"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Status wird vom opencode-Server abgerufen"
+            "value" : "Status wird vom Local-Code-Server abgerufen"
           }
         },
         "dv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "opencode ސަރވަރުން ހާލަތު ކިޔަނީ"
+            "value" : "Local Code ސަރވަރުން ހާލަތު ކިޔަނީ"
           }
         },
         "dz" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "opencode སར་བར་ལས་གནས་སྟངས་ཀློག་དོ།"
+            "value" : "Local Code སར་བར་ལས་གནས་སྟངས་ཀློག་དོ།"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ανάγνωση κατάστασης από τον διακομιστή opencode"
+            "value" : "Ανάγνωση κατάστασης από τον διακομιστή Local Code"
           }
         },
         "en" : {
@@ -454087,7 +454087,7 @@
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leyendo el estado del servidor opencode"
+            "value" : "Leyendo el estado del servidor Local Code"
           }
         },
         "et" : {
@@ -454099,103 +454099,103 @@
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "در حال خواندن وضعیت از سرور opencode"
+            "value" : "در حال خواندن وضعیت از سرور Local Code"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Luetaan tilaa opencode-palvelimelta"
+            "value" : "Luetaan tilaa Local Code-palvelimelta"
           }
         },
         "fo" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lesur støðu frá opencode ambætaranum"
+            "value" : "Lesur støðu frá Local Code ambætaranum"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lecture du statut depuis le serveur opencode"
+            "value" : "Lecture du statut depuis le serveur Local Code"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "קורא את המצב מהשרת של opencode"
+            "value" : "קורא את המצב מהשרת של Local Code"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "opencode सर्वर से स्थिति पढ़ी जा रही है"
+            "value" : "Local Code सर्वर से स्थिति पढ़ी जा रही है"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Čitanje statusa s opencode poslužitelja"
+            "value" : "Čitanje statusa s Local Code poslužitelja"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Állapot lekérése az opencode kiszolgálóról"
+            "value" : "Állapot lekérése az Local Code kiszolgálóról"
           }
         },
         "hy" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Կարգավիճակը կարդացվում է opencode սերվերից"
+            "value" : "Կարգավիճակը կարդացվում է Local Code սերվերից"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Membaca status dari server opencode"
+            "value" : "Membaca status dari server Local Code"
           }
         },
         "is" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les stöðu frá opencode-netþjóninum"
+            "value" : "Les stöðu frá Local Code-netþjóninum"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lettura dello stato dal server opencode"
+            "value" : "Lettura dello stato dal server Local Code"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "opencodeサーバーからステータスを読み取り中"
+            "value" : "Local Codeサーバーからステータスを読み取り中"
           }
         },
         "ka" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "სტატუსი იკითხება opencode სერვერიდან"
+            "value" : "სტატუსი იკითხება Local Code სერვერიდან"
           }
         },
         "km" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "កំពុងអានស្ថានភាពពីម៉ាស៊ីនមេ opencode"
+            "value" : "កំពុងអានស្ថានភាពពីម៉ាស៊ីនមេ Local Code"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "opencode 서버에서 상태를 읽는 중"
+            "value" : "Local Code 서버에서 상태를 읽는 중"
           }
         },
         "lo" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ກຳລັງອ່ານສະຖານະຈາກເຊີບເວີ opencode"
+            "value" : "ກຳລັງອ່ານສະຖານະຈາກເຊີບເວີ Local Code"
           }
         },
         "lt" : {
@@ -454213,145 +454213,145 @@
         "mk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Се чита статусот од opencode серверот"
+            "value" : "Се чита статусот од Local Code серверот"
           }
         },
         "mn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "opencode серверээс төлөвийг уншиж байна"
+            "value" : "Local Code серверээс төлөвийг уншиж байна"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Membaca status daripada pelayan opencode"
+            "value" : "Membaca status daripada pelayan Local Code"
           }
         },
         "my" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "opencode ဆာဗာမှ အခြေအနေကို ဖတ်နေသည်"
+            "value" : "Local Code ဆာဗာမှ အခြေအနေကို ဖတ်နေသည်"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leser status fra opencode-serveren"
+            "value" : "Leser status fra Local Code-serveren"
           }
         },
         "ne" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "opencode सर्भरबाट स्थिति पढ्दै"
+            "value" : "Local Code सर्भरबाट स्थिति पढ्दै"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Status ophalen van de opencode-server"
+            "value" : "Status ophalen van de Local Code-server"
           }
         },
         "pa-Arab" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "opencode سرور توں حالت پڑھ رہیا اے"
+            "value" : "Local Code سرور توں حالت پڑھ رہیا اے"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odczytywanie stanu z serwera opencode"
+            "value" : "Odczytywanie stanu z serwera Local Code"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lendo o status do servidor opencode"
+            "value" : "Lendo o status do servidor Local Code"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se citește starea de la serverul opencode"
+            "value" : "Se citește starea de la serverul Local Code"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Получение статуса с сервера opencode"
+            "value" : "Получение статуса с сервера Local Code"
           }
         },
         "si" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "opencode සේවාදායකයෙන් තත්ත්වය කියවමින්"
+            "value" : "Local Code සේවාදායකයෙන් තත්ත්වය කියවමින්"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Číta sa stav zo servera opencode"
+            "value" : "Číta sa stav zo servera Local Code"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Branje stanja s strežnika opencode"
+            "value" : "Branje stanja s strežnika Local Code"
           }
         },
         "sq" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Po lexohet gjendja nga serveri opencode"
+            "value" : "Po lexohet gjendja nga serveri Local Code"
           }
         },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Читање статуса са opencode сервера"
+            "value" : "Читање статуса са Local Code сервера"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Läser status från opencode-servern"
+            "value" : "Läser status från Local Code-servern"
           }
         },
         "tg" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ҳолат аз сервери opencode хонда мешавад"
+            "value" : "Ҳолат аз сервери Local Code хонда мешавад"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "กำลังอ่านสถานะจากเซิร์ฟเวอร์ opencode"
+            "value" : "กำลังอ่านสถานะจากเซิร์ฟเวอร์ Local Code"
           }
         },
         "tk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ýagdaý opencode serwerinden okalýar"
+            "value" : "Ýagdaý Local Code serwerinden okalýar"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Durum opencode sunucusundan okunuyor"
+            "value" : "Durum Local Code sunucusundan okunuyor"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Читання стану із сервера opencode"
+            "value" : "Читання стану із сервера Local Code"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "opencode سرور سے اسٹیٹس پڑھا جا رہا ہے"
+            "value" : "Local Code سرور سے اسٹیٹس پڑھا جا رہا ہے"
           }
         },
         "uz" : {
@@ -454363,19 +454363,19 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đang đọc trạng thái từ máy chủ opencode"
+            "value" : "Đang đọc trạng thái từ máy chủ Local Code"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在从 opencode 服务器读取状态"
+            "value" : "正在从 Local Code 服务器读取状态"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在從 opencode 伺服器讀取狀態"
+            "value" : "正在從 Local Code 伺服器讀取狀態"
           }
         }
       }

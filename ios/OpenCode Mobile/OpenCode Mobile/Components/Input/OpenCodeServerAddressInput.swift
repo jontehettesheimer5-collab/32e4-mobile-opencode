@@ -10,7 +10,7 @@ struct OpenCodeServerAddressInput: View {
     var isFocused: Binding<Bool>?
     var onSubmit: (() -> Void)?
 
-    @State private var scheme: ServerAddressScheme = .http
+    @State private var scheme: ServerAddressScheme = .https
     @State private var hostPort: String = ""
     @State private var showSchemeSheet = false
     @FocusState private var focused: Bool

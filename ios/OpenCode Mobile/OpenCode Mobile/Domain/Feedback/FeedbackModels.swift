@@ -16,7 +16,7 @@ nonisolated enum FeedbackKind: String, CaseIterable, Sendable {
     var placeholder: String {
         switch self {
         case .bug: "What happened? What did you expect?"
-        case .feedback: "What would make OpenCode better for you?"
+        case .feedback: "What would make Local Code better for you?"
         }
     }
 

@@ -50,7 +50,7 @@ struct PairingQRScannerView: View {
             Text("connection.scanner.card_body")
                 .font(OpenCodeTypography.bodySecondary)
                 .foregroundStyle(OpenCodeColors.textBase)
-            OpenCodeCodeSnippet("opencode pair --remote")
+            OpenCodeCodeSnippet("localcode pair --remote")
                 .padding(.top, 4)
         }
         .padding(16)
