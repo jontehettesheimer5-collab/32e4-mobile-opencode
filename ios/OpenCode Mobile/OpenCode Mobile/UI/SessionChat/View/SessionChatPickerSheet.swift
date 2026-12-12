@@ -166,6 +166,7 @@ struct SessionChatPickerSheetModifier: ViewModifier {
                     .id(model.id)
                 }
             }
+            otherModelsUnavailable
         } else {
             ForEach(modelSelectionCatalog.providers) { provider in
                 OpenCodeBottomSheetEntry(
@@ -181,7 +182,17 @@ struct SessionChatPickerSheetModifier: ViewModifier {
                     },
                 )
             }
+            otherModelsUnavailable
         }
+    }
+
+    // Local Code serves one model for now; this fork's product text stays English.
+    private var otherModelsUnavailable: some View {
+        OpenCodeBottomSheetEntry(
+            title: .verbatim("Other models currently unavailable"),
+            enabled: false,
+            action: {}
+        )
     }
 
     @ViewBuilder
