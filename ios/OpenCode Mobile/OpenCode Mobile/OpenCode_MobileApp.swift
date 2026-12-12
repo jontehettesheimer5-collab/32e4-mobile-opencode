@@ -24,6 +24,7 @@ struct OpenCode_MobileApp: App {
                 .openCodeWindowMetrics()
                 .openCodeTheme()
                 .openCodeAppearanceMode()
+                .localCodeUpdatePrompt()
                 .background {
                     OpenCodeHapticAnchor()
                         .allowsHitTesting(false)

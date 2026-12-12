@@ -30,6 +30,8 @@ struct SettingsView: View {
     @State private var showAppearance = false
     @State private var showWhatsNew = false
     @State private var whatsNewStore = WhatsNewStore.shared
+    @State private var updater = LocalCodeUpdater.shared
+    @State private var showInstallerChoice = false
     @State private var showRecentWindowPicker = false
     @State private var showFollowUpPicker = false
     @State private var showTimelineStylePicker = false
@@ -70,6 +72,8 @@ struct SettingsView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(OpenCodeColors.backgroundBase)
         .feedbackSheet(model: $feedbackModel)
+        .localCodeInstallerChoice(isPresented: $showInstallerChoice, updater: updater)
+        .task { await updater.check() }
         .onAppear { isOnScreen = true }
         .onDisappear { isOnScreen = false }
         .navigationDestination(isPresented: $showDeveloperTools) {
@@ -586,6 +590,24 @@ struct SettingsView: View {
             .padding(.horizontal, 16)
 
             OpenCodeListItem(
+                title: .verbatim(updateTitle),
+                subtitle: .verbatim(updateSubtitle),
+                isNew: updater.availableUpdate != nil,
+                style: .card,
+                startDecorator: .icon(.arrowDownward, accessibilityLabel: .verbatim("Update")),
+                accessory: .disclosure,
+                action: {
+                    if updater.availableUpdate != nil {
+                        showInstallerChoice = true
+                    } else {
+                        Task { await updater.check() }
+                    }
+                }
+            )
+            .padding(.horizontal, 16)
+            .accessibilityIdentifier("settings.update")
+
+            OpenCodeListItem(
                 title: "settings.build",
                 subtitle: .verbatim(build),
                 style: .card,
@@ -660,6 +682,22 @@ struct SettingsView: View {
             .accessibilityIdentifier("settings.developerTools")
         }
         .typeErased()
+    }
+
+    // Local Code update row; product text of this fork stays English.
+    private var updateTitle: String {
+        if let update = updater.availableUpdate { return "Update to \(update.version)" }
+        return "Check for updates"
+    }
+
+    private var updateSubtitle: String {
+        switch updater.state {
+        case .idle: "Installed: \(updater.installedVersion)"
+        case .checking: "Checking…"
+        case .upToDate: "Up to date (\(updater.installedVersion))"
+        case .available: "Installed: \(updater.installedVersion) · tap to install"
+        case .failed: "Couldn't reach GitHub · tap to try again"
+        }
     }
 
     private var settingsPane: some View {
