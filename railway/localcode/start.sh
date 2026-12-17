@@ -28,6 +28,21 @@ cfg = open(os.path.join(img, "opencode.json"), encoding="utf-8").read()
 cfg = cfg.replace("__LC_PROMPT_CODE__", json.dumps(prompt("prompt-code.md"))[1:-1])
 cfg = cfg.replace("__LC_PROMPT_CHAT__", json.dumps(prompt("prompt-chat.md"))[1:-1])
 json.loads(cfg)
+# Local Code 2 (Qwen on Cloudflare Workers AI) is only added when LC_CF_ACCOUNT_ID and LC_CF_API_TOKEN are both set.
+# A provider without a key would otherwise show up in the model list and fail when used.
+def merge(a, b):
+    for k, v in b.items():
+        if isinstance(v, dict) and isinstance(a.get(k), dict):
+            merge(a[k], v)
+        elif isinstance(v, list) and isinstance(a.get(k), list):
+            a[k] = a[k] + [x for x in v if x not in a[k]]
+        else:
+            a[k] = v
+    return a
+lc2 = os.path.join(img, "lc2.json")
+if os.path.isfile(lc2) and os.environ.get("LC_CF_ACCOUNT_ID") and os.environ.get("LC_CF_API_TOKEN"):
+    t = open(lc2, encoding="utf-8").read().replace("__LC_PROMPT_CODE__", json.dumps(prompt("prompt-code.md"))[1:-1])
+    cfg = json.dumps(merge(json.loads(cfg), json.loads(t)), indent=2)
 open("/root/.config/opencode/opencode.json", "w", encoding="utf-8").write(cfg)
 PY
 # your own rules in /workspace/.localcode/AGENTS.md replace the built-in ones

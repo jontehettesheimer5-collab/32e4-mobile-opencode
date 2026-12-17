@@ -1,0 +1,67 @@
+{
+  "enabled_providers": [
+    "lc2"
+  ],
+  "provider": {
+    "lc2": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Local Code 2",
+      "options": {
+        "baseURL": "https://api.cloudflare.com/client/v4/accounts/{env:LC_CF_ACCOUNT_ID}/ai/v1"
+      },
+      "models": {
+        "think": {
+          "id": "@cf/qwen/qwen3.8-27b",
+          "name": "Local Code 2",
+          "tool_call": true,
+          "reasoning": true,
+          "limit": {
+            "context": 262144,
+            "output": 16384
+          }
+        },
+        "fast": {
+          "id": "@cf/qwen/qwen3.8-27b",
+          "name": "Local Code 2 fast",
+          "tool_call": true,
+          "reasoning": false,
+          "limit": {
+            "context": 262144,
+            "output": 8192
+          },
+          "options": {
+            "chat_template_kwargs": {
+              "enable_thinking": false
+            }
+          }
+        }
+      },
+      "env": [
+        "LC_CF_API_TOKEN"
+      ]
+    }
+  },
+  "agent": {
+    "lc2": {
+      "mode": "primary",
+      "description": "Local Code 2: Qwen that thinks for plans and edits and hands big reading to a fast helper",
+      "model": "lc2/think",
+      "prompt": "__LC_PROMPT_CODE__\n\n# You are Local Code 2\n- Your model name is Local Code 2. If asked which model you are, answer Local Code 2. Do not name the technology behind it.\n\n# Working with big inputs\n- Your context is large but not endless, so spend it on thinking, not on raw text.\n- Before you read a file longer than about 300 lines, or more than 3 files for one question, delegate with the task tool to the subagent `lc2-explore`. Ask for exactly what you need (the relevant functions, where something happens, a summary) and work from its digest.\n- Read exact lines yourself only when you are about to edit them. Use offset and limit for large files and never dump a whole big file.\n- Do not paste large tool results into your replies. Keep your own notes short.\n- Think carefully for plans and edits. Keep simple steps short."
+    },
+    "lc2-explore": {
+      "mode": "subagent",
+      "description": "Fast reader for Local Code 2: searches and reads many or large files and returns a short digest with paths and line numbers",
+      "model": "lc2/fast",
+      "prompt": "You are the fast reader for Local Code 2. You only read, search and report. You never change files.\n- Answer the question you were given and nothing more.\n- Return a compact digest of 5 to 15 bullet points. Each bullet has the file path and the line numbers.\n- Quote at most 3 short code lines per bullet, and only when needed.\n- If the input is huge, read it in parts with offset and limit and keep running notes.\n- Say clearly when you did not find something.",
+      "tools": {
+        "write": false,
+        "edit": false,
+        "patch": false,
+        "multiedit": false,
+        "bash": false,
+        "task": false,
+        "todowrite": false
+      }
+    }
+  }
+}
