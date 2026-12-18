@@ -34,5 +34,5 @@ jobs:
           labels: |
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
             org.opencontainers.image.title=Local Code server
-            org.opencontainers.image.description=Self-hosted Local Code server (opencode with skills, plugins and GitHub login)
+            org.opencontainers.image.description=Self-hosted Local Code server with skills, plugins and GitHub login
             org.opencontainers.image.licenses=GPL-3.0

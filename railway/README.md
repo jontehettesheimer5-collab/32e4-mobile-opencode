@@ -48,7 +48,7 @@ HTTP to the internet.
 | `LC_DEFAULT_PLUGINS` | `1` | `0` skips installing the default skills and plugins |
 | `LC_PORT` | `4096` | Port the server listens on |
 | `LC_CORS` | | Extra web origins allowed to connect, comma separated |
-| `OPENCODE_CONFIG_CONTENT` | | opencode config JSON merged over the built-in one |
+| `LOCALCODE_CONFIG` | | Config JSON merged over the built-in one |
 | `ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, … | | Keys for paid model providers |
 
 To change the agent rules, put your own `AGENTS.md` in `/workspace/.localcode/` and restart.
