@@ -3,12 +3,14 @@ import Observation
 
 /// How Home draws a session row (#803). Wire values are stored.
 nonisolated enum HomeSessionRowStyle: String, CaseIterable, Sendable {
+    /// Only the chat's title, like the Claude app; a spinner while it works.
+    case minimal
     /// Two lines: title and time, then project / worktree and the status.
     case compact
     /// Project and worktree on their own lines under the title (#798).
     case classic
 
-    static let defaultStyle: HomeSessionRowStyle = .compact
+    static let defaultStyle: HomeSessionRowStyle = .minimal
 
     var wireValue: String { rawValue }
 
@@ -18,6 +20,7 @@ nonisolated enum HomeSessionRowStyle: String, CaseIterable, Sendable {
 
     var title: String {
         switch self {
+        case .minimal: "Clean"
         case .compact: "Compact"
         case .classic: "Classic"
         }
@@ -25,6 +28,7 @@ nonisolated enum HomeSessionRowStyle: String, CaseIterable, Sendable {
 
     var subtitle: String {
         switch self {
+        case .minimal: "Only the chat's title"
         case .compact: "Two lines: title and time, then project / worktree"
         case .classic: "Project and worktree on their own lines"
         }

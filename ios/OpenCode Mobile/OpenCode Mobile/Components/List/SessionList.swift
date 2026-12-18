@@ -417,6 +417,8 @@ struct SessionList<EmptyContent: View>: View {
     let onAddProject: () -> Void
     let onNewSession: () -> Void
     let onNewSessionLongPress: (() -> Void)?
+    /// Settings, for the clean dock the Clean row style uses.
+    let onOpenSettings: (() -> Void)?
     /// Retry for a project scope whose load failed; receives the project worktree.
     let onRetryScopeLoad: ((String) -> Void)?
     let onRefresh: (() async -> Void)?
@@ -474,6 +476,7 @@ struct SessionList<EmptyContent: View>: View {
         onAddProject: @escaping () -> Void,
         onNewSession: @escaping () -> Void,
         onNewSessionLongPress: (() -> Void)? = nil,
+        onOpenSettings: (() -> Void)? = nil,
         onRetryScopeLoad: ((String) -> Void)? = nil,
         onRefresh: (() async -> Void)? = nil,
         revealNewestToken: Int = 0,
@@ -500,6 +503,7 @@ struct SessionList<EmptyContent: View>: View {
         self.onAddProject = onAddProject
         self.onNewSession = onNewSession
         self.onNewSessionLongPress = onNewSessionLongPress
+        self.onOpenSettings = onOpenSettings
         self.onRetryScopeLoad = onRetryScopeLoad
         self.onRefresh = onRefresh
         self.revealNewestToken = revealNewestToken
@@ -552,7 +556,8 @@ struct SessionList<EmptyContent: View>: View {
                 onFilterSelected: onFilterSelected,
                 onAddProject: onAddProject,
                 onNewSession: onNewSession,
-                onNewSessionLongPress: onNewSessionLongPress
+                onNewSessionLongPress: onNewSessionLongPress,
+                onOpenSettings: effectiveRowStyle == .minimal ? onOpenSettings : nil
             )
             .background {
                 GeometryReader { geometry in
@@ -1247,9 +1252,33 @@ struct SessionListRow<Trailing: View>: View {
 
     var body: some View {
         switch rowStyle {
+        case .minimal: minimalRow
         case .compact: compactRow
         case .classic: classicRow
         }
+    }
+
+    /// The chat's title alone, like the Claude app. Bold for an unread finish, a spinner while it works.
+    private var minimalRow: some View {
+        let running = showsStatus && session.status == .running && !session.statusIsStale
+        return OpenCodeListItem(
+            title: .verbatim(session.title),
+            titleHighlight: titleHighlight,
+            emphasized: showsStatus && session.status.isReady,
+            selected: selected,
+            action: action,
+            onLongPress: onLongPress,
+            trailing: {
+                HStack(spacing: 8) {
+                    trailing()
+                    if running {
+                        ProgressView()
+                            .controlSize(.small)
+                            .accessibilityLabel(Text(verbatim: "Working"))
+                    }
+                }
+            }
+        )
     }
 
     private var compactRow: some View {

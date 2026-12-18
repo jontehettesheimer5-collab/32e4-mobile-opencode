@@ -11,8 +11,8 @@ struct HomeDisplayPreferencesSessionRowsTests {
         return defaults
     }
 
-    @Test func compactIsTheDefault() {
-        #expect(HomeDisplayPreferences(defaults: freshDefaults()).sessionRowStyle == .compact)
+    @Test func minimalIsTheDefault() {
+        #expect(HomeDisplayPreferences(defaults: freshDefaults()).sessionRowStyle == .minimal)
     }
 
     @Test func classicPersistsUnderItsKeyAndSurvivesRelaunch() {
@@ -27,24 +27,24 @@ struct HomeDisplayPreferencesSessionRowsTests {
         #expect(HomeDisplayPreferences(defaults: defaults).sessionRowStyle == .compact)
     }
 
-    @Test func clearRestoresCompact() {
+    @Test func clearRestoresMinimal() {
         let defaults = freshDefaults()
         let preferences = HomeDisplayPreferences(defaults: defaults)
         preferences.setSessionRowStyle(.classic)
         preferences.clear()
-        #expect(preferences.sessionRowStyle == .compact)
+        #expect(preferences.sessionRowStyle == .minimal)
         #expect(defaults.object(forKey: "sessionRowStyle") == nil)
-        #expect(HomeDisplayPreferences(defaults: defaults).sessionRowStyle == .compact)
+        #expect(HomeDisplayPreferences(defaults: defaults).sessionRowStyle == .minimal)
     }
 
-    @Test func unknownStoredValueFallsBackToCompact() {
+    @Test func unknownStoredValueFallsBackToMinimal() {
         let defaults = freshDefaults()
         defaults.set("dense", forKey: "sessionRowStyle")
-        #expect(HomeDisplayPreferences(defaults: defaults).sessionRowStyle == .compact)
+        #expect(HomeDisplayPreferences(defaults: defaults).sessionRowStyle == .minimal)
     }
 
     @Test func labelsMatchSettings() {
-        #expect(HomeSessionRowStyle.allCases.map(\.title) == ["Compact", "Classic"])
-        #expect(HomeSessionRowStyle.allCases.map(\.wireValue) == ["compact", "classic"])
+        #expect(HomeSessionRowStyle.allCases.map(\.title) == ["Clean", "Compact", "Classic"])
+        #expect(HomeSessionRowStyle.allCases.map(\.wireValue) == ["minimal", "compact", "classic"])
     }
 }

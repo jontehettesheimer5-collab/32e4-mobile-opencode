@@ -841,6 +841,7 @@ extension SessionChatTimelineStyle {
 extension HomeSessionRowStyle {
     var settingsTitle: OpenCodeText {
         switch self {
+        case .minimal: OpenCodeText(LocalizedStringResource("settings.session_rows.minimal.title", defaultValue: "Clean"))
         case .compact: "settings.session_rows.compact.title"
         case .classic: "settings.session_rows.classic.title"
         }
@@ -848,6 +849,7 @@ extension HomeSessionRowStyle {
 
     var settingsSubtitle: OpenCodeText {
         switch self {
+        case .minimal: OpenCodeText(LocalizedStringResource("settings.session_rows.minimal.subtitle", defaultValue: "Only the chat's title"))
         case .compact: "settings.session_rows.compact.subtitle"
         case .classic: "settings.session_rows.classic.subtitle"
         }

@@ -1056,7 +1056,12 @@ struct ProjectListHomeView: View {
 
     private var homeTopBarActions: [OpenCodeTopBarAction] {
         var actions: [OpenCodeTopBarAction] = []
-        if showsTerminalAction {
+        if homeDisplayPreferences.sessionRowStyle == .minimal {
+            // Clean layout, like the Claude app: search up top, nothing else beside the menu.
+            if homeLoaded {
+                actions.append(.icon(.search, accessibilityLabel: "session_search.title", action: openSearch))
+            }
+        } else if showsTerminalAction {
             actions.append(
                 .icon(.terminal, accessibilityLabel: "common.terminal", action: handleTerminalTap)
             )
@@ -1324,8 +1329,10 @@ struct ProjectListHomeView: View {
             removedDirectories: viewModel.uiState.worktrees.removedDirectories
         )
         let filterTabs = homeFilterTabs(projects: projects)
+        // The clean layout has no project filter, so it lists every chat.
+        let clean = homeDisplayPreferences.sessionRowStyle == .minimal
         let selectedFilterId = SessionListHomeChrome.resolvedFilterId(
-            selectedId: selectedSessionFilterId,
+            selectedId: clean ? SessionListFilterTab.allId : selectedSessionFilterId,
             tabs: filterTabs,
             projects: projects,
             worktreesEnabled: worktreesEnabled
@@ -1376,6 +1383,7 @@ struct ProjectListHomeView: View {
             onNewSession: {
                 openNewSessionDraft(projects: projects, selectedFilterId: selectedFilterId, worktreesEnabled: worktreesEnabled)
             },
+            onOpenSettings: { openSettings() },
             onRetryScopeLoad: { scopeID in
                 let paths = projects.first { $0.key == scopeID }?.memberPaths ?? [scopeID]
                 for path in paths where viewModel.uiState.projectLoadStates[path] != nil {

@@ -12,6 +12,8 @@ struct OpenCodeSessionListDock: View {
     let onAddProject: () -> Void
     let onNewSession: () -> Void
     let onNewSessionLongPress: (() -> Void)?
+    /// Clean layout, like the Claude app: Settings and a round New chat button, no project filter.
+    let onOpenSettings: (() -> Void)?
 
     init(
         filterTabs: [SessionListFilterTab],
@@ -22,8 +24,10 @@ struct OpenCodeSessionListDock: View {
         onFilterSelected: @escaping (String) -> Void = { _ in },
         onAddProject: @escaping () -> Void,
         onNewSession: @escaping () -> Void,
-        onNewSessionLongPress: (() -> Void)? = nil
+        onNewSessionLongPress: (() -> Void)? = nil,
+        onOpenSettings: (() -> Void)? = nil
     ) {
+        self.onOpenSettings = onOpenSettings
         self.filterTabs = filterTabs
         self.selectedFilterId = selectedFilterId
         self.selectedScopeTab = selectedScopeTab
@@ -36,6 +40,49 @@ struct OpenCodeSessionListDock: View {
     }
 
     var body: some View {
+        if let onOpenSettings {
+            cleanDock(onOpenSettings: onOpenSettings)
+        } else {
+            fullDock
+        }
+    }
+
+    private func cleanDock(onOpenSettings: @escaping () -> Void) -> some View {
+        VStack(spacing: 10) {
+            if let createError {
+                Text(createError)
+                    .font(OpenCodeTypography.bodySecondary)
+                    .foregroundStyle(OpenCodeColors.error)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            HStack(alignment: .center) {
+                Button(action: onOpenSettings) {
+                    OpenCodeIconImage(icon: .settings, size: Self.ctaIconSize)
+                        .foregroundStyle(OpenCodeColors.textStrong)
+                        .frame(width: Self.ctaHeight, height: Self.ctaHeight)
+                        .contentShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text(verbatim: "Settings"))
+                .openCodeKeyboardFocusable(.circle, activate: onOpenSettings)
+                Spacer(minLength: 0)
+                Button(action: onNewSession) {
+                    OpenCodeIconImage(icon: .edit, size: Self.ctaIconSize)
+                        .foregroundStyle(OpenCodeColors.backgroundBase)
+                        .frame(width: 56, height: 56)
+                        .background(OpenCodeColors.textStrong, in: Circle())
+                        .contentShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(Text("session_list.dock.new_session"))
+                .openCodeKeyboardFocusable(.circle, activate: onNewSession)
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.bottom, 8)
+    }
+
+    private var fullDock: some View {
         OpenCodeFloatingDock {
             VStack(spacing: 10) {
                 if let createError {
