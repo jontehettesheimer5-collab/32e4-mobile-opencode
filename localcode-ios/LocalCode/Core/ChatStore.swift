@@ -56,6 +56,7 @@ final class ChatStore {
         effort = UserDefaults.standard.string(forKey: "lc.effort") ?? "medium"
     }
 
+    var isLive: Bool { eventTask != nil }
     var isBusy: Bool { current.map { busyIDs.contains($0.id) } ?? false }
     var selectedModel: ModelOption? {
         models.first { $0.key == selectedKey } ?? models.first { $0.key == defaultModelKey } ?? models.first

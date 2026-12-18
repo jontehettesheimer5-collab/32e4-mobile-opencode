@@ -74,7 +74,7 @@ enum Markdown {
                 bullets.append(item)
                 continue
             }
-            if let (n, item) = number(trimmed) {
+            if case let (n, item)? = number(trimmed) {
                 if numbered.isEmpty { flush(); numberStart = n }
                 numbered.append(item)
                 continue

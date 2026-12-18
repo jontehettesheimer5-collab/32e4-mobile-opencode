@@ -22,7 +22,7 @@ struct LocalCodeApp: App {
             .onChange(of: scenePhase) { _, phase in
                 // Live events only run while the app is in front; coming back catches up.
                 switch phase {
-                case .active: Task { await store.start() }
+                case .active: if !store.isLive { Task { await store.start() } }
                 case .background: store.stop()
                 default: break
                 }

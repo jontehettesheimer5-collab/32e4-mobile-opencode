@@ -17,6 +17,7 @@ targets:
     platform: iOS
     sources:
       - path: LocalCode
+    scheme: {}
     settings:
       base:
         PRODUCT_NAME: Local Code
@@ -32,8 +33,12 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.developer-tools
     info:
-      path: LocalCode/Info.plist
+      path: Support/Info.plist
       properties:
+        CFBundleDisplayName: Local Code
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
         NSAppTransportSecurity:
           NSAllowsLocalNetworking: true
         ITSAppUsesNonExemptEncryption: false
