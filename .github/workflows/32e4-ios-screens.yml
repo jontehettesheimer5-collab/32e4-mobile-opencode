@@ -2,8 +2,12 @@ name: Local Code iOS screenshots
 
 # Runs the store screenshot UI tests against the fixture server (demo data only)
 # and uploads the PNGs, to see the app as it really looks.
+# Runs when this file changes on the branch (manual dispatch needs it on the default branch).
 on:
   workflow_dispatch:
+  push:
+    branches: [claude/pensive-mendel-wo9ryl]
+    paths: [.github/workflows/32e4-ios-screens.yml]
 
 permissions:
   contents: read
