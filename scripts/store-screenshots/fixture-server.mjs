@@ -310,7 +310,9 @@ function authorize(req) {
   if (sep < 0) {
     return false;
   }
-  return decoded.slice(0, sep) === AUTH_USERNAME && decoded.slice(sep + 1) === AUTH_PASSWORD;
+  // Local Code builds sign in as "localcode" by default.
+  const user = decoded.slice(0, sep);
+  return (user === AUTH_USERNAME || user === "localcode") && decoded.slice(sep + 1) === AUTH_PASSWORD;
 }
 
 function sendJson(res, status, body) {

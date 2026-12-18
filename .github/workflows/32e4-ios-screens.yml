@@ -1,0 +1,45 @@
+name: Local Code iOS screenshots
+
+# Runs the store screenshot UI tests against the fixture server (demo data only)
+# and uploads the PNGs, to see the app as it really looks.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  screens:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+      - name: Install Android compile SDK 37.1
+        run: ./scripts/ensure-android-platform.sh 37.1
+      - name: Select newest Xcode
+        run: sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | sort -V | tail -1)" && xcodebuild -version
+      - name: Resolve Swift packages
+        working-directory: ios/OpenCode Mobile
+        run: bash ../../.github/scripts/resolve-ios-packages.sh
+      - name: Make the simulator the script expects
+        run: |
+          if ! xcrun simctl list devices available | grep -q "iPhone 16 Pro Max ("; then
+            type=$(xcrun simctl list devicetypes | grep -E "iPhone [0-9]+ Pro Max" | tail -1 | sed -E 's/.*\((com\.apple[^)]*)\).*/\1/')
+            runtime=$(xcrun simctl list runtimes available | grep -E "^iOS" | tail -1 | sed -E 's/.* - (com\.apple[^ ]*).*/\1/')
+            echo "creating with $type on $runtime"
+            xcrun simctl create "iPhone 16 Pro Max" "$type" "$runtime"
+          fi
+      - name: Capture
+        continue-on-error: true
+        run: node scripts/store-screenshots.mjs --target ios --appearance dark --no-gallery --out "$RUNNER_TEMP/shots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ios-screens
+          path: ${{ runner.temp }}/shots
+          if-no-files-found: warn
