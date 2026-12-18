@@ -1,5 +1,10 @@
 [
   {
+    "id": "graphite",
+    "name": "Graphite",
+    "blurb": "Grey and white"
+  },
+  {
     "id": "saturn",
     "name": "Saturn",
     "blurb": "Graphite, Saturn blue"

@@ -2129,7 +2129,7 @@ struct SessionChatView: View {
                 return
             }
             logChatAction(ProductAnalytics.Action.composerOpenModelPicker)
-            activeModelProviderID = composer.selectedModel?.option.providerID
+            activeModelProviderID = nil
             activePicker = .model
         case .selectMode:
             logChatAction(ProductAnalytics.Action.composerOpenModePicker)

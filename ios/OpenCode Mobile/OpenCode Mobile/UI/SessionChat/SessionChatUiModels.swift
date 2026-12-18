@@ -156,7 +156,7 @@ enum SessionChatVariantText {
         guard let variant,
               variant.compare(ModelSelection.defaultVariantLabel, options: .caseInsensitive) != .orderedSame
         else { return OpenCodeText(LocalizedStringResource("session_chat.variant_default", defaultValue: "Default")) }
-        return .verbatim(TitleCaseIdentifier.displayName(for: variant))
+        return .verbatim(LocalCodeModels.effortName(variant) ?? TitleCaseIdentifier.displayName(for: variant))
     }
 }
 
@@ -194,10 +194,19 @@ struct SessionChatComposerState: Equatable {
         guard isModelSelectionReady else {
             return OpenCodeText(LocalizedStringResource("session_chat.model_chip.loading", defaultValue: "Loading model\u{2026}"))
         }
-        guard let label = selectedModel?.modelLabel else {
+        guard let option = selectedModel?.option else {
             return OpenCodeText(LocalizedStringResource("session_chat.model_chip.placeholder", defaultValue: "Model"))
         }
-        return .verbatim(label)
+        // One chip, like the Claude app: the model, then the mode and effort when they are not the default.
+        var parts = [LocalCodeModels.name(option)]
+        if selectedMode.compare("build", options: .caseInsensitive) != .orderedSame {
+            parts.append(selectedModeLabel)
+        }
+        if canSelectVariant, let variant = selectedVariant,
+           variant.compare(ModelSelection.defaultVariantLabel, options: .caseInsensitive) != .orderedSame {
+            parts.append(LocalCodeModels.effortName(variant) ?? TitleCaseIdentifier.displayName(for: variant))
+        }
+        return .verbatim(parts.joined(separator: " · "))
     }
 
     var selectedVariantLabel: OpenCodeText {

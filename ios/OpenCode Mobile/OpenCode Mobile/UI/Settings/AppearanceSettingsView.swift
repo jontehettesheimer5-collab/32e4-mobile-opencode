@@ -656,6 +656,7 @@ private func themeBlurb(_ id: String) -> String {
 
 private func builtInThemeBlurb(_ id: String) -> String? {
     switch id {
+    case "graphite": "Grey and white"
     case "saturn": "Graphite, Saturn blue"
     case "porcelain": String(localized: "appearance.theme_blurb.porcelain", defaultValue: "Near-white / near-black")
     case "linen": String(localized: "appearance.theme_blurb.linen", defaultValue: "Warm paper / espresso")

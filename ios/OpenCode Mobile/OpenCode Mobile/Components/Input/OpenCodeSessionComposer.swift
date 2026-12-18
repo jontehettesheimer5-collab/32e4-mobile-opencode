@@ -991,20 +991,7 @@ struct OpenCodeSessionComposer: View {
                         action: { onAction(.selectModel) }
                     )
                     .openCodeFocusKey(OpenCodeComposerFocusTarget.afterPrompt)
-                    OpenCodeChoiceBadge(
-                        label: .verbatim(prompt.selectedModeLabel),
-                        selected: false,
-                        variant: .glass,
-                        action: { onAction(.selectMode) }
-                    )
-                    if prompt.showVariant {
-                        OpenCodeChoiceBadge(
-                            label: prompt.selectedVariantLabel,
-                            selected: false,
-                            variant: .glass,
-                            action: { onAction(.selectVariant) }
-                        )
-                    }
+                    // Mode and effort live in the model sheet, so the row stays one chip.
                 }
             }
             if #available(iOS 26, *) {

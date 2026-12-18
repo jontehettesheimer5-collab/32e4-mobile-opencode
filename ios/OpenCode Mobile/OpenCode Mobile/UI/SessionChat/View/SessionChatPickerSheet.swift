@@ -25,6 +25,10 @@ struct SessionChatPickerSheetModifier: ViewModifier {
     let onSelectModel: (ModelSelectionOption) -> Void
     let onSelectMode: (String) -> Void
     let onSelectVariant: (String) -> Void
+    /// The model sheet's "More models" page: every provider and its models.
+    @State private var showsAllModels = false
+    /// Mode or effort was opened from the model sheet, so choosing goes back to it.
+    @State private var openedFromModelSheet = false
 
     func body(content: Content) -> some View {
         content
@@ -59,9 +63,29 @@ struct SessionChatPickerSheetModifier: ViewModifier {
                     activePicker = nil
                     activeModelProviderID = nil
                     modelFilterText = ""
+                    showsAllModels = false
+                    openedFromModelSheet = false
                 }
             },
         )
+    }
+
+    private func closeSheet() {
+        activePicker = nil
+        activeModelProviderID = nil
+        modelFilterText = ""
+        showsAllModels = false
+        openedFromModelSheet = false
+    }
+
+    /// After a mode or effort choice: back to the model sheet it came from, or closed.
+    private func finishNestedChoice() {
+        if openedFromModelSheet {
+            openedFromModelSheet = false
+            activePicker = .model
+        } else {
+            closeSheet()
+        }
     }
 
     private static func screenId(for picker: ComposerPickerKind) -> String {
@@ -91,13 +115,36 @@ struct SessionChatPickerSheetModifier: ViewModifier {
 
     /// The picker name, or the open provider's label from the server, verbatim.
     private var modelPickerSheetTitle: OpenCodeText {
-        guard activePicker == .model else { return activePicker?.sheetTitle ?? .empty }
-        guard let provider = activeModelProvider else { return ComposerPickerKind.model.sheetTitle }
-        return .verbatim(provider.label)
+        guard activePicker == .model else {
+            if openedFromModelSheet, activePicker == .variant { return .verbatim("Effort") }
+            if openedFromModelSheet, activePicker == .mode { return .verbatim("Mode") }
+            return activePicker?.sheetTitle ?? .empty
+        }
+        if let provider = activeModelProvider { return .verbatim(provider.label) }
+        if showsAllModels { return .verbatim("More models") }
+        return ComposerPickerKind.model.sheetTitle
     }
 
     private var modelPickerHeaderLeadingAction: OpenCodeBottomSheetHeaderAction? {
-        guard activePicker == .model, activeModelProvider != nil else { return nil }
+        if activePicker != .model, openedFromModelSheet {
+            return OpenCodeBottomSheetHeaderAction(
+                icon: .arrowBack,
+                accessibilityLabel: "session_chat_sheet.picker.back_to_providers",
+                action: {
+                    openedFromModelSheet = false
+                    activePicker = .model
+                }
+            )
+        }
+        guard activePicker == .model else { return nil }
+        if activeModelProvider == nil {
+            guard showsAllModels else { return nil }
+            return OpenCodeBottomSheetHeaderAction(
+                icon: .arrowBack,
+                accessibilityLabel: "session_chat_sheet.picker.back_to_providers",
+                action: { showsAllModels = false }
+            )
+        }
         return OpenCodeBottomSheetHeaderAction(
             icon: .arrowBack,
             accessibilityLabel: "session_chat_sheet.picker.back_to_providers",
@@ -153,21 +200,11 @@ struct SessionChatPickerSheetModifier: ViewModifier {
                 )
             } else {
                 ForEach(filtered) { model in
-                    OpenCodeBottomSheetEntry(
-                        title: .verbatim(model.modelLabel),
-                        selected: model == composer.selectedModel?.option,
-                        action: {
-                            onSelectModel(model)
-                            activePicker = nil
-                            activeModelProviderID = nil
-                            modelFilterText = ""
-                        },
-                    )
-                    .id(model.id)
+                    modelEntry(model)
+                        .id(model.id)
                 }
             }
-            otherModelsUnavailable
-        } else {
+        } else if showsAllModels {
             ForEach(modelSelectionCatalog.providers) { provider in
                 OpenCodeBottomSheetEntry(
                     title: .verbatim(provider.label),
@@ -182,16 +219,53 @@ struct SessionChatPickerSheetModifier: ViewModifier {
                     },
                 )
             }
-            otherModelsUnavailable
+        } else {
+            modelSheetMain
         }
     }
 
-    // Local Code serves one model for now; this fork's product text stays English.
-    private var otherModelsUnavailable: some View {
+    /// The first page, like the Claude app: the strongest models, then mode, effort and the rest.
+    @ViewBuilder
+    private var modelSheetMain: some View {
+        ForEach(LocalCodeModels.featured(in: composer.modelOptions, selected: composer.selectedModel?.option)) { model in
+            modelEntry(model)
+        }
         OpenCodeBottomSheetEntry(
-            title: .verbatim("Other models currently unavailable"),
-            enabled: false,
-            action: {}
+            title: .verbatim("Mode"),
+            subtitle: .verbatim(composer.selectedModeLabel),
+            endDecorator: .icon(.chevronRight),
+            action: {
+                openedFromModelSheet = true
+                activePicker = .mode
+            }
+        )
+        if composer.canSelectVariant {
+            OpenCodeBottomSheetEntry(
+                title: .verbatim("Effort"),
+                subtitle: SessionChatVariantText.label(composer.selectedVariant),
+                endDecorator: .icon(.chevronRight),
+                action: {
+                    openedFromModelSheet = true
+                    activePicker = .variant
+                }
+            )
+        }
+        OpenCodeBottomSheetEntry(
+            title: .verbatim("More models"),
+            endDecorator: .icon(.chevronRight),
+            action: { showsAllModels = true }
+        )
+    }
+
+    private func modelEntry(_ model: ModelSelectionOption) -> some View {
+        OpenCodeBottomSheetEntry(
+            title: .verbatim(LocalCodeModels.name(model)),
+            subtitle: LocalCodeModels.detail(model).map { OpenCodeText.verbatim($0) },
+            selected: model == composer.selectedModel?.option,
+            action: {
+                onSelectModel(model)
+                closeSheet()
+            },
         )
     }
 
@@ -207,7 +281,7 @@ struct SessionChatPickerSheetModifier: ViewModifier {
                     selected: agent.id.compare(composer.selectedMode, options: .caseInsensitive) == .orderedSame,
                     action: {
                         onSelectMode(agent.id)
-                        activePicker = nil
+                        finishNestedChoice()
                     },
                 )
             }
@@ -221,7 +295,7 @@ struct SessionChatPickerSheetModifier: ViewModifier {
                     ) == .orderedSame,
                     action: {
                         onSelectVariant(level)
-                        activePicker = nil
+                        finishNestedChoice()
                     },
                 )
             }
