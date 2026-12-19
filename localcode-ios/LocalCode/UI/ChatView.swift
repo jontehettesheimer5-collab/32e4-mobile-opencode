@@ -76,11 +76,26 @@ struct ChatView: View {
         return h.finalize()
     }
 
-    private var showsThinking: Bool {
-        guard store.isBusy || store.pendingText != nil else { return false }
-        guard let last = store.messages.last else { return true }
-        if last.isUser { return true }
-        return last.completed != nil || last.parts.allSatisfy { $0.type != "text" || ($0.text ?? "").isEmpty }
+    private var working: Bool { store.isBusy || store.pendingText != nil }
+
+    /// What the live line says: the step running right now, or nil for the rotating thinking words.
+    private var liveStatus: String? {
+        guard let last = store.messages.last, !last.isUser else { return nil }
+        if let tool = last.parts.last(where: { $0.type == "tool" && ["running", "pending"].contains($0.state?.status ?? "") }) {
+            return ToolRow.label(tool, running: true)
+        }
+        switch last.parts.last?.type {
+        case "text": return "Writing…"
+        case "reasoning": return nil
+        default: return nil
+        }
+    }
+
+    /// When the current turn started, for the timer next to the status.
+    private var turnStart: Date {
+        if let sent = store.sentAt { return sent }
+        if let u = store.messages.last(where: \.isUser), u.created > 0 { return Date(timeIntervalSince1970: u.created / 1000) }
+        return .now
     }
 
     private var messageList: some View {
@@ -103,8 +118,12 @@ struct ChatView: View {
                     if let p = store.pendingText, !p.isEmpty {
                         UserBubble(text: p)
                     }
-                    if showsThinking {
-                        ThinkingRow(chat: store.chatMode)
+                    if working {
+                        StatusRow(status: liveStatus, since: turnStart)
+                    } else if store.messages.last.map({ !$0.isUser }) == true {
+                        // A finished reply ends with the mark, like the Claude app.
+                        FoldedL(size: 24)
+                            .padding(.top, -8)
                     }
                     ForEach(store.permissions) { req in
                         PermissionCard(request: req) { allow in
@@ -149,7 +168,7 @@ struct EmptyChat: View {
     var body: some View {
         VStack(spacing: 16) {
             Spacer()
-            PlanetMark(size: 64)
+            FoldedL(size: 64)
             Text(greeting)
                 .font(.system(size: 30, weight: .regular, design: .serif))
                 .foregroundStyle(Theme.text)

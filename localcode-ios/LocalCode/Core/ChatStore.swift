@@ -34,6 +34,8 @@ final class ChatStore {
     /// What the user just sent, shown until the server has it.
     private(set) var pendingText: String?
     private var pendingUserCount = 0
+    /// When the user sent the message the current reply answers.
+    private(set) var sentAt: Date?
     var errorMessage: String?
 
     // Models and modes
@@ -253,6 +255,7 @@ final class ChatStore {
     private func setBusy(_ id: String, _ busy: Bool) {
         if busy { busyIDs.insert(id) } else {
             let was = busyIDs.remove(id) != nil
+            if id == current?.id { sentAt = nil }
             if id == current?.id {
                 scheduleRefresh()
                 if was && UserDefaults.standard.object(forKey: Prefs.haptics) as? Bool ?? true {
@@ -298,6 +301,7 @@ final class ChatStore {
     func open(_ s: ChatSession) {
         guard s.id != current?.id else { return }
         current = s
+        sentAt = nil
         messages = []
         permissions = []
         pendingText = nil
@@ -341,6 +345,7 @@ final class ChatStore {
             }
             guard let id = session?.id else { return }
             pendingUserCount = messages.filter(\.isUser).count
+            sentAt = Date()
             pendingText = text.isEmpty ? files.map(\.name).joined(separator: ", ") : text
             busyIDs.insert(id)
 
@@ -412,6 +417,7 @@ final class ChatStore {
             report(error)
         }
         busyIDs.remove(id)
+        sentAt = nil
         await refresh()
     }
 

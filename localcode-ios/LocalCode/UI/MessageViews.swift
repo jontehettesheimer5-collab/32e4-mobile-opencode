@@ -182,22 +182,28 @@ struct ToolRow: View {
         }
     }
 
-    private var label: String {
+    private var label: String { ToolRow.label(part, running: false) }
+
+    /// A tool step in plain words: past tense in the reply, present tense in the live status line.
+    static func label(_ part: MessagePart, running: Bool) -> String {
         let input = part.state?.input
         let path = input?["filePath"]?.string ?? input?["path"]?.string
         let file = path.map { $0.split(separator: "/").last.map(String.init) ?? $0 }
-        switch tool {
-        case "bash": return input?["description"]?.string ?? input?["command"]?.string ?? "Ran a command"
-        case "edit", "patch", "multiedit": return file.map { "Edited \($0)" } ?? "Edited a file"
-        case "write": return file.map { "Wrote \($0)" } ?? "Wrote a file"
-        case "read": return file.map { "Read \($0)" } ?? "Read a file"
-        case "glob", "grep": return "Searched " + (input?["pattern"]?.string ?? "files")
-        case "list": return "Listed files"
-        case "webfetch": return "Opened " + (input?["url"]?.string ?? "a page")
-        case "websearch": return "Searched the web"
-        case "todowrite": return "Updated the plan"
-        case "task": return input?["description"]?.string ?? "Worked on a subtask"
-        default: return part.state?.title ?? tool
+        let r = running
+        switch part.tool ?? "" {
+        case "bash":
+            let what = input?["description"]?.string ?? input?["command"]?.string
+            return r ? "Running: " + (what ?? "a command") : (what ?? "Ran a command")
+        case "edit", "patch", "multiedit": return (r ? "Editing " : "Edited ") + (file ?? "a file")
+        case "write": return (r ? "Writing " : "Wrote ") + (file ?? "a file")
+        case "read": return (r ? "Reading " : "Read ") + (file ?? "a file")
+        case "glob", "grep": return (r ? "Searching " : "Searched ") + (input?["pattern"]?.string ?? "files")
+        case "list": return r ? "Looking at the files" : "Listed files"
+        case "webfetch": return (r ? "Opening " : "Opened ") + (input?["url"]?.string ?? "a page")
+        case "websearch": return r ? "Searching the web" : "Searched the web"
+        case "todowrite": return r ? "Planning the steps" : "Updated the plan"
+        case "task": return input?["description"]?.string ?? (r ? "Working on a subtask" : "Worked on a subtask")
+        default: return part.state?.title ?? (part.tool ?? "Working")
         }
     }
 
@@ -245,20 +251,33 @@ struct ToolRow: View {
     }
 }
 
-struct ThinkingRow: View {
-    let chat: Bool
-    @State private var pulse = false
+/// The live line under a reply in progress, like the Claude app: the moving mark, what is happening now, and for how long.
+struct StatusRow: View {
+    let status: String?
+    let since: Date
+
+    private static let idle = ["Thinking…", "Pondering…", "Working it out…", "Connecting the dots…", "Considering…"]
 
     var body: some View {
-        HStack(spacing: 10) {
-            PlanetMark(size: 22)
-                .scaleEffect(pulse ? 1.08 : 0.92)
-                .animation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true), value: pulse)
-            Text(chat ? "Local Chat is thinking…" : "Local Code is working…")
-                .font(.subheadline)
-                .foregroundStyle(Theme.weak)
+        TimelineView(.periodic(from: .now, by: 1)) { tl in
+            let secs = max(0, Int(tl.date.timeIntervalSince(since)))
+            HStack(spacing: 10) {
+                FoldedL(size: 24, active: true)
+                Text(status ?? StatusRow.idle[(secs / 4) % StatusRow.idle.count])
+                    .font(.subheadline)
+                    .foregroundStyle(Theme.weak)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+                    .contentTransition(.opacity)
+                    .animation(.easeInOut(duration: 0.25), value: status)
+                Spacer(minLength: 8)
+                if secs >= 3 {
+                    Text(secs >= 60 ? "\(secs / 60)m \(secs % 60)s" : "\(secs)s")
+                        .font(.footnote.monospacedDigit())
+                        .foregroundStyle(Theme.weak.opacity(0.8))
+                }
+            }
         }
-        .onAppear { pulse = true }
         .accessibilityElement(children: .combine)
     }
 }

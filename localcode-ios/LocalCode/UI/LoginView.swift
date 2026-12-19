@@ -17,7 +17,7 @@ struct LoginView: View {
         ScrollView {
             VStack(spacing: 28) {
                 VStack(spacing: 14) {
-                    PlanetMark(size: 76)
+                    FoldedL(size: 76)
                     Text("Local Code")
                         .font(.system(size: 30, weight: .semibold, design: .serif))
                         .foregroundStyle(Theme.text)

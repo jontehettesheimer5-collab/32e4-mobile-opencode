@@ -19,9 +19,12 @@ struct DrawerView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            Text("Local Code")
-                .font(.system(size: 26, weight: .semibold, design: .serif))
-                .foregroundStyle(Theme.text)
+            HStack(spacing: 8) {
+                FoldedL(size: 26)
+                Text("Local Code")
+                    .font(.system(size: 26, weight: .semibold, design: .serif))
+                    .foregroundStyle(Theme.text)
+            }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 20)
                 .padding(.top, 14)

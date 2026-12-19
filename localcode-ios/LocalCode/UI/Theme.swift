@@ -49,20 +49,6 @@ enum Appearance: String, CaseIterable, Identifiable {
     }
 }
 
-/// The Local Code mark: the ringed planet from the app icon.
-struct PlanetMark: View {
-    var size: CGFloat = 44
-
-    var body: some View {
-        Image("Logo")
-            .resizable()
-            .interpolation(.high)
-            .scaledToFit()
-            .frame(width: size, height: size)
-            .accessibilityHidden(true)
-    }
-}
-
 extension View {
     func card(radius: CGFloat = 16) -> some View {
         background(Theme.raised, in: RoundedRectangle(cornerRadius: radius, style: .continuous))
