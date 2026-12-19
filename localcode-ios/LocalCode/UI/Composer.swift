@@ -1,5 +1,6 @@
 import PhotosUI
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct Composer: View {
     @Environment(ChatStore.self) private var store
@@ -7,10 +8,14 @@ struct Composer: View {
     @State private var text = ""
     @State private var images: [ImageAttachment] = []
     @State private var picks: [PhotosPickerItem] = []
+    @State private var files: [FileAttachment] = []
+    @State private var showsPhotos = false
+    @State private var showsFiles = false
+    @State private var fileError: String?
     @FocusState private var focused: Bool
 
     private var canSend: Bool {
-        !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !images.isEmpty
+        (!text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || !images.isEmpty || !files.isEmpty) && !store.uploading
     }
 
     private var chipLabel: String {
@@ -23,9 +28,27 @@ struct Composer: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            if !images.isEmpty {
+            if let fileError {
+                Text(fileError).font(.footnote).foregroundStyle(Theme.danger)
+            }
+            if store.uploading {
+                HStack(spacing: 8) {
+                    ProgressView().controlSize(.small)
+                    Text("Uploading files…").font(.footnote).foregroundStyle(Theme.weak)
+                }
+            }
+            if !images.isEmpty || !files.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
+                        ForEach(files) { f in
+                            HStack(spacing: 6) {
+                                FileChip(name: f.name)
+                                Button { files.removeAll { $0.id == f.id } } label: {
+                                    Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.weak)
+                                }
+                                .accessibilityLabel("Remove \(f.name)")
+                            }
+                        }
                         ForEach(images) { img in
                             ZStack(alignment: .topTrailing) {
                                 if let ui = UIImage(data: img.data) {
@@ -59,14 +82,17 @@ struct Composer: View {
                 .padding(.top, 4)
 
             HStack(spacing: 8) {
-                PhotosPicker(selection: $picks, maxSelectionCount: 4, matching: .images) {
+                Menu {
+                    Button { showsPhotos = true } label: { Label("Photos", systemImage: "photo.on.rectangle") }
+                    Button { showsFiles = true } label: { Label("Files", systemImage: "folder") }
+                } label: {
                     Image(systemName: "plus")
                         .font(.system(size: 17, weight: .medium))
                         .foregroundStyle(Theme.muted)
                         .frame(width: 34, height: 34)
                         .overlay(Circle().stroke(Theme.line, lineWidth: 1))
                 }
-                .accessibilityLabel("Add photos")
+                .accessibilityLabel("Add photos or files")
 
                 Button(action: onModels) {
                     HStack(spacing: 4) {
@@ -114,6 +140,22 @@ struct Composer: View {
         .padding(.top, 4)
         .frame(maxWidth: .infinity)
         .background(Theme.bg.opacity(0.001))
+        .photosPicker(isPresented: $showsPhotos, selection: $picks, maxSelectionCount: 4, matching: .images)
+        .fileImporter(isPresented: $showsFiles, allowedContentTypes: [.item], allowsMultipleSelection: true) { result in
+            fileError = nil
+            switch result {
+            case let .success(urls):
+                for url in urls {
+                    let scoped = url.startAccessingSecurityScopedResource()
+                    defer { if scoped { url.stopAccessingSecurityScopedResource() } }
+                    guard let data = try? Data(contentsOf: url) else { fileError = "Could not read \(url.lastPathComponent)"; continue }
+                    guard data.count <= 25 * 1024 * 1024 else { fileError = "\(url.lastPathComponent) is larger than 25 MB"; continue }
+                    files.append(FileAttachment(name: url.lastPathComponent, data: data))
+                }
+            case let .failure(err):
+                fileError = err.localizedDescription
+            }
+        }
         .onChange(of: picks) { _, items in
             guard !items.isEmpty else { return }
             Task {
@@ -131,9 +173,12 @@ struct Composer: View {
         guard canSend else { return }
         let t = text
         let imgs = images
+        let docs = files
         text = ""
         images = []
-        Task { await store.send(text: t, images: imgs) }
+        files = []
+        fileError = nil
+        Task { await store.send(text: t, images: imgs, files: docs) }
     }
 
     /// Photos go out as JPEG at most 1600 px wide, which keeps the request small.

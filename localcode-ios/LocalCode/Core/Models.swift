@@ -64,9 +64,12 @@ struct ChatSession: Decodable, Identifiable, Hashable {
     var parentID: String?
     var created: Double
     var updated: Double
+    var additions: Int = 0
+    var deletions: Int = 0
 
-    private enum CodingKeys: String, CodingKey { case id, title, parentID, time }
+    private enum CodingKeys: String, CodingKey { case id, title, parentID, time, summary }
     private enum TimeKeys: String, CodingKey { case created, updated }
+    private enum SummaryKeys: String, CodingKey { case additions, deletions }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -76,6 +79,10 @@ struct ChatSession: Decodable, Identifiable, Hashable {
         let t = try? c.nestedContainer(keyedBy: TimeKeys.self, forKey: .time)
         created = t?.soft(Double.self, .created) ?? 0
         updated = t?.soft(Double.self, .updated) ?? created
+        if let sum = try? c.nestedContainer(keyedBy: SummaryKeys.self, forKey: .summary) {
+            additions = sum.soft(Int.self, .additions) ?? 0
+            deletions = sum.soft(Int.self, .deletions) ?? 0
+        }
     }
 
     init(id: String, title: String?) {
@@ -148,12 +155,18 @@ struct ChatMessage: Decodable, Identifiable, Equatable {
     var completed: Double?
     var errorText: String?
     var parts: [MessagePart]
+    var modelID: String?
+    var providerID: String?
+    var agent: String?
+    var cost: Double = 0
+    var tokens: Int = 0
 
     var isUser: Bool { role == "user" }
 
     private enum CodingKeys: String, CodingKey { case info, parts }
-    private enum InfoKeys: String, CodingKey { case id, role, time, error }
+    private enum InfoKeys: String, CodingKey { case id, role, time, error, modelID, providerID, mode, agent, cost, tokens }
     private enum TimeKeys: String, CodingKey { case created, completed }
+    private enum TokenKeys: String, CodingKey { case input, output, reasoning }
 
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -167,6 +180,13 @@ struct ChatMessage: Decodable, Identifiable, Equatable {
             errorText = err["data"]?["message"]?.string ?? err["name"]?.string ?? "Something went wrong"
         }
         parts = c.soft(LossyArray<MessagePart>.self, .parts)?.items ?? []
+        modelID = info.soft(String.self, .modelID)
+        providerID = info.soft(String.self, .providerID)
+        agent = info.soft(String.self, .agent) ?? info.soft(String.self, .mode)
+        cost = info.soft(Double.self, .cost) ?? 0
+        if let tk = try? info.nestedContainer(keyedBy: TokenKeys.self, forKey: .tokens) {
+            tokens = Int((tk.soft(Double.self, .input) ?? 0) + (tk.soft(Double.self, .output) ?? 0) + (tk.soft(Double.self, .reasoning) ?? 0))
+        }
     }
 }
 

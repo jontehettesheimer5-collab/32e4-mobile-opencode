@@ -10,6 +10,12 @@ struct ImageAttachment: Identifiable, Equatable {
     var dataURL: String { "data:\(mime);base64,\(data.base64EncodedString())" }
 }
 
+struct FileAttachment: Identifiable, Equatable {
+    let id = UUID()
+    let name: String
+    let data: Data
+}
+
 /// Everything the app shows, and the actions that change it.
 @MainActor
 @Observable
@@ -27,10 +33,15 @@ final class ChatStore {
     private(set) var loadingChat = false
     /// What the user just sent, shown until the server has it.
     private(set) var pendingText: String?
+    private var pendingUserCount = 0
     var errorMessage: String?
 
     // Models and modes
     private(set) var models: [ModelOption] = []
+    /// Providers with a working sign-in or key on the server.
+    private(set) var connectedProviders: Set<String> = []
+    /// Set while files are being saved to the workspace before a message goes out.
+    private(set) var uploading = false
     private var defaultModelKey: String?
     private var agentNames: Set<String> = ["build"]
     var selectedKey: String? {
@@ -170,6 +181,7 @@ final class ChatStore {
             async let agents = api.agents()
             let (p, c) = try await (providers, config)
             models = ModelCatalog.options(from: p, configModel: c.model)
+            connectedProviders = Set(p.providers.map(\.id))
             defaultModelKey = ModelCatalog.defaultModel(models, configModel: c.model, defaults: p.defaults)?.key
             if let list = try? await agents {
                 agentNames = Set(list.filter { $0.mode != "subagent" && $0.hidden != true }.map(\.name))
@@ -187,7 +199,7 @@ final class ChatStore {
             let list = try await api.messages(id)
             guard current?.id == id else { return }
             messages = list
-            if let p = pendingText, list.contains(where: { m in m.isUser && m.parts.contains { $0.text == p } }) {
+            if pendingText != nil, list.filter(\.isUser).count > pendingUserCount {
                 pendingText = nil
             }
             permissions = (try? await api.permissions())?.filter { $0.sessionID == id } ?? []
@@ -240,8 +252,13 @@ final class ChatStore {
 
     private func setBusy(_ id: String, _ busy: Bool) {
         if busy { busyIDs.insert(id) } else {
-            busyIDs.remove(id)
-            if id == current?.id { scheduleRefresh() }
+            let was = busyIDs.remove(id) != nil
+            if id == current?.id {
+                scheduleRefresh()
+                if was && UserDefaults.standard.object(forKey: Prefs.haptics) as? Bool ?? true {
+                    UINotificationFeedbackGenerator().notificationOccurred(.success)
+                }
+            }
         }
     }
 
@@ -309,10 +326,10 @@ final class ChatStore {
         }
     }
 
-    func send(text raw: String, images: [ImageAttachment]) async {
+    func send(text raw: String, images: [ImageAttachment], files: [FileAttachment] = []) async {
         guard let api else { return }
-        let text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty || !images.isEmpty else { return }
+        var text = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !text.isEmpty || !images.isEmpty || !files.isEmpty else { return }
         do {
             var session = current
             if session == nil {
@@ -323,8 +340,18 @@ final class ChatStore {
                 session = s
             }
             guard let id = session?.id else { return }
-            pendingText = text
+            pendingUserCount = messages.filter(\.isUser).count
+            pendingText = text.isEmpty ? files.map(\.name).joined(separator: ", ") : text
             busyIDs.insert(id)
+
+            if !files.isEmpty {
+                uploading = true
+                defer { uploading = false }
+                var saved: [String] = []
+                for f in files { saved.append(try await api.upload(name: f.name, data: f.data)) }
+                let list = saved.map { "`\($0)`" }.joined(separator: ", ")
+                text += (text.isEmpty ? "" : "\n\n") + "Attached file\(saved.count > 1 ? "s" : "") (already saved in the workspace): " + list
+            }
 
             let chat = chatMode && hasChatAgent
             if rulesApplied[id] != chat {
@@ -343,7 +370,8 @@ final class ChatStore {
                 agent: chat ? "chat" : "build",
                 model: model,
                 effort: model?.hasEffort == true ? effort : nil,
-                chatMode: chat
+                chatMode: chat,
+                answers: AnswerSettings.load()
             ))
             try? await Task.sleep(nanoseconds: 800_000_000)
             await refresh()
@@ -353,6 +381,27 @@ final class ChatStore {
             pendingText = nil
             report(error)
         }
+    }
+
+    func rename(_ s: ChatSession, to title: String) async {
+        guard let api else { return }
+        let t = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !t.isEmpty else { return }
+        do {
+            try await api.rename(s.id, title: t)
+            await loadSessions()
+        } catch {
+            report(error)
+        }
+    }
+
+    /// The server client for screens that talk to it directly (settings, files, usage).
+    var server: ServerAPI? { api }
+
+    /// After a sign-in or key change: the server reloads its providers, then the model list follows.
+    func accountsChanged() async {
+        await api?.reloadProviders()
+        await loadModels()
     }
 
     func stopReply() async {

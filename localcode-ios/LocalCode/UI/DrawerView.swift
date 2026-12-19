@@ -8,6 +8,8 @@ struct DrawerView: View {
     let onSettings: () -> Void
     @State private var query = ""
     @State private var pendingDelete: ChatSession?
+    @State private var renaming: ChatSession?
+    @State private var newTitle = ""
 
     private var shown: [ChatSession] {
         let q = query.trimmingCharacters(in: .whitespaces).lowercased()
@@ -94,6 +96,14 @@ struct DrawerView: View {
             .padding(.vertical, 10)
         }
         .background(Theme.bg.ignoresSafeArea())
+        .alert("Rename chat", isPresented: Binding(get: { renaming != nil }, set: { if !$0 { renaming = nil } })) {
+            TextField("Title", text: $newTitle)
+            Button("Cancel", role: .cancel) { renaming = nil }
+            Button("Save") {
+                if let s = renaming { Task { await store.rename(s, to: newTitle) } }
+                renaming = nil
+            }
+        }
         .confirmationDialog(
             "Delete this chat?",
             isPresented: Binding(get: { pendingDelete != nil }, set: { if !$0 { pendingDelete = nil } }),
@@ -126,6 +136,9 @@ struct DrawerView: View {
         }
         .buttonStyle(.plain)
         .contextMenu {
+            Button { newTitle = s.displayTitle; renaming = s } label: {
+                Label("Rename", systemImage: "pencil")
+            }
             Button(role: .destructive) { pendingDelete = s } label: {
                 Label("Delete", systemImage: "trash")
             }

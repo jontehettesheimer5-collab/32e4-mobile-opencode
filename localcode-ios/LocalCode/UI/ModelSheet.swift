@@ -5,7 +5,7 @@ struct ModelSheet: View {
     @Environment(ChatStore.self) private var store
     @Environment(\.dismiss) private var dismiss
 
-    private enum Page: Hashable { case more, effort }
+    private enum Page: Hashable { case more, effort, accounts }
 
     var body: some View {
         NavigationStack {
@@ -54,6 +54,13 @@ struct ModelSheet: View {
                         }
                     }
                     .card()
+
+                    if store.connectedProviders.isDisjoint(with: Accounts.all.map(\.id)) {
+                        NavigationLink(value: Page.accounts) {
+                            SheetLinkRow(title: "Use your ChatGPT or Claude account", value: nil)
+                        }
+                        .card()
+                    }
                 }
                 .padding(16)
             }
@@ -64,6 +71,7 @@ struct ModelSheet: View {
                 switch page {
                 case .more: MoreModelsView(onPick: { dismiss() })
                 case .effort: EffortView()
+                case .accounts: AccountsView()
                 }
             }
         }

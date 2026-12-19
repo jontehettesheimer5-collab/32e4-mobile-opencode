@@ -1,11 +1,33 @@
 import SwiftUI
 
 struct UserBubble: View {
-    let text: String
+    let raw: String
     var images: [String] = []
+
+    init(text: String, images: [String] = []) {
+        raw = text
+        self.images = images
+    }
+
+    private static let marker = "Attached file"
+
+    /// The message without the line that lists uploaded files, and the names from that line.
+    private var split: (text: String, files: [String]) {
+        guard let r = raw.range(of: UserBubble.marker), raw[r.lowerBound...].contains("(already saved in the workspace)") else { return (raw, []) }
+        let names = FilePaths.mentioned(in: String(raw[r.lowerBound...])).map { ($0 as NSString).lastPathComponent }
+        return (String(raw[..<r.lowerBound]).trimmingCharacters(in: .whitespacesAndNewlines), names)
+    }
+
+    private var text: String { split.text }
 
     var body: some View {
         VStack(alignment: .trailing, spacing: 6) {
+            let files = split.files
+            if !files.isEmpty {
+                VStack(alignment: .trailing, spacing: 6) {
+                    ForEach(files, id: \.self) { FileChip(name: $0) }
+                }
+            }
             if !images.isEmpty {
                 HStack(spacing: 6) {
                     ForEach(images, id: \.self) { url in
@@ -47,12 +69,30 @@ enum DataURLImage {
     }
 }
 
-/// One assistant reply: text, thinking, tool steps and errors, in order.
+/// One assistant reply: text, thinking, tool steps and errors, in order, then the files it made.
 struct AssistantMessage: View {
     let message: ChatMessage
+    @AppStorage(Prefs.showReasoning) private var showReasoning = true
+    @AppStorage(Prefs.showTools) private var showTools = true
+    @AppStorage(Prefs.hidePaths) private var hidePaths = true
 
     private var copyText: String {
         message.parts.filter { $0.type == "text" && !$0.synthetic }.compactMap(\.text).joined(separator: "\n\n")
+    }
+
+    /// Files written or changed in this reply, and files the reply names.
+    private var files: [String] {
+        var out: [String] = []
+        for p in message.parts {
+            if p.type == "tool", ["write", "edit", "patch", "multiedit"].contains(p.tool ?? ""), p.state?.status == "completed",
+               let fp = p.state?.input?["filePath"]?.string, !out.contains(fp), !fp.contains("/.lc-") {
+                out.append(fp)
+            }
+            if p.type == "text", !p.synthetic, let t = p.text {
+                for f in FilePaths.mentioned(in: t) where !out.contains(f) { out.append(f) }
+            }
+        }
+        return out
     }
 
     var body: some View {
@@ -60,14 +100,21 @@ struct AssistantMessage: View {
             ForEach(message.parts) { part in
                 switch part.type {
                 case "text" where !part.synthetic && !(part.text ?? "").isEmpty:
-                    MarkdownView(text: part.text ?? "")
-                case "reasoning" where !(part.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty:
+                    MarkdownView(text: hidePaths ? FilePaths.tidy(part.text ?? "") : (part.text ?? ""))
+                case "reasoning" where showReasoning && !(part.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty:
                     ReasoningRow(text: part.text ?? "")
-                case "tool":
+                case "tool" where showTools:
                     ToolRow(part: part)
                 default:
                     EmptyView()
                 }
+            }
+            let made = files
+            if !made.isEmpty {
+                VStack(spacing: 8) {
+                    ForEach(made, id: \.self) { FileCard(path: $0) }
+                }
+                .padding(.top, 2)
             }
             if let err = message.errorText {
                 Label(err.contains("Abort") ? "Stopped" : err, systemImage: err.contains("Abort") ? "stop.circle" : "exclamationmark.triangle")
@@ -79,6 +126,7 @@ struct AssistantMessage: View {
         .contextMenu {
             if !copyText.isEmpty {
                 Button { UIPasteboard.general.string = copyText } label: { Label("Copy", systemImage: "doc.on.doc") }
+                ShareLink(item: copyText) { Label("Share", systemImage: "square.and.arrow.up") }
             }
         }
     }
@@ -91,9 +139,8 @@ struct ReasoningRow: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Button { withAnimation(.snappy) { open.toggle() } } label: {
-                HStack(spacing: 6) {
-                    Image(systemName: "brain")
-                    Text("Thought process")
+                HStack(spacing: 5) {
+                    Text(open ? "Hide thinking" : "Show thinking")
                     Image(systemName: "chevron.right")
                         .font(.caption2.weight(.semibold))
                         .rotationEffect(.degrees(open ? 90 : 0))

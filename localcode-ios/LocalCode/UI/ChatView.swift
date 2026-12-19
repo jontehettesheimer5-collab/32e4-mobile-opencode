@@ -120,7 +120,6 @@ struct ChatView: View {
                 .frame(maxWidth: .infinity)
             }
             .scrollDismissesKeyboard(.interactively)
-            .defaultScrollAnchor(.bottom)
             .refreshable { await store.refresh() }
             .onChange(of: followToken) { _, _ in
                 proxy.scrollTo("bottom", anchor: .bottom)
